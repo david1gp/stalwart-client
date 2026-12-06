@@ -289,6 +289,23 @@ describe("reg-data telemetry: log, trace and metric read paths", () => {
     )
   })
 
+  test("logQuery passes level, event and timestamp bounds to Stalwart", async () => {
+    const filter = {
+      level: "warn",
+      event: "smtp",
+      timestampIsGreaterThanOrEqual: "2026-12-01T00:00:00Z",
+      timestampIsLessThan: "2026-12-02T00:00:00Z",
+    } as const
+    await expectWireCall(
+      "log query by level, event and time",
+      () => logQuery({ config: config.data, filter: { ...filter, text: undefined } }),
+      "x:Log/query",
+      {
+        filter,
+      },
+    )
+  })
+
   test("logQuery without a filter sends no filter argument", async () => {
     await expectWireCall("log query bare", () => logQuery({ config: config.data, limit: 10 }), "x:Log/query", {
       limit: 10,
@@ -636,16 +653,16 @@ describe("reg-data storage: archived items and store singletons", () => {
     })
   })
 
-  test("dataRetentionSet patches one retention window", async () => {
+  test("dataRetentionSet patches email and calendar archive retention independently", async () => {
+    const singleton = {
+      archiveDeletedEmailsFor: 2592000000,
+      archiveDeletedEventsFor: 86400000,
+    } satisfies Partial<import("../src/registry/generated/RegistryDataRetention.js").RegistryDataRetention>
     await expectWireCall(
       "dataRetention set",
-      () =>
-        dataRetentionSet({
-          config: config.data,
-          update: { singleton: { expungeTrashAfter: 2592000000 } },
-        }),
+      () => dataRetentionSet({ config: config.data, update: { singleton } }),
       "x:DataRetention/set",
-      { update: { singleton: { expungeTrashAfter: 2592000000 } } },
+      { update: { singleton } },
     )
   })
 })

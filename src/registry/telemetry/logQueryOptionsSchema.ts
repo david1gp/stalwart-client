@@ -3,10 +3,17 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 export const logQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
-  /** Free-text match against the raw log line. The only server-side filter. */
   filter: a.optional(
     a.object({
       text: a.optional(a.pipe(a.string(), a.minLength(1))),
+      level: a.optional(a.picklist(["trace", "debug", "info", "warn", "error"])),
+      /** Exact event id or event family (e.g. "smtp"). */
+      event: a.optional(a.pipe(a.string(), a.minLength(1))),
+      timestamp: a.optional(a.pipe(a.string(), a.isoTimestamp())),
+      timestampIsGreaterThan: a.optional(a.pipe(a.string(), a.isoTimestamp())),
+      timestampIsGreaterThanOrEqual: a.optional(a.pipe(a.string(), a.isoTimestamp())),
+      timestampIsLessThan: a.optional(a.pipe(a.string(), a.isoTimestamp())),
+      timestampIsLessThanOrEqual: a.optional(a.pipe(a.string(), a.isoTimestamp())),
     }),
   ),
   sort: a.optional(a.array(a.object({ property: a.string(), isAscending: a.optional(a.boolean()) }))),

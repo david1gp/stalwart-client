@@ -13,6 +13,7 @@ import { eventTracingLevelQuery } from "../eventTracingLevelQuery.js"
 import { eventTracingLevelSet } from "../eventTracingLevelSet.js"
 import { logGet } from "../logGet.js"
 import { logQuery } from "../logQuery.js"
+import type { LogQueryOptions } from "../logQueryOptionsSchema.js"
 import { metricGet } from "../metricGet.js"
 import { metricQuery } from "../metricQuery.js"
 import { metricsGet } from "../metricsGet.js"
@@ -54,7 +55,15 @@ type SetFlags = CliConfigFlags & {
 
 type SingletonSetFlags = CliConfigFlags & { updateJson: string }
 
-type LogQueryFlags = CliConfigFlags & { text?: string; limit?: number; anchor?: string }
+type LogQueryFlags = CliConfigFlags & {
+  text?: string
+  level?: NonNullable<LogQueryOptions["filter"]>["level"]
+  event?: string
+  after?: string
+  before?: string
+  limit?: number
+  anchor?: string
+}
 
 function getFlags() {
   return {
@@ -201,7 +210,13 @@ export const telemetryCommands = buildRouteMap({
             await cliRunApi(this, flags, (config) =>
               logQuery({
                 config,
-                filter: flags.text === undefined ? undefined : { text: flags.text },
+                filter: {
+                  text: flags.text,
+                  level: flags.level,
+                  event: flags.event,
+                  timestampIsGreaterThan: flags.after,
+                  timestampIsLessThan: flags.before,
+                },
                 limit: flags.limit,
                 anchor: flags.anchor,
               }),
@@ -211,11 +226,20 @@ export const telemetryCommands = buildRouteMap({
             flags: {
               ...cliConfigFlagParams,
               text: cliScalarFlagParams.optionalString("Free-text match against the raw log line"),
+              level: {
+                kind: "enum",
+                values: ["trace", "debug", "info", "warn", "error"],
+                optional: true,
+                brief: "Log level",
+              },
+              event: cliScalarFlagParams.optionalString("Exact event id or event family (e.g. smtp)"),
+              after: cliScalarFlagParams.optionalString("Only entries strictly after this ISO timestamp"),
+              before: cliScalarFlagParams.optionalString("Only entries strictly before this ISO timestamp"),
               limit: cliScalarFlagParams.optionalNumber("Max ids to return"),
               anchor: cliScalarFlagParams.optionalString("Anchor id for pagination"),
             },
           },
-          docs: { brief: "x:Log/query — list recent server log entry ids (text filter only)" },
+          docs: { brief: "x:Log/query — filter recent server log entries by text, level, event or time" },
         }),
       },
       docs: { brief: "Server log entries (read-only)" },

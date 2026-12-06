@@ -14,6 +14,8 @@ export async function jmapDownload(options: {
   blobId: string
   name: string
   accept?: string
+  range?: string
+  ifRange?: string
   session?: JmapSession
 }) {
   const { config, accountId, blobId, name } = options
@@ -34,6 +36,10 @@ export async function jmapDownload(options: {
     config,
     method: "GET",
     path: `${url.pathname}${url.search}`,
+    headers: {
+      ...(options.range === undefined ? {} : { Range: options.range }),
+      ...(options.ifRange === undefined ? {} : { "If-Range": options.ifRange }),
+    },
     responseType: "bytes",
   })
 }

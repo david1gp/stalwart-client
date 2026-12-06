@@ -12,6 +12,10 @@ export const blobDownloadOptionsSchema = a.object({
   blobId: a.string(),
   name: a.optional(a.string()),
   accept: a.optional(a.string()),
+  /** One HTTP byte range, for example bytes=0-99, bytes=100-, or bytes=-100. */
+  range: a.optional(a.pipe(a.string(), a.regex(/^bytes=(?:\d+-\d*|-\d+)$/))),
+  /** A strong ETag to send with Range. A mismatch returns the full blob. */
+  ifRange: a.optional(a.pipe(a.string(), a.regex(/^"[\x21\x23-\x7e]*"$/))),
 })
 
 export type BlobDownloadOptions = a.InferInput<typeof blobDownloadOptionsSchema>

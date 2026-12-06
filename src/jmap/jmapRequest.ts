@@ -44,6 +44,18 @@ export async function jmapRequest(options: JmapRequestOptions): PromiseResult<re
       for (const capability of capabilities.data) {
         if (!using.includes(capability)) using.push(capability)
       }
+      if (call.methodName === "Quota/get" || call.methodName === "Quota/query") {
+        // Stalwart 1.2.3 only returns quotas for data types named in `using`.
+        for (const capability of [
+          jmapCapabilities.mail,
+          jmapCapabilities.sieve,
+          jmapCapabilities.fileNode,
+          jmapCapabilities.calendars,
+          jmapCapabilities.contacts,
+        ]) {
+          if (session?.capabilities[capability] !== undefined && !using.includes(capability)) using.push(capability)
+        }
+      }
     }
   }
 

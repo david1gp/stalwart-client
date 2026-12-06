@@ -5,9 +5,9 @@ const setPatchSchema = a.record(a.string(), a.unknown())
 
 /**
  * `x:ArchivedItem/set` options. Create always fails with
- * "Archived items cannot be created"; update accepts `status` and
- * `archivedUntil` (restore flow)
- * (`crates/jmap/src/registry/mapping/archived_item.rs:38-80`).
+ * "Archived items cannot be created". Set `status: "requestRestore"` to
+ * request a restore, or update `archivedUntil` to change retention without
+ * requesting a restore.
  */
 export const archivedItemSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,

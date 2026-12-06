@@ -6,21 +6,21 @@ import { type LogQueryOptions, logQueryOptionsSchema } from "./logQueryOptionsSc
 
 /**
  * `x:Log/query` — list recent server log entry ids (newest first).
- * The server supports only the `text` free-text filter, sorting by `id`,
- * and anchor pagination (`position` must be 0)
- * (`crates/jmap/src/registry/mapping/log.rs:84-117`). Each entry carries
- * `timestamp`, `level`, `event` and `details`, so filter by level, event type
- * or time range client-side after `logGet`.
+ * Supports free text, level, event and timestamp filtering, sorting by
+ * `id`, and anchor pagination (`position` must be 0).
  */
 export async function logQuery(options: LogQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "logQuery"
   const parsed = a.safeParse(logQueryOptionsSchema, options)
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
   const { config, filter, ...args } = parsed.output
+  const filterEntries = Object.entries(filter ?? {}).filter(
+    (entry): entry is [string, string] => entry[1] !== undefined,
+  )
   return registryQuery({
     config,
     objectType: "Log",
-    ...(filter?.text !== undefined ? { filter: { text: filter.text } } : {}),
+    ...(filterEntries.length > 0 ? { filter: Object.fromEntries(filterEntries) } : {}),
     ...args,
   })
 }

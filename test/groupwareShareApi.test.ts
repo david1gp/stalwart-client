@@ -29,10 +29,10 @@ if (!config.success) throw new Error("fixture config invalid")
 type SentCall = { using: string[]; methodCalls: [string, Record<string, unknown>, string][] }
 
 /** Mock the session GET plus one JMAP POST; capture the POST body. */
-function mockMethod(method: string, responseArgs: Record<string, unknown>) {
+function mockMethod(method: string, responseArgs: Record<string, unknown>, session = jmapTestSessionCreate()) {
   const sent: SentCall[] = []
   const mock = fetchMockCreate((request) => {
-    if (new URL(request.url).pathname === "/jmap/session") return fetchMockJson(jmapTestSessionCreate())
+    if (new URL(request.url).pathname === "/jmap/session") return fetchMockJson(session)
     sent.push(JSON.parse(String(request.body)) as SentCall)
     return fetchMockJson({ methodResponses: [[method, responseArgs, "c1"]], sessionState: "s1" })
   })
@@ -247,6 +247,32 @@ describe("blob HTTP transport ops", () => {
     mock = undefined
   })
 
+  test("blobDownload sends Range and If-Range and returns partial bytes", async () => {
+    mock = fetchMockCreate((request) => {
+      if (new URL(request.url).pathname === "/jmap/session") return fetchMockJson(jmapTestSessionCreate())
+      const headers = new Headers(request.headers)
+      expect(headers.get("Range")).toBe("bytes=0-4")
+      expect(headers.get("If-Range")).toBe('"test-etag"')
+      return new Response("hello", { status: 206 })
+    })
+    const result = await blobDownload({
+      config: config.data,
+      accountId: "a1",
+      blobId: "b7",
+      range: "bytes=0-4",
+      ifRange: '"test-etag"',
+    })
+    expect(result.success).toBe(true)
+    if (result.success) expect(new TextDecoder().decode(result.data)).toBe("hello")
+  })
+
+  test("blobDownload rejects multiple ranges before fetching", async () => {
+    mock = fetchMockCreate(() => fetchMockJson({}))
+    const result = await blobDownload({ config: config.data, blobId: "b7", range: "bytes=0-4,9-20" })
+    expect(result.success).toBe(false)
+    expect(mock.requests).toHaveLength(0)
+  })
+
   test("blobDownload rejects invalid options without sending", async () => {
     mock = fetchMockCreate(() => fetchMockJson({}))
     const r = await blobDownload({ config: { baseUrl: "" }, blobId: "b1" })
@@ -262,12 +288,19 @@ describe("quota ops", () => {
     mock = undefined
   })
 
-  test("quotaGet uses the quota capability", async () => {
-    const m = mockMethod("Quota/get", { list: [] })
+  test("quotaGet includes each advertised quota-bearing data capability", async () => {
+    const session = jmapTestSessionCreate()
+    session.capabilities["urn:ietf:params:jmap:sieve"] = {}
+    const m = mockMethod("Quota/get", { list: [] }, session)
     mock = m.mock
     const r = await quotaGet({ config: config.data, accountId: "a1" })
     expect(r.success).toBe(true)
-    expect(m.sent[0]?.using).toEqual(["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:quota"])
+    expect(m.sent[0]?.using).toEqual([
+      "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:quota",
+      "urn:ietf:params:jmap:mail",
+      "urn:ietf:params:jmap:sieve",
+    ])
     expect(m.sent[0]?.methodCalls[0]).toEqual(["Quota/get", { accountId: "a1" }, "c1"])
   })
 

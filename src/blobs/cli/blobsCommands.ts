@@ -148,7 +148,15 @@ const httpUploadCommand = buildCommand({
 const downloadCommand = buildCommand({
   async func(
     this: CommandContext,
-    flags: CliConfigFlags & { accountId?: string; blobId: string; name?: string; accept?: string; output?: string },
+    flags: CliConfigFlags & {
+      accountId?: string
+      blobId: string
+      name?: string
+      accept?: string
+      output?: string
+      range?: string
+      ifRange?: string
+    },
   ) {
     const configResult = cliConfigLoad(flags)
     if (!configResult.success) cliFail(configResult)
@@ -158,6 +166,8 @@ const downloadCommand = buildCommand({
       blobId: flags.blobId,
       name: flags.name,
       accept: flags.accept,
+      range: flags.range,
+      ifRange: flags.ifRange,
     })
     if (!result.success) cliFail(result)
     const rendered = await cliBinaryOutput(result.data, flags.output)
@@ -171,6 +181,8 @@ const downloadCommand = buildCommand({
       blobId: cliScalarFlagParams.requiredString("Blob id to download"),
       name: cliScalarFlagParams.optionalString("Name segment for the download URL (default: blob id)"),
       accept: cliScalarFlagParams.optionalString("Content-Type override (?accept=)"),
+      range: cliScalarFlagParams.optionalString("One byte range (e.g. bytes=0-99)"),
+      ifRange: cliScalarFlagParams.optionalString("Strong ETag for a conditional range download"),
       ...cliBinaryOutputFlagParams,
     },
   },
