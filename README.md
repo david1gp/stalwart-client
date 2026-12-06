@@ -4,7 +4,7 @@ Run your Stalwart mail server from TypeScript: send mail, manage calendars and c
 
 Full JMAP coverage (mail, MDN disposition notifications, calendars, availability, address books, files, sharing, quotas, push, object metadata) plus the complete Stalwart management registry (130 object types), passkey login support, OAuth/OIDC, SCIM 2.0, and live telemetry. Every fallible call returns a `Result`, every input and response is Valibot-validated, and everything is also available as a JSON CLI.
 
-Compatible with Stalwart v1.2.1. The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
+Compatible with Stalwart v1.2.3. The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
 
 [![npm](https://img.shields.io/npm/v/%40adaptive-ds%2Fstalwart-client)](https://www.npmjs.com/package/@adaptive-ds/stalwart-client)
 [![license](https://img.shields.io/npm/l/%40adaptive-ds%2Fstalwart-client)](./LICENSE)
@@ -92,7 +92,7 @@ if (!configured.success) throw new Error(configured.errorMessage)
 - **Mail (JMAP)** — mailboxes, threads, emails (get/query/set/copy/import/parse/send), MDN disposition notifications (send/parse), search snippets, identities, submissions, vacation responses
 - **Groupware (JMAP)** — principals and availability, calendars, calendar events and notifications, participant identities, Sieve scripts, blobs, quotas, push subscriptions, address books, contact cards, file nodes, share notifications
 - **Transports** — JMAP over HTTP, EventSource (SSE), and WebSocket, plus blob upload/download
-- **Server management (registry)** — all 130 generated Stalwart management object types (domains, DKIM, certificates, MTA, spam, Sieve, lookups, reports, telemetry, storage, cluster, tasks, groupware settings, OAuth grants, index queues, passkeys, mail rules, encryption, Exchange settings) plus 32 views, with typed get/set/query and a generic escape hatch for the rest
+- **Server management (registry)** — all 130 generated Stalwart management object types (domains, DKIM, certificates, MTA, spam, Sieve, lookups, reports, telemetry, storage, cluster, tasks, groupware settings, OAuth grants, index queues, passkeys, mail rules, encryption, Exchange settings) plus 33 views, with typed get/set/query and a generic escape hatch for the rest
 - **OAuth/OIDC** — discovery, device and authorization-code flows, PKCE helpers, token issuance and introspection, UserInfo, client registration, passkey login challenge transport (the WebAuthn ceremony itself happens in your browser or platform authenticator — the client only moves challenges and assertions)
 - **SCIM 2.0** — users, groups, bulk, search, and service discovery
 - **HTTP helpers** — `.well-known` discovery, Outlook autodiscover, contact forms, calendar RSVP pages, health and Prometheus metrics
@@ -282,6 +282,15 @@ if (!result.success) {
 
 `errorData` on failures is always a JSON-stringified server payload (never an object). Transport, HTTP, timeout, and validation failures are returned as errors, not thrown — `try/catch` is for your own bugs, not for API errors.
 
+## Upgrading from client 0.3.x
+
+- **Authenticated relay routes:** replace `authUsername` and `authSecret` with `auth`, and re-enter credentials after upgrading the server. For username/password use `{"@type":"Basic","username":"relay-user","secret":{"@type":"Value","secret":"…"}}`. The generated union also supports the server’s OAuth token/client variants. Use `mtaRouteSet` or `stalwart-client mta mta-route set --updateJson …`.
+- **Archive retention:** replace `archiveDeletedItemsFor` with `archiveDeletedEmailsFor` in `dataRetentionSet`, `storage data-retention set --updateJson`, and other JSON payloads. Stalwart keeps stored values. Calendar events, contacts, files, and Sieve scripts have separate `archiveDeletedEventsFor`, `archiveDeletedContactsFor`, `archiveDeletedFilesFor`, and `archiveDeletedScriptsFor` windows. Archived Sieve script records no longer declare inline `contents`; use the record’s `blobId` to download the script.
+- **New registry settings:** use the existing typed registry methods and CLI JSON flags for `DataRetention/DataBackup`, backup store maintenance, mirrored blob stores, configurable DKIM RSA key size, custom TLS and mTLS, and the `SpamFilterMaintenance` task with `maintenanceType: "updateRules"` (`tasks task set --createJson`). After upgrading Stalwart, run that task to update spam rules to 3.0.5 or later.
+- **Blob downloads:** `blobDownload` and `blob download` accept `range` / `--range` (e.g. `bytes=0-99`) and optional `ifRange` / `--ifRange` (a strong ETag). Downloads still return bytes; an `If-Range` mismatch returns the full blob instead.
+- **Log queries:** `logQuery` accepts server-side `level`, `event` and `timestamp` filters, including timestamp comparison keys such as `timestampIsGreaterThan`. The `telemetry log query` CLI supports `--level`, `--event`, `--after`, and `--before`.
+- **Quotas:** `quotaGet` and `quotaQuery` automatically include advertised data capabilities. If you send an explicit raw JMAP `using` array, include the data capabilities whose quotas you want alongside `urn:ietf:params:jmap:quota`.
+
 ## Development and testing
 
 Requirements are Bun 1.3+ and Node.js 22+.
@@ -293,7 +302,7 @@ bun run build    # emit dist/
 bun run test:e2e:local  # full e2e suite against a throwaway local Stalwart
 ```
 
-Regenerate the derived sources after pulling a new Stalwart schema (pinned to tag v1.2.1, commit `0b1342ed`):
+Regenerate the derived sources from the Stalwart schema at tag v1.2.3 (commit `a0b3c630`):
 
 ```sh
 bun scripts/registryTypesGenerate.ts --schema /opensource/stalwart/resources/schema/schema.json.gz --out src/registry/generated

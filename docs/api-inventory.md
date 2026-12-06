@@ -1,6 +1,6 @@
 # API inventory — `@adaptive-ds/stalwart-client` coverage checklist
 
-Source pin: Stalwart at `~/opensource/stalwart`, tag v1.2.1 (commit `0b1342ed`).
+Source pin: Stalwart at `~/opensource/stalwart`, tag v1.2.3 (commit `a0b3c630`).
 Since v0.16 the old REST management API is gone; everything management runs
 over JMAP (`POST /jmap/`) under the `urn:stalwart:jmap` capability. v1 adds
 `POST /auth/revoke`, `GET|POST /auth/logout`, `GET /api/auth/client`, the
@@ -22,6 +22,22 @@ wire protocols themselves (EWS, ActiveSync, MAPI/HTTP, Exchange Autodiscover
 document routing) stay out of scope like DAV (§5); only the `x:Exchange`
 configuration singleton is covered.
 
+### Compatibility changes in Stalwart v1.2.2–v1.2.3
+
+No new JMAP method names. Changes to existing endpoints and registry objects:
+
+| Area | Updated behavior and coverage |
+| --- | --- |
+| `GET /jmap/download` | `blobDownload` and CLI `blob download` send a single `Range` and optional `If-Range`. Stalwart returns `206` for partial content, `416` for unsatisfiable ranges, or `200` with the full blob if the ETag does not match. The client returns bytes for successful responses as before. |
+| `Quota/get`, `Quota/query` | The server lists quotas only for data capabilities named in `using`; automatic capability selection now includes advertised mail, sieve, files, calendars, and contacts. Query filtering, sorting and pagination are server-side. |
+| `Principal/get`, `Principal/query` | With `x:Sharing.listMailingLists` enabled, mailing lists appear as read-only `group` principals. Existing client methods support this shape. |
+| Other JMAP response fixes | `Blob/lookup` includes invalid IDs in `notFound`. `ShareNotification/query` honors future `after` dates and `created` sorting. Session `mayCreate*` flags respect permissions; trimmed mailbox names are reported by `Mailbox/set`. These fit the existing client types. |
+| `x:Log/query` | Adds server-side level, event ID/family and timestamp filters. CLI: `telemetry log query --level … --event … --after … --before …`. |
+| `x:MtaRoute` | Relay `authUsername`/`authSecret` removed. Use `auth` (`None`, `Basic`, `OAuthToken`, `OAuthClient`). Existing clients must re-enter credentials. Relay, SQL and LDAP `tlsSettings` and listener `tlsClientAuth` are generated. |
+| `x:DataRetention`, `x:ArchivedItem` | Email retention renamed to `archiveDeletedEmailsFor`; event/contact/file/Sieve retention is separate. Archived Sieve records now expose `blobId` rather than inline `contents`. Patching `archivedUntil` does not restore an item. |
+| `x:DataRetention`, `x:BlobStore`, `x:Task` | `DataRetention/DataBackup` is a new schema view, not a new method. Backup settings, mirrored blob stores, the store maintenance `backup` task and `SpamFilterMaintenance/updateRules` use existing registry and CLI JSON operations. |
+| Other registry changes | DKIM `rsaKeySize`, JMAP `maxSignatureSize`, bootstrap `publishMx`, and new spam/IMAP/report options are generated. Invalid IDs on registry methods are now reported as `notFound` rather than silently ignored; unsuccessful Set entries remain `ResultErr`. |
+
 Conventions (see [architecture.md](./architecture.md)): planned function names
 are subject-first camelCase (`Email/get` → `emailGet`). Folders are
 `src/`-relative bounded contexts. "safe" means a read-only call an
@@ -36,8 +52,8 @@ when username+password are not both set.
 
 Counts: §1 = 74 HTTP endpoint rows; §2 = 90 standard JMAP methods + 6
 transport rows (plus the metadata capability, which rides on existing
-methods); §3 = 130 registry types + 32 views (generated). Total 332
-rows, of which 331 are assigned to work packages (§4) and 1 (`GET /logo`,
+methods); §3 = 130 registry types + 33 views (generated). Total 333
+rows, of which 332 are assigned to work packages (§4) and 1 (`GET /logo`,
 enterprise static branding asset) is out of scope (§5).
 
 ## 1. HTTP routes
@@ -155,7 +171,7 @@ Planned folders `src/management/` (account/schema/discover/auth) and
 | `GET /api/discover/{email}` (`api/mod.rs:100`)                                              | `managementDiscover`       | `src/management/` | safe; `discoverOidc` in openapi                                                          |
 | `GET /api/account` (`api/mod.rs:110`)                                                       | `managementAccount`        | `src/management/` | safe for self; returns permissions/edition/locale (verified in `docs/local-instance.md`) |
 | `GET /api/schema` → 302 `/api/schema/{sha256}` (`api/mod.rs:115`)                           | `managementSchemaRedirect` | `src/management/` | auth; verified locally                                                                   |
-| `GET /api/schema/{hash}` → gzipped schema JSON (`api/mod.rs:123`)                           | `managementSchema`         | `src/management/` | auth; 168 objects (see §3 cross-check)                                                   |
+| `GET /api/schema/{hash}` → gzipped schema JSON (`api/mod.rs:123`)                           | `managementSchema`         | `src/management/` | auth; 169 objects (see §3 cross-check)                                                   |
 | `GET /api/token/delivery` (`api/mod.rs:180`, needs `LiveDeliveryTest`)                      | `liveDeliveryToken`        | `src/live/`       | 60 s token for `?token=` SSE auth                                                        |
 | `GET /api/token/tracing` (`api/mod.rs:140`, enterprise)                                     | `liveTracingToken`         | `src/live/`       | enterprise-only; pin "Enterprise feature" on community                                   |
 | `GET /api/token/metrics` (`api/mod.rs:160`, enterprise)                                     | `liveMetricsToken`         | `src/live/`       | enterprise-only; pin "Enterprise feature" on community                                   |
@@ -386,7 +402,7 @@ Singletons have no `/query` (see the bottom of `MethodName::parse`, `crates/jmap
 Thin typed helpers (`domainGet`/`domainSet`/`domainQuery`, …) are all built on generic
 `registryGet` / `registrySet` / `registryQuery({objectType})`. Folder for every row: `src/registry/`.
 
-Counts: 130 registry types + 32 views + 6 standard objects = 168 schema objects.
+Counts: 130 registry types + 33 views + 6 standard objects = 169 schema objects.
 
 ### directory — accounts, roles, tenants, credentials
 
@@ -511,7 +527,7 @@ Counts: 130 registry types + 32 views + 6 standard objects = 168 schema objects.
 | Metrics | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysMetrics | Configures metrics collection and export via OpenTelemetry and Prometheus. | `metricsGet` / `metricsSet` |  |
 | x:Metrics/CollectorOtel | view | — (via parent `x:Metrics`) | — |  | — | parent `x:Metrics` |
 | x:Metrics/CollectorPrometheus | view | — (via parent `x:Metrics`) | — |  | — | parent `x:Metrics` |
-| BlobStore | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysBlobStore | Configures the blob storage backend for messages and files. | `blobStoreGet` / `blobStoreSet` | @type: Default, Sharded, S3, Azure, FileSystem, FoundationDb, PostgreSql, MySql |
+| BlobStore | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysBlobStore | Configures the blob storage backend for messages and files. | `blobStoreGet` / `blobStoreSet` | @type: Default, Sharded, S3, Azure, FileSystem, FoundationDb, PostgreSql, MySql, Mirrored |
 | DataStore | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysDataStore | Configures the primary data store backend. | `dataStoreGet` / `dataStoreSet` | @type: RocksDb, Sqlite, FoundationDb, PostgreSql, MySql |
 | Cache | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysCache | Configures in-memory cache sizes for data, DNS records, and authorization tokens. | `cacheGet` / `cacheSet` |  |
 | Search | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysSearch | Configures full-text search indexing for emails, calendars, contacts, files, and tracing. | `searchGet` / `searchSet` |  |
@@ -521,6 +537,7 @@ Counts: 130 registry types + 32 views + 6 standard objects = 168 schema objects.
 | FileStorage | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysFileStorage | Configures file storage limits, compression and encryption. | `fileStorageGet` / `fileStorageSet` |  |
 | DataRetention | singleton | `x:T/get`, `x:T/set` (`ids: ["singleton"]`, no `/query`) | sysDataRetention | Configures data retention policies, expunge schedules, and archival settings. | `dataRetentionGet` / `dataRetentionSet` |  |
 | x:DataRetention/ArchivingRetention | view | — (via parent `x:DataRetention`) | — |  | — | parent `x:DataRetention` |
+| x:DataRetention/DataBackup | view | — (via parent `x:DataRetention`) | — |  | — | parent `x:DataRetention` |
 | x:DataRetention/DataCleanup | view | — (via parent `x:DataRetention`) | — |  | — | parent `x:DataRetention` |
 | x:DataRetention/DataExpunge | view | — (via parent `x:DataRetention`) | — |  | — | parent `x:DataRetention` |
 | x:DataRetention/TelemetryRetention | view | — (via parent `x:DataRetention`) | — |  | — | parent `x:DataRetention` |
@@ -581,10 +598,12 @@ Counts: 130 registry types + 32 views + 6 standard objects = 168 schema objects.
 | BlockedIp | object | `x:T/get`, `x:T/set`, `x:T/query` | sysBlockedIp | Defines a blocked IP address or network range. | `blockedIpGet` / `blockedIpSet` / `blockedIpQuery` |  |
 
 Cross-checks: `crates/registry/src/schema/properties.rs` enum has 130 variants;
-`resources/schema/schema.json.gz` has 168 `objects` keys (162 `x:*` + 6 standard).
+`resources/schema/schema.json.gz` has 169 `objects` keys (163 `x:*` + 6 standard).
 Schema `enterprise` flag is set on: x:AiModel, x:Alert, x:ArchivedItem, x:Metric, x:MetricsStore, x:SpamAi, x:Tenant, x:Trace, x:TracingStore.
 Runtime enterprise gate (`crates/jmap/src/registry/mod.rs:20-30`) covers only: x:MaskedEmail, x:ArchivedItem, x:Metric, x:Trace.
 Standard (non-`x:`) schema objects: AddressBook, Calendar, Mailbox, Principal, SieveScript, VacationResponse.
+
+---
 
 ## 4. Proposed work packages
 
@@ -607,7 +626,7 @@ enterprise/side-effect handling).
 | 7   | `reg-directory`   | `src/registry/` (+ generic helpers)                                                                                                                               | 18 (§3: 16 types + 2 views)                                                                                     | 1                   | S      | builds generic `registryGet/Set/Query` + `account*`, credential (`account_set`) and `@type: User/Group, Ldap/Sql/Oidc` variants first; `MaskedEmail` enterprise-gated; v1 `OAuthGrant` (connected apps); v1.2.1 `Passkey` type + `x:Passkey/registrationOptions` (CLI `passkey`)                                                                                    |
 | 8   | `reg-domains-mta` | `src/registry/`                                                                                                                                                   | 30 (§3: 28 types + 2 views)                                                                                     | 1, 7                | M      | `QueuedMessage` special query/set; `MtaRoute`/`DnsServer` large `@type` unions; many singletons (`ids: ["singleton"]`)                                                                                                                                   |
 | 9   | `reg-filtering`   | `src/registry/`                                                                                                                                                   | 37 (§3: 29 types + 8 views)                                                                                     | 1, 7                | M      | `SpamTrainingSample` special query/set; sieve/report singletons; 8 views ride along; v1.2.1 adds `MailRule`, `BlockedSender`, `SafeSender` (per-account delivery rules and junk-mail lists)                                                                                                                                                                      |
-| 10  | `reg-data`        | `src/registry/`                                                                                                                                                   | 37 (§3: 28 types + 9 views)                                                                                     | 1, 7                | M      | 5 report types share `report_query`/`report_set`; `Log/Metric/Trace/ClusterNode` read-only; `ArchivedItem/Metric/Trace` (+`Alert`, stores) enterprise-gated on community; v1 `IndexQueueStatus`; v1.2.1 adds `ExternalPublicKey` (+`PendingExternalPublicKey` view), `SymmetricKey`, `SmimeTrustAnchor` (encryption key material)                                                                                 |
+| 10  | `reg-data`        | `src/registry/`                                                                                                                                                   | 38 (§3: 28 types + 10 views)                                                                                     | 1, 7                | M      | 5 report types share `report_query`/`report_set`; `Log/Metric/Trace/ClusterNode` read-only; `ArchivedItem/Metric/Trace` (+`Alert`, stores) enterprise-gated on community; v1 `IndexQueueStatus`; v1.2.1 adds `ExternalPublicKey` (+`PendingExternalPublicKey` view), `SymmetricKey`, `SmimeTrustAnchor` (encryption key material)                                                                                 |
 | 11  | `reg-system`      | `src/registry/`                                                                                                                                                   | 40 (§3: 29 types + 11 views)                                                                                     | 1, 7                | M      | `Action` create-only (query rejected, update/destroy fail) with 11 `@type` side effects (`PauseMtaQueue` etc. — never run destructive ones in e2e); `Task` special query/set; `Bootstrap` bootstrap-mode-only; v1 `Metadata` singleton; v1.2.1 adds `CalendarSettings`, `Encryption` (+4 views), `Exchange`; resolve the 3 barrel-name collisions (§3) |
 
 Row arithmetic: 20+38+29+36+25+21+18+30+37+37+40 = 331; plus `GET /logo` (§5) = 332 total rows.

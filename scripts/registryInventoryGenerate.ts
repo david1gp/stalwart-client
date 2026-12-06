@@ -3,7 +3,7 @@
  * section of `docs/api-inventory.md`.
  *
  * Reads `~/opensource/stalwart/resources/schema/schema.json.gz` with
- * `Bun.gunzipSync` (Stalwart tag v1.2.1, commit `0b1342ed`) and prints
+ * `Bun.gunzipSync` (Stalwart tag v1.2.3, commit `a0b3c630`) and prints
  * markdown to stdout. Paste the output into `docs/api-inventory.md` §3.
  *
  * Per-object data comes from the schema file (`objects` entry: `type`,
@@ -14,8 +14,8 @@
  * that behavior is not encoded in the schema file.
  *
  * Cross-checks enforced here: 130 `ObjectType` variants
- * (`crates/registry/src/schema/properties.rs`), 168 schema `objects`
- * (130 types + 32 views + 6 standard JMAP objects).
+ * (`crates/registry/src/schema/properties.rs`), 169 schema `objects`
+ * (130 types + 33 views + 6 standard JMAP objects).
  */
 
 const SCHEMA_GZ = `${process.env.HOME}/opensource/stalwart/resources/schema/schema.json.gz`
@@ -42,8 +42,8 @@ const typeKeys = xKeys.filter((k) => !k.includes("/"))
 const stdKeys = objectKeys.filter((k) => !k.startsWith("x:"))
 
 if (typeKeys.length !== 130) throw new Error(`expected 130 registry types, got ${typeKeys.length}`)
-if (viewKeys.length !== 32) throw new Error(`expected 32 views, got ${viewKeys.length}`)
-if (objectKeys.length !== 168) throw new Error(`expected 168 schema objects, got ${objectKeys.length}`)
+if (viewKeys.length !== 33) throw new Error(`expected 33 views, got ${viewKeys.length}`)
+if (objectKeys.length !== 169) throw new Error(`expected 169 schema objects, got ${objectKeys.length}`)
 
 // --- curated behavioral marks (source-ref'd; not in the schema file) ---
 
@@ -330,7 +330,7 @@ out.push(
   `Thin typed helpers (\`domainGet\`/\`domainSet\`/\`domainQuery\`, …) are all built on generic`,
   `\`registryGet\` / \`registrySet\` / \`registryQuery({objectType})\`. Folder for every row: \`src/registry/\`.`,
   ``,
-  `Counts: 130 registry types + 32 views + 6 standard objects = 168 schema objects.`,
+  `Counts: ${typeKeys.length} registry types + ${viewKeys.length} views + ${stdKeys.length} standard objects = ${objectKeys.length} schema objects.`,
   ``,
 )
 for (const area of AREAS) {
@@ -345,7 +345,7 @@ for (const area of AREAS) {
 }
 out.push(
   `Cross-checks: \`crates/registry/src/schema/properties.rs\` enum has 130 variants;`,
-  `\`resources/schema/schema.json.gz\` has 168 \`objects\` keys (162 \`x:*\` + 6 standard).`,
+  `\`resources/schema/schema.json.gz\` has ${objectKeys.length} \`objects\` keys (${xKeys.length} \`x:*\` + ${stdKeys.length} standard).`,
   `Schema \`enterprise\` flag is set on: ${Object.keys(schema.objects)
     .filter((k) => schema.objects[k].enterprise)
     .join(", ")}.`,
