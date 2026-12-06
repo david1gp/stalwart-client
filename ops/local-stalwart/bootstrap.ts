@@ -2,9 +2,10 @@
 //
 // Usage (normally via start.sh, which sets these env vars):
 //   STALWART_RT=podman STALWART_CONTAINER_NAME=stalwart-client-test \
-//   STALWART_IMAGE=docker.io/stalwartlabs/stalwart:latest \
+//   STALWART_IMAGE=docker.io/stalwartlabs/stalwart:v1.2.3 \
 //   STALWART_HTTP_PORT=18080 STALWART_SMTP_PORT=10025 STALWART_IMAP_PORT=10143 \
 //   STALWART_OPS_DIR=<abs path to ops/local-stalwart> \
+//   STALWART_CONFIG_PATH=<abs path to readable config snapshot> \
 //   STALWART_BASE_URL=http://127.0.0.1:18080 \
 //   STALWART_RECOVERY_PASSWORD=... bun ops/local-stalwart/bootstrap.ts [--keep]
 //
@@ -36,6 +37,7 @@ const HTTP_PORT = must("STALWART_HTTP_PORT")
 const SMTP_PORT = process.env.STALWART_SMTP_PORT ?? "10025"
 const IMAP_PORT = process.env.STALWART_IMAP_PORT ?? "10143"
 const OPS_DIR = process.env.STALWART_OPS_DIR ?? "ops/local-stalwart"
+const CONFIG_PATH = must("STALWART_CONFIG_PATH")
 
 export {}
 const RECOVERY_PASSWORD = must("STALWART_RECOVERY_PASSWORD")
@@ -156,7 +158,7 @@ async function recreateNormal(): Promise<void> {
     "-p",
     `127.0.0.1:${IMAP_PORT}:143`,
     "-v",
-    `${OPS_DIR}/config.json:/etc/stalwart/config.json:ro`,
+    `${CONFIG_PATH}:/etc/stalwart/config.json:ro`,
     "-v",
     `${OPS_DIR}/data:/var/lib/stalwart`,
     IMAGE,

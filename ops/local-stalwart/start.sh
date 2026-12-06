@@ -18,7 +18,7 @@ CONTAINER_NAME="${STALWART_CONTAINER_NAME:-stalwart-client-test}"
 HTTP_PORT="${STALWART_HTTP_PORT:-18080}"
 SMTP_PORT="${STALWART_SMTP_PORT:-10025}"
 IMAP_PORT="${STALWART_IMAP_PORT:-10143}"
-IMAGE="${STALWART_IMAGE:-docker.io/stalwartlabs/stalwart:latest}"
+IMAGE="${STALWART_IMAGE:-docker.io/stalwartlabs/stalwart:v1.2.3}"
 KEEP=0
 if [[ "${1:-}" == "--keep" ]]; then KEEP=1; fi
 export STALWART_KEEP="$KEEP"
@@ -48,6 +48,10 @@ else
   "$RT" rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
 fi
 mkdir -p "$SCRIPT_DIR/data"
+# Stage a readable copy: the source can be group-only on a shared checkout,
+# where its group is not mapped into a rootless container.
+export STALWART_CONFIG_PATH="$SCRIPT_DIR/.env.local-config.json"
+install -m 0644 "$SCRIPT_DIR/config.json" "$STALWART_CONFIG_PATH"
 
 echo "==> starting $CONTAINER_NAME ($IMAGE) in recovery mode for bootstrap"
 # Recovery mode exposes only the management HTTP API on 8080 and provisions
@@ -62,7 +66,7 @@ export STALWART_RECOVERY_ADMIN="admin:${RECOVERY_PASSWORD}"
   -p "127.0.0.1:${HTTP_PORT}:8080" \
   -p "127.0.0.1:${SMTP_PORT}:25" \
   -p "127.0.0.1:${IMAP_PORT}:143" \
-  -v "$SCRIPT_DIR/config.json:/etc/stalwart/config.json:ro" \
+  -v "$STALWART_CONFIG_PATH:/etc/stalwart/config.json:ro" \
   -v "$SCRIPT_DIR/data:/var/lib/stalwart" \
   "$IMAGE" >/dev/null
 

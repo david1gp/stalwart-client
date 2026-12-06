@@ -1,6 +1,6 @@
 # Local Stalwart test instance (for `@adaptive-ds/stalwart-client` E2E)
 
-Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:latest`, community
+Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.2.3`, community
 build) on loopback, seeded non-interactively with a domain, an admin, and two
 test users. Other agents: source `ops/local-stalwart/.env.local` and talk raw
 JMAP to `http://127.0.0.1:18080`.
@@ -59,7 +59,7 @@ accessed until the bootstrap process is complete.`"
 (`crates/jmap/src/registry/query.rs:56-60`, same guard in `get.rs:55`,
 `set.rs:103`).
 
-**We deliberately never enter bootstrap mode.** `ops/local-stalwart/config.json`
+**We deliberately never enter bootstrap mode.** A readable copy of `ops/local-stalwart/config.json`
 is mounted from the start, so even an empty SQLite DB parses as a datastore and
 the server boots in *normal* mode — empty, with zero accounts, i.e. no way to
 authenticate. Setup therefore goes through **recovery mode**

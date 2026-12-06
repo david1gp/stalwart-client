@@ -518,7 +518,7 @@ describe("e2e directory: singletons, enterprise pins and external directories", 
   )
 
   test(
-    "maskedEmailQuery answers with an empty list on community v1.2.1",
+    "maskedEmailQuery answers with an empty list on community v1.2.3",
     async () => {
       const r = await maskedEmailQuery({ config })
       if (!r.success) throw new Error(`maskedEmailQuery failed: ${r.errorMessage}`)

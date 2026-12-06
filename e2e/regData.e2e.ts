@@ -86,11 +86,12 @@ describe("e2e reg-data: report queries are empty on a fresh instance", () => {
   )
 
   test(
-    "reportDestroy on an unparsable id is a silent no-op",
+    "reportDestroy reports notFound for an unparsable id",
     async () => {
-      const r = await reportDestroy({ config, objectType: "ArfExternalReport", ids: ["reg-data-bogus"] })
-      if (!r.success) throw new Error(`destroy failed: ${r.errorMessage} ${r.errorData ?? ""}`)
-      expect(r.data.destroyed ?? []).toEqual([])
+      const id = "reg-data-bogus"
+      const r = await reportDestroy({ config, objectType: "ArfExternalReport", ids: [id] })
+      expect(r.success).toBe(false)
+      if (!r.success) expect(JSON.parse(r.errorData ?? "{}").notDestroyed).toEqual({ [id]: { type: "notFound" } })
     },
     { timeout: 30_000 },
   )
