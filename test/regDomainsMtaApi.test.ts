@@ -892,14 +892,22 @@ describe("reg-domains-mta wire shapes", () => {
     ])
   })
 
-  test("mtaRouteSet sends create/update/destroy through to x:MtaRoute/set", async () => {
+  test("mtaRouteSet forwards nested relay authentication through to x:MtaRoute/set", async () => {
     const { mock, sent } = mockFor({
       "x:MtaRoute/set": { accountId: "a1", created: { c1: { id: "y1" } }, updated: { y1: null }, destroyed: ["z1"] },
     })
     mockHandle(mock)
+    const relay = {
+      "@type": "Relay",
+      name: "test-relay",
+      host: "relay.example.test",
+      allowInvalidCerts: false,
+      implicitTls: true,
+      auth: { "@type": "Basic", username: "relay-user", secret: { "@type": "Value", secret: "test-secret" } },
+    } as const satisfies import("../src/registry/generated/RegistryMtaRouteCreate.js").RegistryMtaRouteCreate
     const r = await mtaRouteSet({
       config: config.data,
-      create: { c1: { name: "e2e.test" } },
+      create: { c1: relay },
       update: { y1: { description: "hi" } },
       destroy: ["z1"],
     })
@@ -908,7 +916,7 @@ describe("reg-domains-mta wire shapes", () => {
     expect(sent[0]?.using).toEqual(["urn:ietf:params:jmap:core", "urn:stalwart:jmap"])
     expect(sent[0]?.methodCalls[0]).toEqual([
       "x:MtaRoute/set",
-      { create: { c1: { name: "e2e.test" } }, update: { y1: { description: "hi" } }, destroy: ["z1"] },
+      { create: { c1: relay }, update: { y1: { description: "hi" } }, destroy: ["z1"] },
       "c1",
     ])
   })

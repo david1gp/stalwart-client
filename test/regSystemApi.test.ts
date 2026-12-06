@@ -617,6 +617,20 @@ describe("regSystem cluster and tasks", () => {
     expect(m.sent[0]?.methodCalls[0]?.[1]).toEqual({ filter: { type: "DmarcReport", status: "Failed" }, limit: 3 })
   })
 
+  test("taskSet forwards a spam rules update task", async () => {
+    const m = regSystemMock(["x:Task/set", { created: { rules: { id: "t1" } } }])
+    mock = m.mock
+    const now = "2026-12-01T00:00:00Z"
+    const rules = {
+      "@type": "SpamFilterMaintenance",
+      maintenanceType: "updateRules",
+      status: { "@type": "Pending", due: now, createdAt: now },
+    } as const satisfies import("../src/registry/generated/RegistryTaskCreate.js").RegistryTaskCreate
+    const result = await taskSet({ config: config.data, create: { rules } })
+    expect(result.success).toBe(true)
+    expect(m.sent[0]?.methodCalls[0]?.[1]).toEqual({ create: { rules } })
+  })
+
   test("taskSet turns a notCreated entry into a ResultErr", async () => {
     const m = regSystemMock(["x:Task/set", { notCreated: { a1: { type: "invalidProperties" } } }])
     mock = m.mock

@@ -10,7 +10,7 @@ const generatedDir = join(repoRoot, "src", "registry", "generated")
 
 // The idempotency test regenerates types from the Stalwart machine-readable
 // schema (AGPL, never vendored). Provenance is pinned to the reviewed
-// /opensource/stalwart tag (v1.2.1); the test passes --schema explicitly so
+// /opensource/stalwart tag (v1.2.3); the test passes --schema explicitly so
 // the recorded source stays reproducible and never depends on $HOME.
 const schemaPath = "/opensource/stalwart/resources/schema/schema.json.gz"
 const hasSchema = await Bun.file(schemaPath).exists()
@@ -80,7 +80,7 @@ describe("registry types cover all 130 management objects", () => {
 
   test("views point at a known method object, never collide with one", () => {
     const objects = new Set(Object.keys(registryObjectTypes))
-    expect(Object.keys(registryViews)).toHaveLength(32)
+    expect(Object.keys(registryViews)).toHaveLength(33)
     for (const [view, entry] of Object.entries(registryViews)) {
       expect(objects.has(view)).toBe(false)
       expect(objects.has(entry.viewOf)).toBe(true)
@@ -91,7 +91,7 @@ describe("registry types cover all 130 management objects", () => {
     expect(registrySchemaInfo.sha256).toMatch(/^[0-9a-f]{64}$/)
     expect(registrySchemaInfo.source).toBe("/opensource/stalwart/resources/schema/schema.json.gz")
     expect(registrySchemaInfo.objectCount).toBe(130)
-    expect(registrySchemaInfo.viewCount).toBe(32)
+    expect(registrySchemaInfo.viewCount).toBe(33)
   })
 })
 
