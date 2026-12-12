@@ -71,6 +71,57 @@ describe("jmapUpload fills the uploadUrl template", () => {
     expect(r.success).toBe(true)
     if (r.success) expect(r.data).toEqual({ accountId: "a1", blobId: "G123", type: "message/rfc822", size: 3 })
   })
+
+  // Stalwart v1.2.4 (crates/jmap/src/api/mod.rs, crates/http/src/request.rs:123-126 and 299-303): an
+  // account shared with the caller but not owned is 403 with the own-account hint; unknown or unshared
+  // accounts are 404 with the same hint (both were a generic 400 before v1.2.4).
+  test("a foreign account returns 403 with the own-account hint", async () => {
+    mock = fetchMockCreate((request) => {
+      const url = new URL(request.url)
+      if (url.pathname === "/jmap/session") return fetchMockJson(jmapTestSessionCreate())
+      if (!url.pathname.startsWith("/jmap/upload/")) throw new Error(`unexpected path ${url.pathname}`)
+      return new Response(
+        JSON.stringify({
+          type: "about:blank",
+          status: 403,
+          title: "Forbidden",
+          detail:
+            "Files can only be uploaded to your own account. Upload to your account and use the returned blobId in the shared account.",
+        }),
+        { status: 403, statusText: "Forbidden", headers: { "Content-Type": "application/problem+json" } },
+      )
+    })
+    const r = await jmapUpload({ config: config.data, accountId: "shared", data: new Uint8Array([1]) })
+    expect(r.success).toBe(false)
+    if (!r.success) {
+      expect(r.statusCode).toBe(403)
+      expect(r.errorData).toContain("Files can only be uploaded to your own account")
+    }
+  })
+
+  test("an unknown account returns 404 Account Not Found", async () => {
+    mock = fetchMockCreate((request) => {
+      const url = new URL(request.url)
+      if (url.pathname === "/jmap/session") return fetchMockJson(jmapTestSessionCreate())
+      if (!url.pathname.startsWith("/jmap/upload/")) throw new Error(`unexpected path ${url.pathname}`)
+      return new Response(
+        JSON.stringify({
+          type: "about:blank",
+          status: 404,
+          title: "Account Not Found",
+          detail:
+            "Files can only be uploaded to your own account. Upload to your account and use the returned blobId in the shared account.",
+        }),
+        { status: 404, statusText: "Not Found", headers: { "Content-Type": "application/problem+json" } },
+      )
+    })
+    const r = await jmapUpload({ config: config.data, accountId: "missing", data: new Uint8Array([1]) })
+    expect(r.success).toBe(false)
+    if (!r.success) {
+      expect(r.statusCode).toBe(404)
+      expect(r.errorData).toContain("Account Not Found")
+    }
+  })
 })
 
 describe("jmapDownload fills the downloadUrl template", () => {
