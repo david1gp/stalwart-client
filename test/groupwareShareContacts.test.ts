@@ -333,6 +333,28 @@ describe("shareNotification ops", () => {
     expect(m.sent[0]?.methodCalls[0]).toEqual(["ShareNotification/get", { accountId: "a1" }, "c1"])
   })
 
+  test("shareNotificationGet reads the shared object's name at top level, apart from changedBy.name (v1.2.4)", async () => {
+    const m = mockMethod("ShareNotification/get", {
+      list: [
+        {
+          id: "n1",
+          name: "Team calendar",
+          objectType: "Calendar",
+          changedBy: { name: "Alice", email: "alice@example.com", principalId: "p1" },
+        },
+      ],
+    })
+    mock = m.mock
+    const r = await shareNotificationGet({ config: config.data, accountId: "a1", properties: ["name", "changedBy"] })
+    expect(r.success).toBe(true)
+    expect(m.sent[0]?.methodCalls[0]?.[1]).toEqual({ accountId: "a1", properties: ["name", "changedBy"] })
+    if (r.success) {
+      const notification = r.data.list[0]
+      expect(notification?.name).toBe("Team calendar")
+      expect(notification?.changedBy?.name).toBe("Alice")
+    }
+  })
+
   test("shareNotificationSet destroys (acknowledges) a notification", async () => {
     const m = mockMethod("ShareNotification/set", { destroyed: ["n1"] })
     mock = m.mock
