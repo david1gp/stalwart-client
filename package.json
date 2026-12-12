@@ -1,6 +1,6 @@
 {
   "name": "@adaptive-ds/stalwart-client",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Result-based TypeScript client and CLI for Stalwart v1.2.4 — JMAP mail, groupware, and the full management registry.",
   "keywords": [
     "stalwart",
