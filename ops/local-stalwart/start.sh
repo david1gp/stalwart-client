@@ -18,7 +18,7 @@ CONTAINER_NAME="${STALWART_CONTAINER_NAME:-stalwart-client-test}"
 HTTP_PORT="${STALWART_HTTP_PORT:-18080}"
 SMTP_PORT="${STALWART_SMTP_PORT:-10025}"
 IMAP_PORT="${STALWART_IMAP_PORT:-10143}"
-IMAGE="${STALWART_IMAGE:-docker.io/stalwartlabs/stalwart:v1.2.3}"
+IMAGE="${STALWART_IMAGE:-docker.io/stalwartlabs/stalwart:v1.2.4}"
 KEEP=0
 if [[ "${1:-}" == "--keep" ]]; then KEEP=1; fi
 export STALWART_KEEP="$KEEP"

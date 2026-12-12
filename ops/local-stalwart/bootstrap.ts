@@ -2,7 +2,7 @@
 //
 // Usage (normally via start.sh, which sets these env vars):
 //   STALWART_RT=podman STALWART_CONTAINER_NAME=stalwart-client-test \
-//   STALWART_IMAGE=docker.io/stalwartlabs/stalwart:v1.2.3 \
+//   STALWART_IMAGE=docker.io/stalwartlabs/stalwart:v1.2.4 \
 //   STALWART_HTTP_PORT=18080 STALWART_SMTP_PORT=10025 STALWART_IMAP_PORT=10143 \
 //   STALWART_OPS_DIR=<abs path to ops/local-stalwart> \
 //   STALWART_CONFIG_PATH=<abs path to readable config snapshot> \
