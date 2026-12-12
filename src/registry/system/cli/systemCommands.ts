@@ -25,6 +25,8 @@ import { blockedIpRemove } from "../blockedIpRemove.js"
 import { blockedIpSet } from "../blockedIpSet.js"
 import { bootstrapGet } from "../bootstrapGet.js"
 import { bootstrapSet } from "../bootstrapSet.js"
+import { brandingGet } from "../brandingGet.js"
+import { brandingSet } from "../brandingSet.js"
 import { enterpriseGet } from "../enterpriseGet.js"
 import { enterpriseSet } from "../enterpriseSet.js"
 import { httpFormGet } from "../httpFormGet.js"
@@ -358,6 +360,12 @@ export const systemCommands = buildRouteMap({
       "Patch the sharing settings singleton",
       (config, properties) => sharingGet({ config, properties }),
       (config, patch) => sharingSet({ config, patch }),
+    ),
+    branding: singletonRoutes(
+      "Read the server-wide branding singleton (login, RSVP and public pages, emails)",
+      "Patch the server-wide branding singleton",
+      (config, properties) => brandingGet({ config, properties }),
+      (config, patch) => brandingSet({ config, patch }),
     ),
     enterprise: singletonRoutes(
       "Read the enterprise licensing singleton",

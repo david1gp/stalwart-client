@@ -44,6 +44,8 @@ import { blockedIpRemove } from "../src/registry/system/blockedIpRemove.js"
 import { blockedIpSet } from "../src/registry/system/blockedIpSet.js"
 import { bootstrapGet } from "../src/registry/system/bootstrapGet.js"
 import { bootstrapSet } from "../src/registry/system/bootstrapSet.js"
+import { brandingGet } from "../src/registry/system/brandingGet.js"
+import { brandingSet } from "../src/registry/system/brandingSet.js"
 import { enterpriseGet } from "../src/registry/system/enterpriseGet.js"
 import { enterpriseSet } from "../src/registry/system/enterpriseSet.js"
 import { httpFormGet } from "../src/registry/system/httpFormGet.js"
@@ -119,7 +121,8 @@ describe("regSystem singleton getters send x:<T>/get with the singleton id", () 
     { label: "webDavGet", fn: webDavGet, method: "x:WebDav/get", key: "maxResults" },
     { label: "securityGet", fn: securityGet, method: "x:Security/get", key: "scanBanPaths" },
     { label: "sharingGet", fn: sharingGet, method: "x:Sharing/get", key: "maxShares" },
-    { label: "enterpriseGet", fn: enterpriseGet, method: "x:Enterprise/get", key: "logo" },
+    { label: "brandingGet", fn: brandingGet, method: "x:Branding/get", key: "displayName" },
+    { label: "enterpriseGet", fn: enterpriseGet, method: "x:Enterprise/get", key: "licenseKey" },
     { label: "bootstrapGet", fn: bootstrapGet, method: "x:Bootstrap/get", key: "defaultDomain" },
     { label: "coordinatorGet", fn: coordinatorGet, method: "x:Coordinator/get", key: "@type" },
     { label: "taskManagerGet", fn: taskManagerGet, method: "x:TaskManager/get", key: "alertAfter" },
@@ -178,6 +181,7 @@ describe("regSystem singleton setters patch update.singleton", () => {
     { label: "webDavSet", fn: webDavSet, method: "x:WebDav/set" },
     { label: "securitySet", fn: securitySet, method: "x:Security/set" },
     { label: "sharingSet", fn: sharingSet, method: "x:Sharing/set" },
+    { label: "brandingSet", fn: brandingSet, method: "x:Branding/set" },
     { label: "enterpriseSet", fn: enterpriseSet, method: "x:Enterprise/set" },
     { label: "bootstrapSet", fn: bootstrapSet, method: "x:Bootstrap/set" },
     { label: "coordinatorSet", fn: coordinatorSet, method: "x:Coordinator/set" },
@@ -807,6 +811,14 @@ describe("regSystem CLI route maps", () => {
 
   const flags = ["--baseUrl", "https://mail.example.com", "--username", "admin", "--password", "pw"]
 
+  test("system branding get prints the branding singleton", async () => {
+    const m = regSystemMock(["x:Branding/get", { list: [{ id: "singleton", displayName: "Acme Mail" }], notFound: [] }])
+    mock = m.mock
+    const out = await runCapture(["system", "branding", "get", ...flags])
+    expect(JSON.parse(out).list[0].displayName).toBe("Acme Mail")
+    expect(m.sent[0]?.methodCalls[0]?.[0]).toBe("x:Branding/get")
+  })
+
   test("system system-settings get prints the singleton", async () => {
     const m = regSystemMock([
       "x:SystemSettings/get",
@@ -869,6 +881,8 @@ describe("regSystem CLI route maps", () => {
     for (const op of [
       "system-settings get",
       "system-settings set",
+      "branding get",
+      "branding set",
       "allowed-ip add",
       "allowed-ip remove",
       "blocked-ip query",

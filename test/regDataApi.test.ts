@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
+import { run } from "@stricli/core"
+import { stalwartClientApp } from "../src/cli/cliApp.js"
 import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { alertGet } from "../src/registry/telemetry/alertGet.js"
 import { alertQuery } from "../src/registry/telemetry/alertQuery.js"
@@ -58,6 +60,9 @@ import { tracingStoreSet } from "../src/registry/telemetry/tracingStoreSet.js"
 import { webHookGet } from "../src/registry/telemetry/webHookGet.js"
 import { webHookQuery } from "../src/registry/telemetry/webHookQuery.js"
 import { webHookSet } from "../src/registry/telemetry/webHookSet.js"
+import { messagingGatewayGet } from "../src/registry/telemetry/messagingGatewayGet.js"
+import { messagingGatewayQuery } from "../src/registry/telemetry/messagingGatewayQuery.js"
+import { messagingGatewaySet } from "../src/registry/telemetry/messagingGatewaySet.js"
 // Load the CLI route maps so import-time wiring errors surface here.
 import "../src/registry/reports/cli/reportsCommands.js"
 import "../src/registry/storage/cli/storageCommands.js"
@@ -391,6 +396,60 @@ describe("reg-data telemetry: tracer, alert and webhook", () => {
     })
   })
 
+  test("alertSet sends the alert channel under `channel` (renamed from emailAlert in v1.2.4)", async () => {
+    await expectWireCall(
+      "alert channel set",
+      () =>
+        alertSet({
+          config: config.data,
+          create: { a1: { channel: { "@type": "Disabled" } } },
+        }),
+      "x:Alert/set",
+      { create: { a1: { channel: { "@type": "Disabled" } } } },
+    )
+  })
+
+  test("messagingGatewayGet fetches a gateway by id", async () => {
+    await expectWireCall(
+      "gateway get",
+      () => messagingGatewayGet({ config: config.data, ids: ["g1"] }),
+      "x:MessagingGateway/get",
+      { ids: ["g1"] },
+    )
+  })
+
+  test("messagingGatewayQuery lists gateway ids", async () => {
+    await expectWireCall(
+      "gateway query",
+      () => messagingGatewayQuery({ config: config.data, limit: 10 }),
+      "x:MessagingGateway/query",
+      { limit: 10 },
+    )
+  })
+
+  test("messagingGatewaySet creates a Telegram bot gateway", async () => {
+    await expectWireCall(
+      "gateway set",
+      () => messagingGatewaySet({ config: config.data, create: { g1: { "@type": "Telegram", enable: false } } }),
+      "x:MessagingGateway/set",
+      { create: { g1: { "@type": "Telegram", enable: false } } },
+    )
+  })
+
+  test("messagingGatewaySet refuses to destroy a gateway an alert still uses", async () => {
+    const sent = sentMockCreate(() => ({
+      notDestroyed: { g1: { type: "objectIsLinked", description: "linked alert" } },
+    }))
+    const result = await messagingGatewaySet({ config: config.data, destroy: ["g1"] })
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      expect(result.op).toBe("messagingGatewaySet")
+      expect(result.errorMessage).toContain("objectIsLinked")
+      expect(JSON.parse(result.errorData ?? "{}").notDestroyed.g1.type).toBe("objectIsLinked")
+    }
+    expect(sent[0]?.methodCalls[0]?.[1]).toEqual({ destroy: ["g1"] })
+  })
+
   test("webHookGet fetches a webhook by id", async () => {
     await expectWireCall("webhook get", () => webHookGet({ config: config.data, ids: ["w1"] }), "x:WebHook/get", {
       ids: ["w1"],
@@ -696,6 +755,11 @@ describe("reg-data set-error paths turn server rejections into ResultErrs", () =
       run: () => webHookSet({ config: config.data, create: { w1: {} } }),
     },
     {
+      label: "messagingGatewaySet surfaces a notCreated entry",
+      op: "messagingGatewaySet",
+      run: () => messagingGatewaySet({ config: config.data, create: { g1: {} } }),
+    },
+    {
       label: "metricsSet surfaces a notUpdated entry",
       op: "metricsSet",
       run: () => metricsSet({ config: config.data, update: { singleton: { metricsPolicy: "bogus" } } }),
@@ -820,5 +884,39 @@ describe("reg-data invalid options fail before any request", () => {
     expect(result.success).toBe(false)
     if (!result.success) expect(result.op).toBe("archivedItemQuery")
     expect(sent).toHaveLength(0)
+  })
+})
+
+describe("reg-data CLI registration: telemetry messaging-gateway through the real app", () => {
+  test("telemetry messaging-gateway get sends x:MessagingGateway/get with the ids flag", async () => {
+    const sent = sentMockCreate(() => ({ list: [{ id: "g1", "@type": "Telegram" }], notFound: [] }))
+    const lines: string[] = []
+    const context = {
+      process: {
+        stdout: { write: (chunk: string) => void lines.push(chunk) },
+        stderr: { write: () => true },
+        env: {},
+      },
+    }
+    await run(
+      stalwartClientApp,
+      [
+        "telemetry",
+        "messaging-gateway",
+        "get",
+        "--baseUrl",
+        "https://mail.example.com",
+        "--username",
+        "admin",
+        "--password",
+        "pw",
+        "--ids",
+        "g1",
+      ],
+      context as never,
+    )
+    expect(JSON.parse(lines.join("")).list[0].id).toBe("g1")
+    expect(sent).toHaveLength(1)
+    expect(sent[0]?.methodCalls[0]).toEqual(["x:MessagingGateway/get", { ids: ["g1"] }, "c1"])
   })
 })

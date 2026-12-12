@@ -8,6 +8,7 @@ import { oauthCommands } from "../oauth/cli/oauthCommands.js"
 import { registryCommands } from "../registry/cli/registryCommands.js"
 import { scimCommands } from "../scim/cli/scimCommands.js"
 import { autodiscoverCommands } from "../autodiscover/cli/autodiscoverCommands.js"
+import { publicBrandCommands } from "../branding/cli/publicBrandCommands.js"
 import { calendarRsvpCommands } from "../calendarRsvp/cli/calendarRsvpCommands.js"
 import { formsCommands } from "../forms/cli/formsCommands.js"
 import { wellKnownCommands } from "../wellKnown/cli/wellKnownCommands.js"
@@ -91,6 +92,7 @@ const routes = buildRouteMap({
     autodiscover: autodiscoverCommands,
     forms: formsCommands,
     "calendar-rsvp": calendarRsvpCommands,
+    "public-brand": publicBrandCommands,
     sieve: sieveScriptsCommands,
     blob: blobsCommands,
     quota: quotasCommands,

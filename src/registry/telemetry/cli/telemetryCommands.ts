@@ -14,6 +14,9 @@ import { eventTracingLevelSet } from "../eventTracingLevelSet.js"
 import { logGet } from "../logGet.js"
 import { logQuery } from "../logQuery.js"
 import type { LogQueryOptions } from "../logQueryOptionsSchema.js"
+import { messagingGatewayGet } from "../messagingGatewayGet.js"
+import { messagingGatewayQuery } from "../messagingGatewayQuery.js"
+import { messagingGatewaySet } from "../messagingGatewaySet.js"
 import { metricGet } from "../metricGet.js"
 import { metricQuery } from "../metricQuery.js"
 import { metricsGet } from "../metricsGet.js"
@@ -273,6 +276,22 @@ export const telemetryCommands = buildRouteMap({
         set: setRoute("x:Alert/set — create, update or destroy alert rules", alertSet),
       },
       docs: { brief: "Metric-condition alert rules" },
+    }),
+    "messaging-gateway": buildRouteMap({
+      routes: {
+        get: getRoute("x:MessagingGateway/get — fetch messaging gateways (enterprise-only)", messagingGatewayGet),
+        query: queryRoute(
+          "x:MessagingGateway/query — list messaging gateway ids (enterprise-only)",
+          messagingGatewayQuery,
+        ),
+        set: setRoute(
+          "x:MessagingGateway/set — create, update or destroy messaging gateways (enterprise-only)",
+          messagingGatewaySet,
+        ),
+      },
+      docs: {
+        brief: "Accounts that send alert texts and chat messages (Twilio, HTTP SMS, Telegram, Matrix, WhatsApp, Slack)",
+      },
     }),
     "web-hook": buildRouteMap({
       routes: {
