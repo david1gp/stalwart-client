@@ -2,9 +2,9 @@
 
 Run your Stalwart mail server from TypeScript: send mail, manage calendars and contacts, and automate every server setting — all type-safe, all from one package.
 
-Full JMAP coverage (mail, MDN disposition notifications, calendars, availability, address books, files, sharing, quotas, push, object metadata) plus the complete Stalwart management registry (130 object types), passkey login support, OAuth/OIDC, SCIM 2.0, and live telemetry. Every fallible call returns a `Result`, every input and response is Valibot-validated, and everything is also available as a JSON CLI.
+Full JMAP coverage (mail, MDN disposition notifications, calendars, availability, address books, files, sharing, quotas, push, object metadata) plus the complete Stalwart management registry (132 object types), passkey login support, OAuth/OIDC, SCIM 2.0, and live telemetry. Every fallible call returns a `Result`, every input and response is Valibot-validated, and everything is also available as a JSON CLI.
 
-Compatible with Stalwart v1.2.3. The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
+Compatible with Stalwart v1.2.4. The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
 
 [![npm](https://img.shields.io/npm/v/%40adaptive-ds%2Fstalwart-client)](https://www.npmjs.com/package/@adaptive-ds/stalwart-client)
 [![license](https://img.shields.io/npm/l/%40adaptive-ds%2Fstalwart-client)](./LICENSE)
@@ -92,10 +92,10 @@ if (!configured.success) throw new Error(configured.errorMessage)
 - **Mail (JMAP)** — mailboxes, threads, emails (get/query/set/copy/import/parse/send), MDN disposition notifications (send/parse), search snippets, identities, submissions, vacation responses
 - **Groupware (JMAP)** — principals and availability, calendars, calendar events and notifications, participant identities, Sieve scripts, blobs, quotas, push subscriptions, address books, contact cards, file nodes, share notifications
 - **Transports** — JMAP over HTTP, EventSource (SSE), and WebSocket, plus blob upload/download
-- **Server management (registry)** — all 130 generated Stalwart management object types (domains, DKIM, certificates, MTA, spam, Sieve, lookups, reports, telemetry, storage, cluster, tasks, groupware settings, OAuth grants, index queues, passkeys, mail rules, encryption, Exchange settings) plus 33 views, with typed get/set/query and a generic escape hatch for the rest
+- **Server management (registry)** — all 132 generated Stalwart management object types (domains, DKIM, certificates, MTA, spam, Sieve, lookups, reports, telemetry, alerts and messaging gateways, storage, cluster, tasks, branding, groupware settings, OAuth grants, index queues, passkeys, mail rules, encryption, Exchange settings) plus 36 views, with typed get/set/query and a generic escape hatch for the rest
 - **OAuth/OIDC** — discovery, device and authorization-code flows, PKCE helpers, token issuance and introspection, UserInfo, client registration, passkey login challenge transport (the WebAuthn ceremony itself happens in your browser or platform authenticator — the client only moves challenges and assertions)
 - **SCIM 2.0** — users, groups, bulk, search, and service discovery
-- **HTTP helpers** — `.well-known` discovery, Outlook autodiscover, contact forms, calendar RSVP pages, health and Prometheus metrics
+- **HTTP helpers** — `.well-known` discovery, Outlook autodiscover, contact forms, calendar RSVP pages, public branding (`GET /branding`), health and Prometheus metrics
 
 One export per file, named after its subject (`emailGet`, not `getEmail`). Every operation is exported from the package root and is also importable by its bounded-context path, for example:
 
@@ -181,6 +181,14 @@ stalwart-client registry get --type NetworkListener --id imap
 stalwart-client domains domain get --id example.com
 stalwart-client mta mta-route list
 stalwart-client spam settings get
+stalwart-client system branding get
+stalwart-client telemetry messaging-gateway query
+```
+
+The public brand (`GET /branding`, anonymous) takes an optional host, language, and RSVP token:
+
+```sh
+stalwart-client public-brand get --domain mail.example.com --lang de
 ```
 
 Registry writes need an admin account (the server rejects non-admins with `forbidden`).
@@ -282,6 +290,15 @@ if (!result.success) {
 
 `errorData` on failures is always a JSON-stringified server payload (never an object). Transport, HTTP, timeout, and validation failures are returned as errors, not thrown — `try/catch` is for your own bugs, not for API errors.
 
+## Upgrading to Stalwart v1.2.4
+
+- **Alerts:** `emailAlert` is renamed `channel` (default `{"@type":"Disabled"}`). Email alerts keep working as the `Email` channel, so rewrite `{"emailAlert":{"@type":"Enabled",…}}` as `{"channel":{"@type":"Email",…}}`. The `Sms`, `WhatsApp`, `Telegram`, `Matrix` and `Slack` channels name a `x:MessagingGateway` (`telemetry messaging-gateway set` creates one); `Webhook`, `Ntfy`, `Gotify` and `PagerDuty` need none. A gateway that an alert still uses cannot be destroyed (`objectIsLinked`).
+- **Logos and branding:** `logo` is removed from domains, tenants and the enterprise singleton. Use `branding` on domains and tenants, and `system branding set` for the server. `x:CalendarAlarm.template`, `x:CalendarScheduling.emailTemplate` and `httpRsvpTemplate` are removed; drop them from patches.
+- **Archived items:** the archival fields (`accountId`, `archivedAt`, `blobId`, and the title, name, sender, subject, received or start time) are immutable. Patches that change them are refused.
+- **Share notifications:** top-level `name` is now the shared object's name (a string). The sharer's name is `changedBy.name`.
+- **Uploads:** `jmapUpload` and `blobHttpUpload` return `statusCode` 403 for a shared account the caller does not own, and 404 for an unknown or unshared account. Both carry the own-account hint in the error data (previously a generic 400).
+- **Permissions:** the Administrator role needs `sysBrandingGet`, `sysBrandingUpdate` and `sysMessagingGateway*`. Existing servers add them through the recovery administrator or by restarting once with `STALWART_UPDATE_ROLE_PERMISSIONS=true`.
+
 ## Upgrading from client 0.3.x
 
 - **Authenticated relay routes:** replace `authUsername` and `authSecret` with `auth`, and re-enter credentials after upgrading the server. For username/password use `{"@type":"Basic","username":"relay-user","secret":{"@type":"Value","secret":"…"}}`. The generated union also supports the server’s OAuth token/client variants. Use `mtaRouteSet` or `stalwart-client mta mta-route set --updateJson …`.
@@ -302,7 +319,7 @@ bun run build    # emit dist/
 bun run test:e2e:local  # full e2e suite against a throwaway local Stalwart
 ```
 
-Regenerate the derived sources from the Stalwart schema at tag v1.2.3 (commit `a0b3c630`):
+Regenerate the derived sources from the Stalwart schema at tag v1.2.4 (commit `efe45e298`):
 
 ```sh
 bun scripts/registryTypesGenerate.ts --schema /opensource/stalwart/resources/schema/schema.json.gz --out src/registry/generated

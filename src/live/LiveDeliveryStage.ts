@@ -34,6 +34,12 @@ export type LiveDeliveryStage =
   | { type: "tlsaLookupError"; elapsed: number; reason: string }
   | { type: "ipLookupStart" }
   | { type: "ipLookupSuccess"; remoteIps: string[]; elapsed: number }
+  /**
+   * `reason` is free text (no enum). Since Stalwart v1.2.4 it can be
+   * `"Host resolves loopback address"`: the live test refuses loopback and unspecified
+   * addresses (including IPv4-mapped ones) and stops when every resolved address is refused.
+   * `"No IP addresses found for host"` and resolver error text keep their earlier meaning.
+   */
   | { type: "ipLookupError"; reason: string; elapsed: number }
   | { type: "connectionStart"; remoteIp: string }
   | { type: "connectionSuccess"; elapsed: number }

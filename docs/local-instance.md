@@ -1,6 +1,6 @@
 # Local Stalwart test instance (for `@adaptive-ds/stalwart-client` E2E)
 
-Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.2.3`, community
+Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.2.4`, community
 build) on loopback, seeded non-interactively with a domain, an admin, and two
 test users. Other agents: source `ops/local-stalwart/.env.local` and talk raw
 JMAP to `http://127.0.0.1:18080`.
@@ -269,8 +269,9 @@ curl -s -u alice@example.test:<pw> $B/api/account
 #   but NOT sysDomain*/sysAccount* management (those calls → forbidden).
 curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" -u admin:… $B/api/schema
 # → 302 /api/schema/<sha256>; GET that (authenticated) → gzipped schema JSON
-#   (153 objects in v1, Content-Encoding: gzip; 150 pre-v1)
+#   (v1.2.4: 174 objects = 132 types + 36 views + 6 standard; Content-Encoding: gzip)
 #   (crates/http/src/api/mod.rs:117-140).
+# Permission counts above were observed on v1.2.3; re-check them on v1.2.4.
 curl -s $B/healthz/live   # → {"detail":"OK","status":200,…} (no auth)
 curl -s $B/healthz/ready  # same shape; 503 while storage uninitialized
 ```
@@ -286,6 +287,13 @@ curl -s $B/healthz/ready  # same shape; 503 while storage uninitialized
   Enterprise edition…"` on this community image — asserted at
   `crates/jmap/src/registry/mod.rs:41` via `assert_enterprise_object`
   (`query.rs:62`). Client code must surface, not retry, these.
+- v1.2.4 upgrade: administrator roles created by earlier versions lack
+  `sysBrandingGet`/`sysBrandingUpdate` and `sysMessagingGateway*`. Fresh
+  instances get them. A reused data dir (`start.sh --keep`) needs one restart with
+  `STALWART_UPDATE_ROLE_PERMISSIONS=true` (then unset it), or branding and messaging
+  gateway calls are refused for the admin.
+- `x:MessagingGateway/*` and `x:Alert/*` dispatch is compiled only into enterprise
+  builds (`crates/jmap/src/registry/get.rs:217-220`); do not expect them on this image.
 - `x:Bootstrap/get` in normal mode returns `notFound: ["singleton"]` (same for
   the recovery admin in recovery mode) — normal post-setup signal.
 - `using` may omit `urn:stalwart:jmap` and registry calls still work; keep
