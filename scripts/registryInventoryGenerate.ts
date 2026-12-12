@@ -3,7 +3,7 @@
  * section of `docs/api-inventory.md`.
  *
  * Reads `~/opensource/stalwart/resources/schema/schema.json.gz` with
- * `Bun.gunzipSync` (Stalwart tag v1.2.3, commit `a0b3c630`) and prints
+ * `Bun.gunzipSync` (Stalwart tag v1.2.4, commit `efe45e298`) and prints
  * markdown to stdout. Paste the output into `docs/api-inventory.md` §3.
  *
  * Per-object data comes from the schema file (`objects` entry: `type`,
@@ -13,9 +13,9 @@
  * Stalwart source — each carries its `crates/...:line` reference — because
  * that behavior is not encoded in the schema file.
  *
- * Cross-checks enforced here: 130 `ObjectType` variants
- * (`crates/registry/src/schema/properties.rs`), 169 schema `objects`
- * (130 types + 33 views + 6 standard JMAP objects).
+ * Cross-checks enforced here: 132 registry types (`ObjectType` variants in
+ * `crates/registry/src/schema/properties.rs`), 36 views and 174 schema `objects`
+ * (132 types + 36 views + 6 standard JMAP objects).
  */
 
 const SCHEMA_GZ = `${process.env.HOME}/opensource/stalwart/resources/schema/schema.json.gz`
@@ -41,16 +41,17 @@ const viewKeys = xKeys.filter((k) => k.includes("/"))
 const typeKeys = xKeys.filter((k) => !k.includes("/"))
 const stdKeys = objectKeys.filter((k) => !k.startsWith("x:"))
 
-if (typeKeys.length !== 130) throw new Error(`expected 130 registry types, got ${typeKeys.length}`)
-if (viewKeys.length !== 33) throw new Error(`expected 33 views, got ${viewKeys.length}`)
-if (objectKeys.length !== 169) throw new Error(`expected 169 schema objects, got ${objectKeys.length}`)
+if (typeKeys.length !== 132) throw new Error(`expected 132 registry types, got ${typeKeys.length}`)
+if (viewKeys.length !== 36) throw new Error(`expected 36 views, got ${viewKeys.length}`)
+if (objectKeys.length !== 174) throw new Error(`expected 174 schema objects, got ${objectKeys.length}`)
 
 // --- curated behavioral marks (source-ref'd; not in the schema file) ---
 
-// Runtime enterprise gate: crates/jmap/src/registry/mod.rs:20-30.
-// On community these fail with "Enterprise feature"; assert_enterprise_object
-// is checked in query.rs:62, get.rs:61, set.rs:109.
-const RUNTIME_ENTERPRISE = new Set(["MaskedEmail", "ArchivedItem", "Metric", "Trace"])
+// Runtime enterprise gate: crates/jmap/src/registry/mod.rs:20-30 (v1.2.4 matches
+// ArchivedItem | Metric | Trace only). On community these fail with "Enterprise feature";
+// assert_enterprise_object is checked in query.rs:65, get.rs:67, set.rs:918.
+// MaskedEmail is NOT gated: it answers an empty list on community (e2e regDirectory).
+const RUNTIME_ENTERPRISE = new Set(["ArchivedItem", "Metric", "Trace"])
 // Create-only: update/destroy always fail —
 // crates/jmap/src/registry/mapping/action.rs:43-45.
 const CREATE_ONLY = new Set(["Action"])
@@ -59,44 +60,45 @@ const CREATE_ONLY = new Set(["Action"])
 const READ_ONLY = new Set(["Log", "Metric", "Trace", "ClusterNode"])
 // Special query mappings — crates/jmap/src/registry/query.rs.
 const QUERY_SPECIAL: Record<string, string> = {
-  ArfExternalReport: "query.rs:65 special report_query",
-  DmarcExternalReport: "query.rs:65 special report_query",
-  TlsExternalReport: "query.rs:65 special report_query",
-  DmarcInternalReport: "query.rs:65 special report_query",
-  TlsInternalReport: "query.rs:65 special report_query",
-  ArchivedItem: "query.rs:82 archived_item_query (enterprise)",
-  Metric: "query.rs:94 metric_query (enterprise)",
-  Trace: "query.rs:104 trace_query (enterprise)",
-  SpamTrainingSample: "query.rs:113 spam_sample_query",
-  QueuedMessage: "query.rs:122 queued_message_query",
-  ClusterNode: "query.rs:131 cluster_node_query",
-  ApiKey: "query.rs:140 credential_query",
-  AppPassword: "query.rs:140 credential_query",
-  Task: "query.rs:151 task_query",
-  Log: "query.rs:160 log_query",
-  Action: "query.rs:169 query rejected (Actions cannot be queried)",
+  ArfExternalReport: "query.rs:72 special report_query",
+  DmarcExternalReport: "query.rs:72 special report_query",
+  TlsExternalReport: "query.rs:72 special report_query",
+  DmarcInternalReport: "query.rs:72 special report_query",
+  TlsInternalReport: "query.rs:72 special report_query",
+  ArchivedItem: "query.rs:86 archived_item_query (enterprise)",
+  Metric: "query.rs:97 metric_query (enterprise)",
+  Trace: "query.rs:107 trace_query (enterprise)",
+  SpamTrainingSample: "query.rs:116 spam_sample_query",
+  QueuedMessage: "query.rs:125 queued_message_query",
+  ClusterNode: "query.rs:134 cluster_node_query",
+  ApiKey: "query.rs:144 credential_query",
+  AppPassword: "query.rs:144 credential_query",
+  Task: "query.rs:163 task_query",
+  Log: "query.rs:172 log_query",
+  Action: "query.rs:216 query rejected (Actions cannot be queried)",
 }
 // Special set handlers — crates/jmap/src/registry/set.rs + mapping/*.
 const SET_SPECIAL: Record<string, string> = {
-  ArfExternalReport: "set.rs:745 special report_set",
-  DmarcExternalReport: "set.rs:745 special report_set",
-  TlsExternalReport: "set.rs:745 special report_set",
-  DmarcInternalReport: "set.rs:745 special report_set",
-  TlsInternalReport: "set.rs:745 special report_set",
-  ArchivedItem: "set.rs:751 archived_item_set (enterprise)",
-  SpamTrainingSample: "set.rs:755 spam_sample_set",
-  AccountSettings: "set.rs:762 account_set",
-  ApiKey: "set.rs:762 account_set",
-  AccountPassword: "set.rs:762 account_set",
-  AppPassword: "set.rs:762 account_set",
-  QueuedMessage: "set.rs:766 queued_message_set",
-  Task: "set.rs:770 task_set",
-  Action: "set.rs:772 action_set (create-only)",
-  Bootstrap: "set.rs:776 bootstrap_set",
-  Log: "set.rs:780 read-only (all set ops fail)",
-  Metric: "set.rs:780 read-only (all set ops fail)",
-  Trace: "set.rs:780 read-only (all set ops fail)",
-  ClusterNode: "set.rs:780 read-only (all set ops fail)",
+  ArfExternalReport: "set.rs:1112 special report_set",
+  DmarcExternalReport: "set.rs:1112 special report_set",
+  TlsExternalReport: "set.rs:1112 special report_set",
+  DmarcInternalReport: "set.rs:1112 special report_set",
+  TlsInternalReport: "set.rs:1112 special report_set",
+  ArchivedItem: "set.rs:1118 archived_item_set (enterprise)",
+  SpamTrainingSample: "set.rs:1123 spam_sample_set",
+  AccountSettings: "set.rs:1134 account_set",
+  ApiKey: "set.rs:1134 account_set",
+  AccountPassword: "set.rs:1134 account_set",
+  AppPassword: "set.rs:1134 account_set",
+  Passkey: "set.rs:1134 account_set",
+  QueuedMessage: "set.rs:1137 queued_message_set",
+  Task: "set.rs:1144 task_set",
+  Action: "set.rs:1162 action_set (create-only)",
+  Bootstrap: "set.rs:1164 bootstrap_set",
+  Log: "set.rs:1179 read-only (all set ops fail)",
+  Metric: "set.rs:1172 read-only (all set ops fail)",
+  Trace: "set.rs:1172 read-only (all set ops fail)",
+  ClusterNode: "set.rs:1179 read-only (all set ops fail)",
 }
 
 // --- management areas (every type assigned exactly once) ---
@@ -206,6 +208,7 @@ const AREAS: { name: string; folder: string; members: string[] }[] = [
       "Metric",
       "Tracer",
       "Alert",
+      "MessagingGateway",
       "WebHook",
       "Metrics",
       "BlobStore",
@@ -231,6 +234,7 @@ const AREAS: { name: string; folder: string; members: string[] }[] = [
     members: [
       "SystemSettings",
       "Bootstrap",
+      "Branding",
       "Enterprise",
       "Action",
       "Task",
@@ -344,7 +348,7 @@ for (const area of AREAS) {
   out.push(``)
 }
 out.push(
-  `Cross-checks: \`crates/registry/src/schema/properties.rs\` enum has 130 variants;`,
+  `Cross-checks: \`crates/registry/src/schema/properties.rs\` enum has 132 variants;`,
   `\`resources/schema/schema.json.gz\` has ${objectKeys.length} \`objects\` keys (${xKeys.length} \`x:*\` + ${stdKeys.length} standard).`,
   `Schema \`enterprise\` flag is set on: ${Object.keys(schema.objects)
     .filter((k) => schema.objects[k].enterprise)
