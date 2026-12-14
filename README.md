@@ -317,7 +317,6 @@ bun install
 bun run check    # format:check + type-check + 800+ unit tests
 bun run build    # emit dist/
 bun run test:e2e        # throwaway local Stalwart (start ops/local-stalwart/start.sh first)
-bun run test:e2e:local  # alias retained for the isolated harness
 bun run test:e2e:production  # explicitly targets live; tests mutate server data
 ```
 
