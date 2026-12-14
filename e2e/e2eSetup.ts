@@ -4,8 +4,8 @@ import type { StalwartClientConfig } from "../src/client/stalwartClientConfigSch
 /**
  * Shared E2E setup: fail-closed target selection.
  *
- * `STALWART_E2E_TARGET` must be set explicitly to `live` or `local`.
- * There is no default environment.
+ * `STALWART_E2E_TARGET` defaults to the isolated `local` harness.
+ * The potentially destructive `live` target requires explicit selection.
  *
  * Live target reads the process env as-is (Bun auto-loads `.env`).
  * Local target reads ONLY `ops/local-stalwart/.env.local` for every
@@ -20,19 +20,13 @@ const ALLOWED_TARGETS = E2E_TARGETS.join(", ")
 
 /**
  * Resolve the e2e target without touching the network.
- * Throws before any JMAP/IMAP/HTTP mail request when unset or unknown.
+ * Throws before any JMAP/IMAP/HTTP mail request for an unknown target.
  */
 export function resolveE2eTarget(env: Record<string, string | undefined> = process.env): E2eTarget {
   const raw = env.STALWART_E2E_TARGET
-  if (raw === undefined || raw.trim() === "") {
-    throw new Error(
-      `STALWART_E2E_TARGET is not set (expected one of: ${ALLOWED_TARGETS}). There is no default environment.`,
-    )
-  }
+  if (raw === undefined) return "local"
   if (raw !== "live" && raw !== "local") {
-    throw new Error(
-      `Unknown STALWART_E2E_TARGET=${JSON.stringify(raw)} (expected one of: ${ALLOWED_TARGETS}). There is no default environment.`,
-    )
+    throw new Error(`Unknown STALWART_E2E_TARGET=${JSON.stringify(raw)} (expected one of: ${ALLOWED_TARGETS}).`)
   }
   return raw
 }

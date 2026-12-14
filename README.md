@@ -316,7 +316,9 @@ Requirements are Bun 1.3+ and Node.js 22+.
 bun install
 bun run check    # format:check + type-check + 800+ unit tests
 bun run build    # emit dist/
-bun run test:e2e:local  # full e2e suite against a throwaway local Stalwart
+bun run test:e2e        # throwaway local Stalwart (start ops/local-stalwart/start.sh first)
+bun run test:e2e:local  # alias retained for the isolated harness
+bun run test:e2e:production  # explicitly targets live; tests mutate server data
 ```
 
 Regenerate the derived sources from the Stalwart schema at tag v1.2.4 (commit `efe45e298`):

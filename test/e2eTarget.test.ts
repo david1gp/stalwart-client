@@ -1,20 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { loadE2eEnv, resolveE2eTarget, stalwartE2eSetup } from "../e2e/e2eSetup.js"
+import { loadE2eEnv, resolveE2eTarget } from "../e2e/e2eSetup.js"
 
-describe("e2e target resolver fails closed with no default", () => {
-  test("unset target throws naming the var, allowed values, and no-default sentence", () => {
-    let error: unknown
-    try {
-      resolveE2eTarget({})
-    } catch (error_) {
-      error = error_
-    }
-    expect(error).toBeInstanceOf(Error)
-    const message = (error as Error).message
-    expect(message).toContain("STALWART_E2E_TARGET")
-    expect(message).toContain("live")
-    expect(message).toContain("local")
-    expect(message).toContain("There is no default environment.")
+describe("e2e target resolver defaults safely", () => {
+  test("unset target selects the isolated local harness", () => {
+    expect(resolveE2eTarget({})).toBe("local")
   })
 
   test("empty and whitespace targets throw the same fail-closed error", () => {
@@ -26,7 +15,7 @@ describe("e2e target resolver fails closed with no default", () => {
         message = (error as Error).message
       }
       expect(message).toContain("STALWART_E2E_TARGET")
-      expect(message).toContain("There is no default environment.")
+      expect(message).toContain("expected one of")
     }
   })
 
@@ -41,7 +30,7 @@ describe("e2e target resolver fails closed with no default", () => {
     expect(message).toContain("staging")
     expect(message).toContain("live")
     expect(message).toContain("local")
-    expect(message).toContain("There is no default environment.")
+    expect(message).toContain("expected one of")
   })
 
   test("explicit live and local targets resolve", () => {
@@ -51,15 +40,15 @@ describe("e2e target resolver fails closed with no default", () => {
 })
 
 describe("e2e env loader refuses mismatched combos before network", () => {
-  test("unset target rejects before any mail request", async () => {
-    let message = ""
+  test("unset target never falls back to ambient live credentials", async () => {
+    const input = { STALWART_BASE_URL: "https://mail.example.com", STALWART_TOKEN: "ambient-token" }
     try {
-      await loadE2eEnv({})
+      const result = await loadE2eEnv(input)
+      expect(result.target).toBe("local")
+      expect(result.env.STALWART_TOKEN).not.toBe("ambient-token")
     } catch (error) {
-      message = (error as Error).message
+      expect((error as Error).message).toContain("STALWART_E2E_TARGET=local")
     }
-    expect(message).toContain("STALWART_E2E_TARGET")
-    expect(message).toContain("There is no default environment.")
   })
 
   test("live target refuses loopback base URLs", async () => {
@@ -83,16 +72,5 @@ describe("e2e env loader refuses mismatched combos before network", () => {
     })
     expect(target).toBe("live")
     expect(env["STALWART_BASE_URL"]).toBe("https://mail.example.com")
-  })
-
-  test("stalwartE2eSetup with no target throws before config/network", async () => {
-    let message = ""
-    try {
-      await stalwartE2eSetup({})
-    } catch (error) {
-      message = (error as Error).message
-    }
-    expect(message).toContain("STALWART_E2E_TARGET")
-    expect(message).toContain("There is no default environment.")
   })
 })

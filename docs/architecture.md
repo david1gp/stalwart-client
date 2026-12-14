@@ -220,7 +220,8 @@ and the test passes.
 Setup: `e2e/e2eSetup.ts` loads config from `.env` (live) or
 `ops/local-stalwart/.env.local` when `STALWART_E2E_TARGET=local`;
 `e2e/e2eRunId.ts` namespaces throwaway objects. Scripts:
-`bun run test:e2e` (live `.env`), `bun run test:e2e:local` (local harness).
+`bun run test:e2e` (local harness; also available as `test:e2e:local`),
+`bun run test:e2e:production` (explicit live `.env`).
 One `e2e/<ctx>.e2e.ts` per context; place strict reverse-order teardown in
 `afterAll` (best-effort, never `throw` inside cleanup — log and continue).
 
