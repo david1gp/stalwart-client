@@ -323,7 +323,7 @@ bun run test:e2e:production  # explicitly targets live; tests mutate server data
 Regenerate the derived sources from the Stalwart schema at tag v1.2.4 (commit `efe45e298`):
 
 ```sh
-bun scripts/registryTypesGenerate.ts --schema /opensource/stalwart/resources/schema/schema.json.gz --out src/registry/generated
+bun scripts/registryTypesGenerate.ts --schema-repo /opensource/stalwart --schema-rev efe45e298 --out src/registry/generated
 bun scripts/registryInventoryGenerate.ts  # paste stdout into docs/api-inventory.md §3
 bun run index:generate  # after adding files; never edit src/index.ts by hand
 ```

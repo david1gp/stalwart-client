@@ -9,12 +9,21 @@ const repoRoot = join(import.meta.dir, "..")
 const generatedDir = join(repoRoot, "src", "registry", "generated")
 
 // The idempotency test regenerates types from the Stalwart machine-readable
-// schema (AGPL, never vendored). Provenance is pinned to the reviewed
-// /opensource/stalwart tag (v1.2.4); the test passes --schema explicitly so
-// the recorded source stays reproducible and never depends on $HOME.
-const schemaPath = "/opensource/stalwart/resources/schema/schema.json.gz"
-const hasSchema = await Bun.file(schemaPath).exists()
+// schema (AGPL, never vendored). It reads the pinned release commit (v1.2.4,
+// efe45e298) from /opensource/stalwart via git, not the working tree, which
+// moves on with newer releases.
+const schemaRepo = "/opensource/stalwart"
+const schemaCommit = "efe45e298"
+const hasSchema = await schemaAvailable()
 const idempotencyTest = hasSchema ? test : test.skip
+
+async function schemaAvailable(): Promise<boolean> {
+  const proc = Bun.spawn(["git", "-C", schemaRepo, "cat-file", "-e", schemaCommit], {
+    stdout: "ignore",
+    stderr: "ignore",
+  })
+  return (await proc.exited) === 0
+}
 
 async function generatedSnapshot(dir: string): Promise<Map<string, string>> {
   const files = (await readdir(dir)).filter((f) => f.endsWith(".ts")).sort()
@@ -32,11 +41,23 @@ describe("registry types generation is idempotent, not stale", () => {
       // Inside the repo: biome refuses to format files outside the project root.
       const tempDir = await mkdtemp(join(repoRoot, ".tmp-registry-generated-"))
       try {
-        const proc = Bun.spawn(["bun", "scripts/registryTypesGenerate.ts", "--schema", schemaPath, "--out", tempDir], {
-          cwd: repoRoot,
-          stdout: "pipe",
-          stderr: "pipe",
-        })
+        const proc = Bun.spawn(
+          [
+            "bun",
+            "scripts/registryTypesGenerate.ts",
+            "--schema-repo",
+            schemaRepo,
+            "--schema-rev",
+            schemaCommit,
+            "--out",
+            tempDir,
+          ],
+          {
+            cwd: repoRoot,
+            stdout: "pipe",
+            stderr: "pipe",
+          },
+        )
         const [stdout, stderr, exitCode] = await Promise.all([
           new Response(proc.stdout).text(),
           new Response(proc.stderr).text(),
@@ -89,7 +110,7 @@ describe("registry types cover all 132 management objects", () => {
 
   test("schema info records provenance without vendoring the schema", () => {
     expect(registrySchemaInfo.sha256).toMatch(/^[0-9a-f]{64}$/)
-    expect(registrySchemaInfo.source).toBe("/opensource/stalwart/resources/schema/schema.json.gz")
+    expect(registrySchemaInfo.source).toBe("/opensource/stalwart@efe45e298:resources/schema/schema.json.gz")
     expect(registrySchemaInfo.objectCount).toBe(132)
     expect(registrySchemaInfo.viewCount).toBe(36)
   })
