@@ -3,7 +3,8 @@
  * Generate TypeScript types for Stalwart's management ("registry") objects.
  *
  * Reads the machine-readable Stalwart schema (gzipped JSON) from `--schema`
- * (default `~/opensource/stalwart/resources/schema/schema.json.gz`) or from a
+ * (default `~/opensource/stalwart/resources/schema/schema.json.gz`), from a git
+ * revision with `--schema-rev <commit> [--schema-repo <dir>]`, or from a
  * live server with `--url <baseUrl>` (`GET /api/schema` redirect, Basic auth
  * from `STALWART_USERNAME`/`STALWART_PASSWORD`), and writes one-export-per-file
  * TypeScript modules under `--out` (default `src/registry/generated`).
@@ -67,6 +68,17 @@ function expandHome(path: string): string {
 }
 
 async function schemaLoad(): Promise<{ bytes: Uint8Array; source: string }> {
+  const schemaRev = argValue("--schema-rev")
+  if (schemaRev !== null) {
+    // Pinned Stalwart release: read the schema from a git revision, not the working tree.
+    const repo = expandHome(argValue("--schema-repo") ?? "~/opensource/stalwart")
+    const revision = `${schemaRev}:resources/schema/schema.json.gz`
+    const proc = Bun.spawnSync(["git", "-C", repo, "show", revision], { stdout: "pipe", stderr: "pipe" })
+    if (proc.exitCode !== 0) {
+      throw new Error(`registryTypesGenerate: cannot read ${revision} from ${repo}: ${proc.stderr.toString().trim()}`)
+    }
+    return { bytes: new Uint8Array(proc.stdout), source: `${repo}@${revision}` }
+  }
   const url = argValue("--url")
   if (url !== null) {
     const username = process.env["STALWART_USERNAME"]
