@@ -837,6 +837,7 @@ describe("e2e reg-mta: listeners and queue", () => {
         calls: [{ methodName: "Mailbox/get", arguments: { accountId: aliceAccountId } }],
       })
       if (!mailboxes.success) fail("Mailbox/get failed", mailboxes)
+      // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
       const inbox = (mailboxes.data[0]?.arguments as { list: { id: string; role?: string }[] }).list.find(
         (m) => m.role === "inbox",
       )?.id
@@ -847,6 +848,7 @@ describe("e2e reg-mta: listeners and queue", () => {
         calls: [{ methodName: "Identity/get", arguments: { accountId: aliceAccountId } }],
       })
       if (!identities.success) fail("Identity/get failed", identities)
+      // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
       const identityId = (identities.data[0]?.arguments as { list: { id: string }[] }).list[0]?.id
       if (identityId === undefined) throw new Error("alice has no identity")
 

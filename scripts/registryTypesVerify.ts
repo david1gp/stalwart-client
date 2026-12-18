@@ -189,6 +189,7 @@ const fullName = `typegen-${suffix}.test`
 const probeCreate = await jmapCall(baseUrl, auth, [
   ["x:Domain/set", { accountId, create: { d1: { name: probeName } } }, "c"],
 ])
+// biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
 const probeCreated = (probeCreate.methodResponses[0]?.[1] as { created?: Record<string, { id: string }> }).created?.[
   "d1"
 ]?.id
@@ -208,6 +209,7 @@ const fullInput = {
   subAddressing: { "@type": "Enabled" },
 }
 const fullCreate = await jmapCall(baseUrl, auth, [["x:Domain/set", { accountId, create: { d2: fullInput } }, "c"]])
+// biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
 const fullCreated = (fullCreate.methodResponses[0]?.[1] as { created?: Record<string, { id: string }> }).created?.["d2"]
   ?.id
 if (fullCreated === undefined) {
@@ -216,6 +218,7 @@ if (fullCreated === undefined) {
 } else {
   console.log(`- Domain RegistryDomainCreate-shaped create: accepted (id ${fullCreated})`)
   const get = await jmapCall(baseUrl, auth, [["x:Domain/get", { accountId, ids: [fullCreated] }, "g"]])
+  // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const item = ((get.methodResponses[0]?.[1] as { list?: Record<string, unknown>[] }).list ?? [])[0]
   if (item === undefined) {
     failures += 1
@@ -238,9 +241,11 @@ if (destroyIds.length > 0) {
   // Creating a domain auto-provisions DkimSignature objects linked to it,
   // which block the destroy with objectIsLinked: remove those first.
   const sigQuery = await jmapCall(baseUrl, auth, [["x:DkimSignature/query", { accountId, limit: 100 }, "q"]])
+  // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const sigIds = (sigQuery.methodResponses[0]?.[1] as { ids?: string[] }).ids ?? []
   if (sigIds.length > 0) {
     const sigGet = await jmapCall(baseUrl, auth, [["x:DkimSignature/get", { accountId, ids: sigIds }, "g"]])
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     const sigList = (sigGet.methodResponses[0]?.[1] as { list?: { id: string; domainId?: string }[] }).list ?? []
     const linked = sigList
       .filter((sig) => sig.domainId !== undefined && destroyIds.includes(sig.domainId))
@@ -251,6 +256,7 @@ if (destroyIds.length > 0) {
     }
   }
   const destroy = await jmapCall(baseUrl, auth, [["x:Domain/set", { accountId, destroy: destroyIds }, "c"]])
+  // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const destroyed = (destroy.methodResponses[0]?.[1] as { destroyed?: string[] }).destroyed ?? []
   console.log(`- Domain destroy: ${destroyed.length}/${destroyIds.length} destroyed`)
   if (destroyed.length !== destroyIds.length) {

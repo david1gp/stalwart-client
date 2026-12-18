@@ -374,11 +374,10 @@ const usersResp = await jmap(recoveryAuth, [
     "c0",
   ],
 ])
-const created = (
-  usersResp.methodResponses.find(([, , id]) => id === "c0")?.[1] as unknown as {
-    created: Record<string, { id: string }>
-  }
-).created
+const createdBody = usersResp.methodResponses.find(([, , id]) => id === "c0")?.[1] as unknown as {
+  created: Record<string, { id: string }>
+}
+const created = createdBody.created
 const aliceId = created.u1.id
 const bobId = created.u2.id
 const carolId = created.u3.id
