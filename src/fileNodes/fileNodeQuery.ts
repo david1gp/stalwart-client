@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
-import { fileNodeQueryOptionsSchema, type FileNodeQueryOptions } from "./fileNodeQueryOptionsSchema.js"
+import { type FileNodeQueryOptions, fileNodeQueryOptionsSchema } from "./fileNodeQueryOptionsSchema.js"
 
 /** `FileNode/query` — list file node ids. */
 export async function fileNodeQuery(options: FileNodeQueryOptions): PromiseResult<JmapQueryResponse> {

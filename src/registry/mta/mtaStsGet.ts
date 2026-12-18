@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaStsGetOptionsSchema, type MtaStsGetOptions } from "./mtaStsGetOptionsSchema.js"
+import { type MtaStsGetOptions, mtaStsGetOptionsSchema } from "./mtaStsGetOptionsSchema.js"
 
 /**
  * `x:MtaSts/get` — fetch MTA-STS policy for the server by id (all of them when `ids` is omitted).

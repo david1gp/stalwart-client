@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryHttpForm } from "../generated/RegistryHttpForm.js"
 import { registryGet } from "../registryGet.js"
-import { httpFormGetOptionsSchema, type HttpFormGetOptions } from "./httpFormGetOptionsSchema.js"
+import { type HttpFormGetOptions, httpFormGetOptionsSchema } from "./httpFormGetOptionsSchema.js"
 
 /**
  * `x:HttpForm/get` — read the contact form submission endpoint singleton.

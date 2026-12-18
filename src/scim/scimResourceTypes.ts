@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { ScimListResponse } from "./ScimListResponse.js"
 import type { ScimResourceType } from "./ScimResourceType.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimResourceTypesOptionsSchema, type ScimResourceTypesOptions } from "./scimResourceTypesOptionsSchema.js"
+import { type ScimResourceTypesOptions, scimResourceTypesOptionsSchema } from "./scimResourceTypesOptionsSchema.js"
 
 /**
  * `GET /scim/v2/ResourceTypes[/{name}]` — describe the `User` and `Group`

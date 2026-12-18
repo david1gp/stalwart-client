@@ -1,10 +1,9 @@
 import * as a from "valibot"
-import { type PromiseResult } from "#result"
-import { createResultError } from "#result"
+import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
-import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
+import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import { mailAccountIdResolve } from "../mailboxes/mailAccountIdResolve.js"
 import type { VacationResponse } from "./VacationResponse.js"
 import {

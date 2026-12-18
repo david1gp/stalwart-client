@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStageMailSetOptionsSchema, type MtaStageMailSetOptions } from "./mtaStageMailSetOptionsSchema.js"
+import { type MtaStageMailSetOptions, mtaStageMailSetOptionsSchema } from "./mtaStageMailSetOptionsSchema.js"
 
 /**
  * `x:MtaStageMail/set` — create, update and/or destroy MAIL FROM stage processing and sender validation.

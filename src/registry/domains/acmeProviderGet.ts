@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { acmeProviderGetOptionsSchema, type AcmeProviderGetOptions } from "./acmeProviderGetOptionsSchema.js"
+import { type AcmeProviderGetOptions, acmeProviderGetOptionsSchema } from "./acmeProviderGetOptionsSchema.js"
 
 /**
  * `x:AcmeProvider/get` — fetch ACME provider for automatic TLS certificate management by id (all of them when `ids` is omitted).

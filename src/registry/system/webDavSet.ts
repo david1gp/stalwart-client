@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { webDavSetOptionsSchema, type WebDavSetOptions } from "./webDavSetOptionsSchema.js"
+import { type WebDavSetOptions, webDavSetOptionsSchema } from "./webDavSetOptionsSchema.js"
 
 /**
  * `x:WebDav/set` — patch the WebDAV protocol settings singleton.

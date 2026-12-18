@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import {
-  actionReloadSettingsOptionsSchema,
   type ActionReloadSettingsOptions,
+  actionReloadSettingsOptionsSchema,
 } from "./actionReloadSettingsOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
 

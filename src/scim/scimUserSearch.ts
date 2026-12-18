@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { ScimListResponse } from "./ScimListResponse.js"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserSearchOptionsSchema, type ScimUserSearchOptions } from "./scimUserSearchOptionsSchema.js"
+import { type ScimUserSearchOptions, scimUserSearchOptionsSchema } from "./scimUserSearchOptionsSchema.js"
 
 /**
  * `POST /scim/v2/Users/.search` — query users with a `SearchRequest` body

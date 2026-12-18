@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
-import { blobLookupOptionsSchema, type BlobLookupOptions } from "./blobLookupOptionsSchema.js"
+import { type BlobLookupOptions, blobLookupOptionsSchema } from "./blobLookupOptionsSchema.js"
 
 /** `Blob/lookup` response (`BlobLookupResponse`, `crates/jmap-proto/src/method/lookup.rs`). */
 export type BlobLookupResult = {

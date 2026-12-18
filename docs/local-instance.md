@@ -61,7 +61,7 @@ accessed until the bootstrap process is complete.`"
 
 **We deliberately never enter bootstrap mode.** A readable copy of `ops/local-stalwart/config.json`
 is mounted from the start, so even an empty SQLite DB parses as a datastore and
-the server boots in *normal* mode — empty, with zero accounts, i.e. no way to
+the server boots in _normal_ mode — empty, with zero accounts, i.e. no way to
 authenticate. Setup therefore goes through **recovery mode**
 (`STALWART_RECOVERY_MODE=1`, `crates/store/src/build/registry.rs:25-31`), which
 binds a single `http-recovery` listener on `[::]:8080`
@@ -77,7 +77,7 @@ for itself, account settings/password — `crates/http/src/auth/permissions.rs:6
 `crates/store/src/registry/local.rs`) and builds the domain, system settings,
 admin, DKIM tasks, etc. in one shot
 (`crates/jmap/src/registry/mapping/bootstrap.rs:80-330`) — but it only runs in
-true bootstrap mode. Our `bootstrap.ts` replicates its *effect* with individual
+true bootstrap mode. Our `bootstrap.ts` replicates its _effect_ with individual
 registry calls in recovery mode, which is equivalent and restart-free until the
 final normal-mode switch. On first normal boot `insert_safe_defaults`
 (`crates/common/src/manager/defaults.rs:60-120`) fills in the 7 default
@@ -118,7 +118,7 @@ Conventions: `B=http://127.0.0.1:18080`, all bodies
 `Content-Type: application/json`. Registry methods need
 `"using":["urn:ietf:params:jmap:core","urn:stalwart:jmap"]` (verified that even
 `x:Domain/query` works with only the core capability in `using`, but always send
-both). `accountId` is the *caller's* account id (`b`=admin, `c`=alice, `d`=bob).
+both). `accountId` is the _caller's_ account id (`b`=admin, `c`=alice, `d`=bob).
 
 ### GET /jmap/session (admin, HTTP 200)
 
@@ -198,7 +198,7 @@ curl -s -X POST $B/jmap/ -u alice@example.test:<pw> -H 'Content-Type: applicatio
 ### Send alice→bob and confirm arrival (latency ≈ 70 ms, no queue wait)
 
 One call, creation references (`#e1`) wire draft to submission; must save into
-a mailbox (`mailboxIds`) *and* reference `identityId` from `Identity/get`:
+a mailbox (`mailboxIds`) _and_ reference `identityId` from `Identity/get`:
 
 ```bash
 curl -s -X POST $B/jmap/ -u alice@example.test:<pw> -H 'Content-Type: application/json' -d \

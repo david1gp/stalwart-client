@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { sseEventsParse } from "../jmap/sseEventsParse.js"
 import type { SseEvent } from "../jmap/sseEvent.js"
-import { liveTracingOptionsSchema, type LiveTracingOptions } from "./liveTracingOptionsSchema.js"
+import { sseEventsParse } from "../jmap/sseEventsParse.js"
+import { type LiveTracingOptions, liveTracingOptionsSchema } from "./liveTracingOptionsSchema.js"
 
 /**
  * Read live tracing events (`GET /api/live/tracing`, authenticated).

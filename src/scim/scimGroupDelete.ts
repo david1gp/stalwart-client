@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
+import { type ScimGroupDeleteOptions, scimGroupDeleteOptionsSchema } from "./scimGroupDeleteOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupDeleteOptionsSchema, type ScimGroupDeleteOptions } from "./scimGroupDeleteOptionsSchema.js"
 
 /**
  * `DELETE /scim/v2/Groups/{id}` — delete a group (answers `204 No Content`;

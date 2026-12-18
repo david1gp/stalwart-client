@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
 import {
-  sieveScriptValidateOptionsSchema,
   type SieveScriptValidateOptions,
+  sieveScriptValidateOptionsSchema,
 } from "./sieveScriptValidateOptionsSchema.js"
 
 /** `SieveScript/validate` response: `error` is null when the script compiles. */

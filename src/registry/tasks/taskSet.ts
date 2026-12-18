@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { taskSetOptionsSchema, type TaskSetOptions } from "./taskSetOptionsSchema.js"
+import { type TaskSetOptions, taskSetOptionsSchema } from "./taskSetOptionsSchema.js"
 
 /**
  * `x:Task/set` — create, update and/or destroy background tasks

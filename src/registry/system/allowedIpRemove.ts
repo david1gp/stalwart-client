@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
-import { allowedIpRemoveOptionsSchema, type AllowedIpRemoveOptions } from "./allowedIpRemoveOptionsSchema.js"
+import { type AllowedIpRemoveOptions, allowedIpRemoveOptionsSchema } from "./allowedIpRemoveOptionsSchema.js"
 
 /**
  * Remove an allowed IP entry (`x:AllowedIp/set` destroy-only).

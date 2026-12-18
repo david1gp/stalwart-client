@@ -5,8 +5,8 @@ import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryChangesResponse } from "../jmap/jmapQueryChangesResponse.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
 import {
-  fileNodeQueryChangesOptionsSchema,
   type FileNodeQueryChangesOptions,
+  fileNodeQueryChangesOptionsSchema,
 } from "./fileNodeQueryChangesOptionsSchema.js"
 
 /**

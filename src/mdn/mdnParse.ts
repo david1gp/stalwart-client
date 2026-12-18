@@ -1,6 +1,5 @@
 import * as a from "valibot"
-import { type PromiseResult } from "#result"
-import { createResultError } from "#result"
+import { createResultError, type PromiseResult } from "#result"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import { mailAccountIdResolve } from "../mailboxes/mailAccountIdResolve.js"

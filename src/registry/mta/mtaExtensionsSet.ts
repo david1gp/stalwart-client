@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaExtensionsSetOptionsSchema, type MtaExtensionsSetOptions } from "./mtaExtensionsSetOptionsSchema.js"
+import { type MtaExtensionsSetOptions, mtaExtensionsSetOptionsSchema } from "./mtaExtensionsSetOptionsSchema.js"
 
 /**
  * `x:MtaExtensions/set` — create, update and/or destroy SMTP protocol extensions offered to clients.

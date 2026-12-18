@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamPyzor } from "../generated/RegistrySpamPyzor.js"
-import { spamPyzorGetOptionsSchema, type SpamPyzorGetOptions } from "./spamPyzorGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamPyzorGetOptions, spamPyzorGetOptionsSchema } from "./spamPyzorGetOptionsSchema.js"
 
 /**
  * `x:SpamPyzor/get` — Configures the Pyzor collaborative spam detection service.

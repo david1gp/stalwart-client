@@ -3,7 +3,7 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
-import { blobCopyOptionsSchema, type BlobCopyOptions } from "./blobCopyOptionsSchema.js"
+import { type BlobCopyOptions, blobCopyOptionsSchema } from "./blobCopyOptionsSchema.js"
 
 /** `Blob/copy` response (`CopyBlobResponse`, `crates/jmap-proto/src/method/copy.rs`). */
 export type BlobCopyResult = {

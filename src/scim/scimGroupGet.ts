@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimGroup } from "./ScimGroup.js"
+import { type ScimGroupGetOptions, scimGroupGetOptionsSchema } from "./scimGroupGetOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupGetOptionsSchema, type ScimGroupGetOptions } from "./scimGroupGetOptionsSchema.js"
 
 /**
  * `GET /scim/v2/Groups/{id}` — fetch one group (`crates/scim/src/groups/get.rs`).

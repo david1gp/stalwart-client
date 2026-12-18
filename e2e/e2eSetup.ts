@@ -1,5 +1,5 @@
-import { stalwartClientFromEnv } from "../src/client/stalwartClientFromEnv.js"
 import type { StalwartClientConfig } from "../src/client/stalwartClientConfigSchema.js"
+import { stalwartClientFromEnv } from "../src/client/stalwartClientFromEnv.js"
 
 /**
  * Shared E2E setup: fail-closed target selection.

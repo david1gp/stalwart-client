@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { enterpriseSetOptionsSchema, type EnterpriseSetOptions } from "./enterpriseSetOptionsSchema.js"
+import { type EnterpriseSetOptions, enterpriseSetOptionsSchema } from "./enterpriseSetOptionsSchema.js"
 
 /**
  * `x:Enterprise/set` — patch the enterprise licensing and branding singleton.

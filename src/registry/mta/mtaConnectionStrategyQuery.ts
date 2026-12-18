@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import {
-  mtaConnectionStrategyQueryOptionsSchema,
   type MtaConnectionStrategyQueryOptions,
+  mtaConnectionStrategyQueryOptionsSchema,
 } from "./mtaConnectionStrategyQueryOptionsSchema.js"
 
 /**

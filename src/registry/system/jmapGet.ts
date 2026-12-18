@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryJmap } from "../generated/RegistryJmap.js"
 import { registryGet } from "../registryGet.js"
-import { jmapGetOptionsSchema, type JmapGetOptions } from "./jmapGetOptionsSchema.js"
+import { type JmapGetOptions, jmapGetOptionsSchema } from "./jmapGetOptionsSchema.js"
 
 /**
  * `x:Jmap/get` — read the JMAP protocol limits singleton

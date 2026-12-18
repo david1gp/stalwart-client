@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { sysEmailSetOptionsSchema, type SysEmailSetOptions } from "./sysEmailSetOptionsSchema.js"
+import { type SysEmailSetOptions, sysEmailSetOptionsSchema } from "./sysEmailSetOptionsSchema.js"
 
 /**
  * `x:Email/set` — patch the email server settings singleton. Prefixed with

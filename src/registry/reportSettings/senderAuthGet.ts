@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySenderAuth } from "../generated/RegistrySenderAuth.js"
-import { senderAuthGetOptionsSchema, type SenderAuthGetOptions } from "./senderAuthGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SenderAuthGetOptions, senderAuthGetOptionsSchema } from "./senderAuthGetOptionsSchema.js"
 
 /**
  * `x:SenderAuth/get` — Configures sender authentication verification including DKIM, SPF, DMARC, and ARC.

@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
-import { blockedIpAddOptionsSchema, type BlockedIpAddOptions } from "./blockedIpAddOptionsSchema.js"
+import { type BlockedIpAddOptions, blockedIpAddOptionsSchema } from "./blockedIpAddOptionsSchema.js"
 
 /**
  * Block an IP address or network range (`x:BlockedIp/set` create-only).

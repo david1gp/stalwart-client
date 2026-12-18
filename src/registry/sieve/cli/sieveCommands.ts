@@ -7,15 +7,15 @@ import { cliRunApi } from "../../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../../cli/cliScalarFlagParams.js"
 import { sieveSystemInterpreterGet } from "../sieveSystemInterpreterGet.js"
 import { sieveSystemInterpreterSet } from "../sieveSystemInterpreterSet.js"
+import { sieveSystemScriptCreate } from "../sieveSystemScriptCreate.js"
 import { sieveSystemScriptGet } from "../sieveSystemScriptGet.js"
+import { sieveSystemScriptQuery } from "../sieveSystemScriptQuery.js"
 import { sieveSystemScriptSet } from "../sieveSystemScriptSet.js"
 import { sieveUserInterpreterGet } from "../sieveUserInterpreterGet.js"
 import { sieveUserInterpreterSet } from "../sieveUserInterpreterSet.js"
 import { sieveUserScriptGet } from "../sieveUserScriptGet.js"
-import { sieveUserScriptSet } from "../sieveUserScriptSet.js"
-import { sieveSystemScriptQuery } from "../sieveSystemScriptQuery.js"
 import { sieveUserScriptQuery } from "../sieveUserScriptQuery.js"
-import { sieveSystemScriptCreate } from "../sieveSystemScriptCreate.js"
+import { sieveUserScriptSet } from "../sieveUserScriptSet.js"
 
 function flagJson(op: string, flag: string, value: string | undefined): unknown {
   if (value === undefined) return undefined

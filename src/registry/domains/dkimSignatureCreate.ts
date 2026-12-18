@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
-import { dkimSignatureSet } from "./dkimSignatureSet.js"
 import {
-  dkimSignatureCreateOptionsSchema,
   type DkimSignatureCreateOptions,
+  dkimSignatureCreateOptionsSchema,
 } from "./dkimSignatureCreateOptionsSchema.js"
+import { dkimSignatureSet } from "./dkimSignatureSet.js"
 
 /**
  * Create an `x:DkimSignature` for any of the four DKIM algorithms

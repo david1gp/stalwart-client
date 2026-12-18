@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { liveTracingTokenOptionsSchema, type LiveTracingTokenOptions } from "./liveTracingTokenOptionsSchema.js"
+import { type LiveTracingTokenOptions, liveTracingTokenOptionsSchema } from "./liveTracingTokenOptionsSchema.js"
 
 /**
  * Issue a short-lived plain-text token for live tracing (`GET /api/token/tracing`).

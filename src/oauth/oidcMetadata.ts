@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OidcDiscoveryDocument } from "./OidcDiscoveryDocument.js"
-import { oidcMetadataOptionsSchema, type OidcMetadataOptions } from "./oidcMetadataOptionsSchema.js"
+import { type OidcMetadataOptions, oidcMetadataOptionsSchema } from "./oidcMetadataOptionsSchema.js"
 
 /** Fetch the OpenID Connect discovery document (anonymous, safe). */
 export async function oidcMetadata(options: OidcMetadataOptions): PromiseResult<OidcDiscoveryDocument> {

@@ -1,9 +1,4 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
-import { coreEcho } from "../../jmap/coreEcho.js"
-import { jmapMethodCall } from "../../jmap/jmapMethodCall.js"
-import { jmapRequest } from "../../jmap/jmapRequest.js"
-import { jmapSessionGet } from "../../jmap/jmapSessionGet.js"
-import { stalwartCapabilityResolver } from "../../client/stalwartCapabilityResolver.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliFail } from "../../cli/cliFail.js"
@@ -11,6 +6,11 @@ import { cliJsonFlagParam } from "../../cli/cliJsonFlagParam.js"
 import { cliJsonParse } from "../../cli/cliJsonParse.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
+import { stalwartCapabilityResolver } from "../../client/stalwartCapabilityResolver.js"
+import { coreEcho } from "../../jmap/coreEcho.js"
+import { jmapMethodCall } from "../../jmap/jmapMethodCall.js"
+import { jmapRequest } from "../../jmap/jmapRequest.js"
+import { jmapSessionGet } from "../../jmap/jmapSessionGet.js"
 
 function jmapOptionalJsonFlag(brief: string) {
   return cliJsonFlagParam(brief) as { kind: "parsed"; parse: typeof String; optional: true; brief: string }

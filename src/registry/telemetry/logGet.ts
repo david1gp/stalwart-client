@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryLog } from "../generated/RegistryLog.js"
+import { registryGet } from "../registryGet.js"
 import { type LogGetOptions, logGetOptionsSchema } from "./logGetOptionsSchema.js"
 
 /**

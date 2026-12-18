@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
-import { quotaChangesOptionsSchema, type QuotaChangesOptions } from "./quotaChangesOptionsSchema.js"
+import { type QuotaChangesOptions, quotaChangesOptionsSchema } from "./quotaChangesOptionsSchema.js"
 
 /**
  * `Quota/changes` — poll quota changes since `sinceState` (usually the

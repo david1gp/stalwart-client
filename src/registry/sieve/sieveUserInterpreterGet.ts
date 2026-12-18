@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySieveUserInterpreter } from "../generated/RegistrySieveUserInterpreter.js"
+import { registryGet } from "../registryGet.js"
 import {
-  sieveUserInterpreterGetOptionsSchema,
   type SieveUserInterpreterGetOptions,
+  sieveUserInterpreterGetOptionsSchema,
 } from "./sieveUserInterpreterGetOptionsSchema.js"
 
 /**

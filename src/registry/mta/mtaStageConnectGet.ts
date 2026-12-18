@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaStageConnectGetOptionsSchema, type MtaStageConnectGetOptions } from "./mtaStageConnectGetOptionsSchema.js"
+import { type MtaStageConnectGetOptions, mtaStageConnectGetOptionsSchema } from "./mtaStageConnectGetOptionsSchema.js"
 
 /**
  * `x:MtaStageConnect/get` — fetch SMTP connection greeting and hostname settings by id (all of them when `ids` is omitted).

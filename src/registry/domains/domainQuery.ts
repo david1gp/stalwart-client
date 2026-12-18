@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { domainQueryOptionsSchema, type DomainQueryOptions } from "./domainQueryOptionsSchema.js"
+import { type DomainQueryOptions, domainQueryOptionsSchema } from "./domainQueryOptionsSchema.js"
 
 /**
  * `x:Domain/query` — list email domain and its DNS, DKIM, and TLS certificate settings ids with an optional filter/sort/page.

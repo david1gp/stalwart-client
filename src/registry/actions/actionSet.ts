@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { actionSetOptionsSchema, type ActionSetOptions } from "./actionSetOptionsSchema.js"
+import { type ActionSetOptions, actionSetOptionsSchema } from "./actionSetOptionsSchema.js"
 
 /**
  * `x:Action/set` — raw create/update/destroy passthrough. Actions are

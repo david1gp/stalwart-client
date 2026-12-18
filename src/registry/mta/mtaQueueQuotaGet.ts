@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaQueueQuotaGetOptionsSchema, type MtaQueueQuotaGetOptions } from "./mtaQueueQuotaGetOptionsSchema.js"
+import { type MtaQueueQuotaGetOptions, mtaQueueQuotaGetOptionsSchema } from "./mtaQueueQuotaGetOptionsSchema.js"
 
 /**
  * `x:MtaQueueQuota/get` — fetch quota rule for message queues by id (all of them when `ids` is omitted).

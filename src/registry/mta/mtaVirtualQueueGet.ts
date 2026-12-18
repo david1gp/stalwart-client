@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaVirtualQueueGetOptionsSchema, type MtaVirtualQueueGetOptions } from "./mtaVirtualQueueGetOptionsSchema.js"
+import { type MtaVirtualQueueGetOptions, mtaVirtualQueueGetOptionsSchema } from "./mtaVirtualQueueGetOptionsSchema.js"
 
 /**
  * `x:MtaVirtualQueue/get` — fetch virtual queue for organizing outbound message delivery by id (all of them when `ids` is omitted).

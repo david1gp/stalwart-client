@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { networkListenerSetOptionsSchema, type NetworkListenerSetOptions } from "./networkListenerSetOptionsSchema.js"
+import { type NetworkListenerSetOptions, networkListenerSetOptionsSchema } from "./networkListenerSetOptionsSchema.js"
 
 /**
  * `x:NetworkListener/set` — create, update and/or destroy network listener for accepting incoming connections.

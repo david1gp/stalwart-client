@@ -3,9 +3,9 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapCopyResponse } from "../jmap/jmapCopyResponse.js"
-import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
-import { contactCardCopyOptionsSchema, type ContactCardCopyOptions } from "./contactCardCopyOptionsSchema.js"
 import type { ContactCard } from "./ContactCard.js"
+import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
+import { type ContactCardCopyOptions, contactCardCopyOptionsSchema } from "./contactCardCopyOptionsSchema.js"
 
 /**
  * `ContactCard/copy` — copy cards between accounts (`create` maps new ids to

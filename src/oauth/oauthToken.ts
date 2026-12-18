@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthTokenGranted } from "./OAuthTokenGranted.js"
-import { oauthTokenOptionsSchema, type OauthTokenOptions } from "./oauthTokenOptionsSchema.js"
+import { type OauthTokenOptions, oauthTokenOptionsSchema } from "./oauthTokenOptionsSchema.js"
 
 /**
  * Exchange a grant for tokens (`POST /auth/token`, anonymous).

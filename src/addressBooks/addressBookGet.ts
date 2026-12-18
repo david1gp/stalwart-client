@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
-import { addressBookGetOptionsSchema, type AddressBookGetOptions } from "./addressBookGetOptionsSchema.js"
 import type { AddressBook } from "./AddressBook.js"
+import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
+import { type AddressBookGetOptions, addressBookGetOptionsSchema } from "./addressBookGetOptionsSchema.js"
 
 /** `AddressBook/get` — fetch address books by id. */
 export async function addressBookGet(options: AddressBookGetOptions): PromiseResult<JmapGetResponse<AddressBook>> {

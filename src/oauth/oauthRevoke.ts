@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { oauthRevokeOptionsSchema, type OauthRevokeOptions } from "./oauthRevokeOptionsSchema.js"
+import { type OauthRevokeOptions, oauthRevokeOptionsSchema } from "./oauthRevokeOptionsSchema.js"
 
 /**
  * Revoke an access or refresh token (`POST /auth/revoke`, anonymous;

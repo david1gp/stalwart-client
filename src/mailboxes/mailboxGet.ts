@@ -1,12 +1,11 @@
 import * as a from "valibot"
-import { type PromiseResult } from "#result"
-import { createResultError } from "#result"
+import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { type MailboxGetOptions, mailboxGetOptionsSchema } from "./mailboxGetOptionsSchema.js"
 import type { Mailbox } from "./Mailbox.js"
 import { mailAccountIdResolve } from "./mailAccountIdResolve.js"
+import { type MailboxGetOptions, mailboxGetOptionsSchema } from "./mailboxGetOptionsSchema.js"
 
 const capability = "urn:ietf:params:jmap:mail"
 

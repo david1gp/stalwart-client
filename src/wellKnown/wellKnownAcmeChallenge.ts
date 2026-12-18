@@ -2,8 +2,8 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import {
-  wellKnownAcmeChallengeOptionsSchema,
   type WellKnownAcmeChallengeOptions,
+  wellKnownAcmeChallengeOptionsSchema,
 } from "./wellKnownAcmeChallengeOptionsSchema.js"
 
 /** ACME HTTP-01 challenge proof: the token plus the server's key-authorization text. */

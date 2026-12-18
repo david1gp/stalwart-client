@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaRouteSetOptionsSchema, type MtaRouteSetOptions } from "./mtaRouteSetOptionsSchema.js"
+import { type MtaRouteSetOptions, mtaRouteSetOptionsSchema } from "./mtaRouteSetOptionsSchema.js"
 
 /**
  * `x:MtaRoute/set` — create, update and/or destroy routing rule for outbound message delivery.

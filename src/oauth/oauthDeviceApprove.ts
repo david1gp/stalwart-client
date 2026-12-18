@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { ManagementLoginResponse } from "../management/ManagementLoginResponse.js"
-import { oauthDeviceApproveOptionsSchema, type OauthDeviceApproveOptions } from "./oauthDeviceApproveOptionsSchema.js"
+import { type OauthDeviceApproveOptions, oauthDeviceApproveOptionsSchema } from "./oauthDeviceApproveOptionsSchema.js"
 
 /**
  * Approve a pending device authorization (`POST /api/auth`, anonymous).

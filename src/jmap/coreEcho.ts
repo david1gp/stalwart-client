@@ -1,6 +1,6 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { coreEchoOptionsSchema, type CoreEchoOptions } from "./coreEchoOptionsSchema.js"
+import { type CoreEchoOptions, coreEchoOptionsSchema } from "./coreEchoOptionsSchema.js"
 import { jmapMethodCall } from "./jmapMethodCall.js"
 
 /**

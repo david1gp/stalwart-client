@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamDnsblServer } from "../generated/RegistrySpamDnsblServer.js"
-import { spamDnsblServerGetOptionsSchema, type SpamDnsblServerGetOptions } from "./spamDnsblServerGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamDnsblServerGetOptions, spamDnsblServerGetOptionsSchema } from "./spamDnsblServerGetOptionsSchema.js"
 
 /**
  * `x:SpamDnsblServer/get` — Defines a DNSBL server used for spam filtering lookups.

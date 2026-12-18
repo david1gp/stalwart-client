@@ -3,9 +3,9 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapCopyResponse } from "../jmap/jmapCopyResponse.js"
-import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
-import { fileNodeCopyOptionsSchema, type FileNodeCopyOptions } from "./fileNodeCopyOptionsSchema.js"
 import type { FileNode } from "./FileNode.js"
+import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
+import { type FileNodeCopyOptions, fileNodeCopyOptionsSchema } from "./fileNodeCopyOptionsSchema.js"
 
 /**
  * `FileNode/copy` — copy file nodes between accounts (`create` maps new ids

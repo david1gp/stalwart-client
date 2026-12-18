@@ -4,9 +4,9 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
-import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
-import { fileNodeSetOptionsSchema, type FileNodeSetOptions } from "./fileNodeSetOptionsSchema.js"
 import type { FileNode } from "./FileNode.js"
+import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
+import { type FileNodeSetOptions, fileNodeSetOptionsSchema } from "./fileNodeSetOptionsSchema.js"
 
 /**
  * `FileNode/set` — create, update and/or destroy file nodes. A create needs a

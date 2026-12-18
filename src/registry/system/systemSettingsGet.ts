@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistrySystemSettings } from "../generated/RegistrySystemSettings.js"
 import { registryGet } from "../registryGet.js"
-import { systemSettingsGetOptionsSchema, type SystemSettingsGetOptions } from "./systemSettingsGetOptionsSchema.js"
+import { type SystemSettingsGetOptions, systemSettingsGetOptionsSchema } from "./systemSettingsGetOptionsSchema.js"
 
 /**
  * `x:SystemSettings/get` — read the core server settings singleton

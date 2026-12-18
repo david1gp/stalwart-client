@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
-import { stalwartClientConfig, type StalwartClientConfig } from "../src/client/stalwartClientConfig.js"
+import { type StalwartClientConfig, stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { jmapRequest } from "../src/jmap/jmapRequest.js"
 import { acmeProviderGet } from "../src/registry/domains/acmeProviderGet.js"
 import { acmeProviderQuery } from "../src/registry/domains/acmeProviderQuery.js"

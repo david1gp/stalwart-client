@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimGroup } from "./ScimGroup.js"
+import { type ScimGroupReplaceOptions, scimGroupReplaceOptionsSchema } from "./scimGroupReplaceOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupReplaceOptionsSchema, type ScimGroupReplaceOptions } from "./scimGroupReplaceOptionsSchema.js"
 
 /**
  * `PUT /scim/v2/Groups/{id}` — replace a group (answers `200` with the updated

@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStageConnectSetOptionsSchema, type MtaStageConnectSetOptions } from "./mtaStageConnectSetOptionsSchema.js"
+import { type MtaStageConnectSetOptions, mtaStageConnectSetOptionsSchema } from "./mtaStageConnectSetOptionsSchema.js"
 
 /**
  * `x:MtaStageConnect/set` — create, update and/or destroy SMTP connection greeting and hostname settings.

@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
-import { sieveScriptQueryOptionsSchema, type SieveScriptQueryOptions } from "./sieveScriptQueryOptionsSchema.js"
+import { type SieveScriptQueryOptions, sieveScriptQueryOptionsSchema } from "./sieveScriptQueryOptionsSchema.js"
 
 /**
  * `SieveScript/query` — list Sieve script ids (filter `name`/`isActive`,

@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { spamTagSetOptionsSchema, type SpamTagSetOptions } from "./spamTagSetOptionsSchema.js"
+import { type SpamTagSetOptions, spamTagSetOptionsSchema } from "./spamTagSetOptionsSchema.js"
 
 /**
  * `x:SpamTag/set` — Defines a score or action assigned to a spam classification tag.

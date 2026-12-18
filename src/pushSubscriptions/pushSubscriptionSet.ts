@@ -4,11 +4,11 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
-import {
-  pushSubscriptionSetOptionsSchema,
-  type PushSubscriptionSetOptions,
-} from "./pushSubscriptionSetOptionsSchema.js"
 import type { PushSubscription } from "./PushSubscription.js"
+import {
+  type PushSubscriptionSetOptions,
+  pushSubscriptionSetOptionsSchema,
+} from "./pushSubscriptionSetOptionsSchema.js"
 
 /**
  * `PushSubscription/set` — create, update and/or destroy push subscriptions.

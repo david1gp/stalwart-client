@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { ScimListResponse } from "./ScimListResponse.js"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserQueryOptionsSchema, type ScimUserQueryOptions } from "./scimUserQueryOptionsSchema.js"
+import { type ScimUserQueryOptions, scimUserQueryOptionsSchema } from "./scimUserQueryOptionsSchema.js"
 
 /**
  * `GET /scim/v2/Users` — list users (RFC 7644 §3.4.2;

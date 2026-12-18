@@ -1,15 +1,15 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
+import { jmapApiUrlResolve } from "./jmapApiUrlResolve.js"
+import { jmapCapabilities } from "./jmapCapabilities.js"
 import type { JmapClientConfig } from "./jmapClientConfigSchema.js"
 import { jmapHttpRequest } from "./jmapHttpRequest.js"
-import type { JmapRequestOptions } from "./jmapRequestOptions.js"
-import type { JmapMethodResponse } from "./jmapMethodResponse.js"
-import { jmapCapabilities } from "./jmapCapabilities.js"
 import { jmapMethodCapabilities } from "./jmapMethodCapabilities.js"
-import { jmapApiUrlResolve } from "./jmapApiUrlResolve.js"
+import type { JmapMethodResponse } from "./jmapMethodResponse.js"
 import { jmapPaths } from "./jmapPaths.js"
-import { jmapSessionGet } from "./jmapSessionGet.js"
+import type { JmapRequestOptions } from "./jmapRequestOptions.js"
 import type { JmapSession } from "./jmapSession.js"
+import { jmapSessionGet } from "./jmapSessionGet.js"
 
 const jmapInvocationSchema = a.tuple([a.string(), a.record(a.string(), a.unknown()), a.string()])
 

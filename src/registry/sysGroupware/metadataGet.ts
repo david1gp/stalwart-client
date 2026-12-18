@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryMetadata } from "../generated/RegistryMetadata.js"
 import { registryGet } from "../registryGet.js"
-import { metadataGetOptionsSchema, type MetadataGetOptions } from "./metadataGetOptionsSchema.js"
+import { type MetadataGetOptions, metadataGetOptionsSchema } from "./metadataGetOptionsSchema.js"
 
 /**
  * `x:Metadata/get` — read the object metadata settings singleton

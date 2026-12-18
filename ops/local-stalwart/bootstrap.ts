@@ -40,6 +40,7 @@ const OPS_DIR = process.env.STALWART_OPS_DIR ?? "ops/local-stalwart"
 const CONFIG_PATH = must("STALWART_CONFIG_PATH")
 
 export {}
+
 const RECOVERY_PASSWORD = must("STALWART_RECOVERY_PASSWORD")
 const KEEP_MODE = process.argv.includes("--keep")
 

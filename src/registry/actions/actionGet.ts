@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryAction } from "../generated/RegistryAction.js"
 import { registryGet } from "../registryGet.js"
-import { actionGetOptionsSchema, type ActionGetOptions } from "./actionGetOptionsSchema.js"
+import { type ActionGetOptions, actionGetOptionsSchema } from "./actionGetOptionsSchema.js"
 
 /**
  * `x:Action/get` — fetch server management action records by id

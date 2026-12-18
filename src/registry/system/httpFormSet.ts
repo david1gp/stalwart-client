@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { httpFormSetOptionsSchema, type HttpFormSetOptions } from "./httpFormSetOptionsSchema.js"
+import { type HttpFormSetOptions, httpFormSetOptionsSchema } from "./httpFormSetOptionsSchema.js"
 
 /**
  * `x:HttpForm/set` — patch the contact form submission endpoint singleton.

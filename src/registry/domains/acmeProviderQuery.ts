@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { acmeProviderQueryOptionsSchema, type AcmeProviderQueryOptions } from "./acmeProviderQueryOptionsSchema.js"
+import { type AcmeProviderQueryOptions, acmeProviderQueryOptionsSchema } from "./acmeProviderQueryOptionsSchema.js"
 
 /**
  * `x:AcmeProvider/query` — list ACME provider for automatic TLS certificate management ids with an optional filter/sort/page.

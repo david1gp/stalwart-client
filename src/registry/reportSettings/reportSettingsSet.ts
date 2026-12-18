@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { reportSettingsSetOptionsSchema, type ReportSettingsSetOptions } from "./reportSettingsSetOptionsSchema.js"
+import { type ReportSettingsSetOptions, reportSettingsSetOptionsSchema } from "./reportSettingsSetOptionsSchema.js"
 
 /**
  * `x:ReportSettings/set` — Configures inbound report analysis and outbound report settings.

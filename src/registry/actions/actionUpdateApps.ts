@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { actionUpdateAppsOptionsSchema, type ActionUpdateAppsOptions } from "./actionUpdateAppsOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
+import { type ActionUpdateAppsOptions, actionUpdateAppsOptionsSchema } from "./actionUpdateAppsOptionsSchema.js"
 
 /**
  * Run the `UpdateApps` management action. Downloads application updates

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserCreateOptionsSchema, type ScimUserCreateOptions } from "./scimUserCreateOptionsSchema.js"
+import { type ScimUserCreateOptions, scimUserCreateOptionsSchema } from "./scimUserCreateOptionsSchema.js"
 
 /**
  * `POST /scim/v2/Users` — create a user (answers `201` with the new resource

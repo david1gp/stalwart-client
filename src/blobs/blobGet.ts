@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
-import { blobGetOptionsSchema, type BlobGetOptions } from "./blobGetOptionsSchema.js"
 import type { Blob } from "./Blob.js"
+import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
+import { type BlobGetOptions, blobGetOptionsSchema } from "./blobGetOptionsSchema.js"
 
 /**
  * `Blob/get` — fetch blob contents inline (default properties `id`, `data`,

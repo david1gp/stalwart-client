@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaTlsStrategyGetOptionsSchema, type MtaTlsStrategyGetOptions } from "./mtaTlsStrategyGetOptionsSchema.js"
+import { type MtaTlsStrategyGetOptions, mtaTlsStrategyGetOptionsSchema } from "./mtaTlsStrategyGetOptionsSchema.js"
 
 /**
  * `x:MtaTlsStrategy/get` — fetch TLS security strategy for outbound connections by id (all of them when `ids` is omitted).

@@ -4,8 +4,8 @@ import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryCalendarScheduling } from "../generated/RegistryCalendarScheduling.js"
 import { registryGet } from "../registryGet.js"
 import {
-  calendarSchedulingGetOptionsSchema,
   type CalendarSchedulingGetOptions,
+  calendarSchedulingGetOptionsSchema,
 } from "./calendarSchedulingGetOptionsSchema.js"
 
 /**

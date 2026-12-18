@@ -7,10 +7,10 @@ import type { EventSourceSubscription } from "../src/eventSource/eventSourceSubs
 import { healthLive } from "../src/health/healthLive.js"
 import { healthReady } from "../src/health/healthReady.js"
 import { metricsPrometheus } from "../src/metrics/metricsPrometheus.js"
-import { webSocketConnect } from "../src/webSocket/webSocketConnect.js"
 import type { JmapWebSocketClient } from "../src/webSocket/jmapWebSocketClient.js"
-import { loadE2eEnv, stalwartE2eSetup } from "./e2eSetup.js"
+import { webSocketConnect } from "../src/webSocket/webSocketConnect.js"
 import { e2eRunId } from "./e2eRunId.js"
+import { loadE2eEnv, stalwartE2eSetup } from "./e2eSetup.js"
 
 let adminConfig: StalwartClientConfig
 let userConfig: StalwartClientConfig

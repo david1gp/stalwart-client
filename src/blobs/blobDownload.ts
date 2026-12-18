@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapDownload } from "../jmap/jmapDownload.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
-import { blobDownloadOptionsSchema, type BlobDownloadOptions } from "./blobDownloadOptionsSchema.js"
+import { type BlobDownloadOptions, blobDownloadOptionsSchema } from "./blobDownloadOptionsSchema.js"
 
 /**
  * Blob download via the session `downloadUrl` template

@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimGroup } from "./ScimGroup.js"
+import { type ScimGroupPatchOptions, scimGroupPatchOptionsSchema } from "./scimGroupPatchOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupPatchOptionsSchema, type ScimGroupPatchOptions } from "./scimGroupPatchOptionsSchema.js"
 
 const scimPatchOpSchemaUrn = "urn:ietf:params:scim:api:messages:2.0:PatchOp"
 

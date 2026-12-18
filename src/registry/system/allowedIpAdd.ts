@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
-import { allowedIpAddOptionsSchema, type AllowedIpAddOptions } from "./allowedIpAddOptionsSchema.js"
+import { type AllowedIpAddOptions, allowedIpAddOptionsSchema } from "./allowedIpAddOptionsSchema.js"
 
 /**
  * Allow an IP address or network range (`x:AllowedIp/set` create-only).

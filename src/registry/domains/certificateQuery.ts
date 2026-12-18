@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { certificateQueryOptionsSchema, type CertificateQueryOptions } from "./certificateQueryOptionsSchema.js"
+import { type CertificateQueryOptions, certificateQueryOptionsSchema } from "./certificateQueryOptionsSchema.js"
 
 /**
  * `x:Certificate/query` — list TLS certificate and its associated private key ids with an optional filter/sort/page.

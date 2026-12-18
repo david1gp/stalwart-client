@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { networkListenerGetOptionsSchema, type NetworkListenerGetOptions } from "./networkListenerGetOptionsSchema.js"
+import { type NetworkListenerGetOptions, networkListenerGetOptionsSchema } from "./networkListenerGetOptionsSchema.js"
 
 /**
  * `x:NetworkListener/get` — fetch network listener for accepting incoming connections by id (all of them when `ids` is omitted).

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import type { RegistrySpamClassify } from "../generated/RegistrySpamClassify.js"
 import { registrySet } from "../registrySet.js"
-import { actionClassifySpamOptionsSchema, type ActionClassifySpamOptions } from "./actionClassifySpamOptionsSchema.js"
+import { type ActionClassifySpamOptions, actionClassifySpamOptionsSchema } from "./actionClassifySpamOptionsSchema.js"
 
 /**
  * Run the `ClassifySpam` management action (spam-filter classification

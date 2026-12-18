@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { ScimListResponse } from "./ScimListResponse.js"
 import type { ScimSchema } from "./ScimSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimSchemasOptionsSchema, type ScimSchemasOptions } from "./scimSchemasOptionsSchema.js"
+import { type ScimSchemasOptions, scimSchemasOptionsSchema } from "./scimSchemasOptionsSchema.js"
 
 /**
  * `GET /scim/v2/Schemas[/{uri}]` — describe the `User` and `Group` schemas

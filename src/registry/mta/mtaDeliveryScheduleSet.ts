@@ -4,8 +4,8 @@ import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import {
-  mtaDeliveryScheduleSetOptionsSchema,
   type MtaDeliveryScheduleSetOptions,
+  mtaDeliveryScheduleSetOptionsSchema,
 } from "./mtaDeliveryScheduleSetOptionsSchema.js"
 
 /**

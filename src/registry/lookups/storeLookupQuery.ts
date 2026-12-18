@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { storeLookupQueryOptionsSchema, type StoreLookupQueryOptions } from "./storeLookupQueryOptionsSchema.js"
+import { type StoreLookupQueryOptions, storeLookupQueryOptionsSchema } from "./storeLookupQueryOptionsSchema.js"
 
 /**
  * `x:StoreLookup/query` — Defines an external store used for lookups.

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { dnsServerQueryOptionsSchema, type DnsServerQueryOptions } from "./dnsServerQueryOptionsSchema.js"
+import { type DnsServerQueryOptions, dnsServerQueryOptionsSchema } from "./dnsServerQueryOptionsSchema.js"
 
 /**
  * `x:DnsServer/query` — list DNS server for automatic record management ids with an optional filter/sort/page.

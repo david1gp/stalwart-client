@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryStoreLookup } from "../generated/RegistryStoreLookup.js"
-import { storeLookupGetOptionsSchema, type StoreLookupGetOptions } from "./storeLookupGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type StoreLookupGetOptions, storeLookupGetOptionsSchema } from "./storeLookupGetOptionsSchema.js"
 
 /**
  * `x:StoreLookup/get` — Defines an external store used for lookups.

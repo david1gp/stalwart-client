@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
-import { mailboxGet } from "./mailboxGet.js"
-import { type MailboxByRoleOptions, mailboxByRoleOptionsSchema } from "./mailboxByRoleOptionsSchema.js"
 import type { Mailbox } from "./Mailbox.js"
+import { type MailboxByRoleOptions, mailboxByRoleOptionsSchema } from "./mailboxByRoleOptionsSchema.js"
+import { mailboxGet } from "./mailboxGet.js"
 
 /** Find a mailbox id by special-use role (e.g. `inbox`, `sent`, `drafts`). Returns a ResultErr when none matches. */
 export async function mailboxByRole(options: MailboxByRoleOptions): PromiseResult<string> {

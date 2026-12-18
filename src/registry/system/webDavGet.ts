@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryWebDav } from "../generated/RegistryWebDav.js"
 import { registryGet } from "../registryGet.js"
-import { webDavGetOptionsSchema, type WebDavGetOptions } from "./webDavGetOptionsSchema.js"
+import { type WebDavGetOptions, webDavGetOptionsSchema } from "./webDavGetOptionsSchema.js"
 
 /**
  * `x:WebDav/get` — read the WebDAV protocol settings singleton

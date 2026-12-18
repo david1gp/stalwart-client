@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapDownload } from "../../jmap/jmapDownload.js"
-import { queuedMessageGet } from "./queuedMessageGet.js"
 import {
-  queuedMessageContentsOptionsSchema,
   type QueuedMessageContentsOptions,
+  queuedMessageContentsOptionsSchema,
 } from "./queuedMessageContentsOptionsSchema.js"
+import { queuedMessageGet } from "./queuedMessageGet.js"
 
 /**
  * Fetch the raw content of a queued `x:QueuedMessage` — the

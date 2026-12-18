@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { spamTrapQueryOptionsSchema, type SpamTrapQueryOptions } from "./spamTrapQueryOptionsSchema.js"
+import { type SpamTrapQueryOptions, spamTrapQueryOptionsSchema } from "./spamTrapQueryOptionsSchema.js"
 
 /**
  * `Spam trap addresses` — `x:MemoryLookupKey/query` pre-filtered to namespace `spam-traps`

@@ -14,10 +14,10 @@
  */
 
 import { createHash } from "node:crypto"
-import { gunzipSync } from "node:zlib"
 import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { gunzipSync } from "node:zlib"
 
 type SchemaPropertyType = {
   type: string

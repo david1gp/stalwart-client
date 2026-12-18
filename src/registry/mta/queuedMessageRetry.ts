@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
-import { queuedMessageRetryOptionsSchema, type QueuedMessageRetryOptions } from "./queuedMessageRetryOptionsSchema.js"
+import { type QueuedMessageRetryOptions, queuedMessageRetryOptionsSchema } from "./queuedMessageRetryOptionsSchema.js"
 import { queuedMessageSet } from "./queuedMessageSet.js"
 
 /**

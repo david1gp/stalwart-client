@@ -3,8 +3,8 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapAuthHeader } from "../jmap/jmapAuthHeader.js"
 import type { ManagementSchemaReference as ManagementSchemaReferenceResult } from "./ManagementSchemaReference.js"
 import {
-  managementSchemaRedirectOptionsSchema,
   type ManagementSchemaRedirectOptions,
+  managementSchemaRedirectOptionsSchema,
 } from "./managementSchemaRedirectOptionsSchema.js"
 
 /**

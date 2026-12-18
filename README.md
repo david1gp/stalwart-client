@@ -48,11 +48,7 @@ bunx --package @adaptive-ds/stalwart-client stalwart-client --help
 `stalwartClientFromEnv` reads `STALWART_*` variables and returns `Result<StalwartClientConfig>`. Check `success` before reading `data`; every operation returns a `PromiseResult` and follows the same pattern.
 
 ```ts
-import {
-  emailSend,
-  jmapSessionGet,
-  stalwartClientFromEnv,
-} from "@adaptive-ds/stalwart-client"
+import { emailSend, jmapSessionGet, stalwartClientFromEnv } from "@adaptive-ds/stalwart-client"
 
 const fromEnv = stalwartClientFromEnv()
 if (!fromEnv.success) throw new Error(fromEnv.errorMessage)
@@ -139,10 +135,7 @@ stalwart-client email send --account-id main --identity-id <id> --to friend@exam
 Calendars, events, availability, contacts, files, and shares follow the same `Result` pattern:
 
 ```ts
-import {
-  calendarEventGet,
-  principalGet,
-} from "@adaptive-ds/stalwart-client"
+import { calendarEventGet, principalGet } from "@adaptive-ds/stalwart-client"
 
 const principals = await principalGet({ config, accountId: "main", ids: ["alice"] })
 if (!principals.success) throw new Error(principals.errorMessage)

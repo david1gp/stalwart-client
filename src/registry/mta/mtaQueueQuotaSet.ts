@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaQueueQuotaSetOptionsSchema, type MtaQueueQuotaSetOptions } from "./mtaQueueQuotaSetOptionsSchema.js"
+import { type MtaQueueQuotaSetOptions, mtaQueueQuotaSetOptionsSchema } from "./mtaQueueQuotaSetOptionsSchema.js"
 
 /**
  * `x:MtaQueueQuota/set` — create, update and/or destroy quota rule for message queues.

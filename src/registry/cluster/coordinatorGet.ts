@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryCoordinator } from "../generated/RegistryCoordinator.js"
 import { registryGet } from "../registryGet.js"
-import { coordinatorGetOptionsSchema, type CoordinatorGetOptions } from "./coordinatorGetOptionsSchema.js"
+import { type CoordinatorGetOptions, coordinatorGetOptionsSchema } from "./coordinatorGetOptionsSchema.js"
 
 /**
  * `x:Coordinator/get` — read the cluster coordinator singleton

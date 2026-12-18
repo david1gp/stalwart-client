@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserGetOptionsSchema, type ScimUserGetOptions } from "./scimUserGetOptionsSchema.js"
+import { type ScimUserGetOptions, scimUserGetOptionsSchema } from "./scimUserGetOptionsSchema.js"
 
 /**
  * `GET /scim/v2/Users/{id}` — fetch one user (`crates/scim/src/users/get.rs`).

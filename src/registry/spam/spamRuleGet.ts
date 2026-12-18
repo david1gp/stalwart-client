@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamRule } from "../generated/RegistrySpamRule.js"
-import { spamRuleGetOptionsSchema, type SpamRuleGetOptions } from "./spamRuleGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamRuleGetOptions, spamRuleGetOptionsSchema } from "./spamRuleGetOptionsSchema.js"
 
 /**
  * `x:SpamRule/get` — Defines a spam filter rule for message classification.

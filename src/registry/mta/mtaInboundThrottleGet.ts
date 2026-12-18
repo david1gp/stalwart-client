@@ -4,8 +4,8 @@ import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import {
-  mtaInboundThrottleGetOptionsSchema,
   type MtaInboundThrottleGetOptions,
+  mtaInboundThrottleGetOptionsSchema,
 } from "./mtaInboundThrottleGetOptionsSchema.js"
 
 /**

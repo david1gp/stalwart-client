@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { AutodiscoverAccountProtocol, AutodiscoverResponse } from "./AutodiscoverResponse.js"
-import { autodiscoverXmlOptionsSchema, type AutodiscoverXmlOptions } from "./autodiscoverXmlOptionsSchema.js"
+import { type AutodiscoverXmlOptions, autodiscoverXmlOptionsSchema } from "./autodiscoverXmlOptionsSchema.js"
 
 /** Parsed autodiscover account settings plus the raw XML response. */
 export interface AutodiscoverXml {

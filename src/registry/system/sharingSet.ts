@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { sharingSetOptionsSchema, type SharingSetOptions } from "./sharingSetOptionsSchema.js"
+import { type SharingSetOptions, sharingSetOptionsSchema } from "./sharingSetOptionsSchema.js"
 
 /**
  * `x:Sharing/set` — patch the sharing settings singleton.

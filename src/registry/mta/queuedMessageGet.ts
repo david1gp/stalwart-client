@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { queuedMessageGetOptionsSchema, type QueuedMessageGetOptions } from "./queuedMessageGetOptionsSchema.js"
+import { type QueuedMessageGetOptions, queuedMessageGetOptionsSchema } from "./queuedMessageGetOptionsSchema.js"
 
 /**
  * `x:QueuedMessage/get` — fetch queued email message pending delivery by id (all of them when `ids` is omitted).

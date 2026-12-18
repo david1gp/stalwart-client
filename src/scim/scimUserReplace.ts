@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserReplaceOptionsSchema, type ScimUserReplaceOptions } from "./scimUserReplaceOptionsSchema.js"
+import { type ScimUserReplaceOptions, scimUserReplaceOptionsSchema } from "./scimUserReplaceOptionsSchema.js"
 
 /**
  * `PUT /scim/v2/Users/{id}` — replace a user (answers `200` with the updated

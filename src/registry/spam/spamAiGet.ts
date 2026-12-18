@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamAi } from "../generated/RegistrySpamAi.js"
-import { spamAiGetOptionsSchema, type SpamAiGetOptions } from "./spamAiGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamAiGetOptions, spamAiGetOptionsSchema } from "./spamAiGetOptionsSchema.js"
 
 /**
  * `x:SpamAi/get` — Configures the AI spam classifier (enterprise schema; Enable needs an AiModel id).

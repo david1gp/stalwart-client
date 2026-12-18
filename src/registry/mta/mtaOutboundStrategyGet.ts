@@ -4,8 +4,8 @@ import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import {
-  mtaOutboundStrategyGetOptionsSchema,
   type MtaOutboundStrategyGetOptions,
+  mtaOutboundStrategyGetOptionsSchema,
 } from "./mtaOutboundStrategyGetOptionsSchema.js"
 
 /**

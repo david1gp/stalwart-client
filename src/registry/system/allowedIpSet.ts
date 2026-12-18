@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { allowedIpSetOptionsSchema, type AllowedIpSetOptions } from "./allowedIpSetOptionsSchema.js"
+import { type AllowedIpSetOptions, allowedIpSetOptionsSchema } from "./allowedIpSetOptionsSchema.js"
 
 /**
  * `x:AllowedIp/set` — create, update and/or destroy allowed IP entries.

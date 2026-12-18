@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { httpSetOptionsSchema, type HttpSetOptions } from "./httpSetOptionsSchema.js"
+import { type HttpSetOptions, httpSetOptionsSchema } from "./httpSetOptionsSchema.js"
 
 /**
  * `x:Http/set` — patch the HTTP server settings singleton.

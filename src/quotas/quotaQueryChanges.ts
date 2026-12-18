@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryChangesResponse } from "../jmap/jmapQueryChangesResponse.js"
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
-import { quotaQueryChangesOptionsSchema, type QuotaQueryChangesOptions } from "./quotaQueryChangesOptionsSchema.js"
+import { type QuotaQueryChangesOptions, quotaQueryChangesOptionsSchema } from "./quotaQueryChangesOptionsSchema.js"
 
 /**
  * `Quota/queryChanges` — poll query-result changes. Note: the community

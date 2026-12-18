@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamSettings } from "../generated/RegistrySpamSettings.js"
-import { spamSettingsGetOptionsSchema, type SpamSettingsGetOptions } from "./spamSettingsGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamSettingsGetOptions, spamSettingsGetOptionsSchema } from "./spamSettingsGetOptionsSchema.js"
 
 /**
  * `x:SpamSettings/get` — Configures global spam filter thresholds, greylisting, and trust settings.

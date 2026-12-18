@@ -1,1 +1,1 @@
-{"@type":"Sqlite","path":"/var/lib/stalwart/stalwart.db"}
+{ "@type": "Sqlite", "path": "/var/lib/stalwart/stalwart.db" }

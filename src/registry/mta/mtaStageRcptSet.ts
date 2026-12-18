@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStageRcptSetOptionsSchema, type MtaStageRcptSetOptions } from "./mtaStageRcptSetOptionsSchema.js"
+import { type MtaStageRcptSetOptions, mtaStageRcptSetOptionsSchema } from "./mtaStageRcptSetOptionsSchema.js"
 
 /**
  * `x:MtaStageRcpt/set` — create, update and/or destroy RCPT TO stage processing and recipient validation.

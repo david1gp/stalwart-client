@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimGroup } from "./ScimGroup.js"
+import { type ScimGroupCreateOptions, scimGroupCreateOptionsSchema } from "./scimGroupCreateOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupCreateOptionsSchema, type ScimGroupCreateOptions } from "./scimGroupCreateOptionsSchema.js"
 
 /**
  * `POST /scim/v2/Groups` — create a group (answers `201` with the new

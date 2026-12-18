@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaMilterSetOptionsSchema, type MtaMilterSetOptions } from "./mtaMilterSetOptionsSchema.js"
+import { type MtaMilterSetOptions, mtaMilterSetOptionsSchema } from "./mtaMilterSetOptionsSchema.js"
 
 /**
  * `x:MtaMilter/set` — create, update and/or destroy Milter filter endpoint for message processing.

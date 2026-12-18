@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { allowedIpQueryOptionsSchema, type AllowedIpQueryOptions } from "./allowedIpQueryOptionsSchema.js"
+import { type AllowedIpQueryOptions, allowedIpQueryOptionsSchema } from "./allowedIpQueryOptionsSchema.js"
 
 /**
  * `x:AllowedIp/query` — list allowed IP entry ids with an optional

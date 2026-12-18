@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { aiModelSetOptionsSchema, type AiModelSetOptions } from "./aiModelSetOptionsSchema.js"
+import { type AiModelSetOptions, aiModelSetOptionsSchema } from "./aiModelSetOptionsSchema.js"
 
 /**
  * `x:AiModel/set` — create, update and/or destroy AI model endpoints.

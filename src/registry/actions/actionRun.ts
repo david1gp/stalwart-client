@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
-import { actionRunOptionsSchema, type ActionRunOptions } from "./actionRunOptionsSchema.js"
+import { type ActionRunOptions, actionRunOptionsSchema } from "./actionRunOptionsSchema.js"
 import { actionTypes } from "./actionTypes.js"
 
 /**

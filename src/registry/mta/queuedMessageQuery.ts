@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { queuedMessageQueryOptionsSchema, type QueuedMessageQueryOptions } from "./queuedMessageQueryOptionsSchema.js"
+import { type QueuedMessageQueryOptions, queuedMessageQueryOptionsSchema } from "./queuedMessageQueryOptionsSchema.js"
 
 /**
  * `x:QueuedMessage/query` — list queued email message pending delivery ids with an optional filter/sort/page.

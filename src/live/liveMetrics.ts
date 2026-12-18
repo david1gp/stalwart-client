@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { sseEventsParse } from "../jmap/sseEventsParse.js"
 import type { SseEvent } from "../jmap/sseEvent.js"
-import { liveMetricsOptionsSchema, type LiveMetricsOptions } from "./liveMetricsOptionsSchema.js"
+import { sseEventsParse } from "../jmap/sseEventsParse.js"
+import { type LiveMetricsOptions, liveMetricsOptionsSchema } from "./liveMetricsOptionsSchema.js"
 
 /**
  * Read live metrics events (`GET /api/live/metrics`, authenticated).

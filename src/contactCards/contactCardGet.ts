@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
-import { contactCardGetOptionsSchema, type ContactCardGetOptions } from "./contactCardGetOptionsSchema.js"
 import type { ContactCard } from "./ContactCard.js"
+import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
+import { type ContactCardGetOptions, contactCardGetOptionsSchema } from "./contactCardGetOptionsSchema.js"
 
 /** `ContactCard/get` — fetch JSContact cards by id. */
 export async function contactCardGet(options: ContactCardGetOptions): PromiseResult<JmapGetResponse<ContactCard>> {

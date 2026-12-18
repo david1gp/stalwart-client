@@ -2,9 +2,9 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
-import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
-import { contactCardParseOptionsSchema, type ContactCardParseOptions } from "./contactCardParseOptionsSchema.js"
 import type { ContactCard } from "./ContactCard.js"
+import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
+import { type ContactCardParseOptions, contactCardParseOptionsSchema } from "./contactCardParseOptionsSchema.js"
 
 /** `ContactCard/parse` response (`ParseResponse`, `crates/jmap-proto/src/method/parse.rs`). Each blob id maps to its list of parsed cards. */
 export type ContactCardParseResult = {

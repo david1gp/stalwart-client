@@ -4,8 +4,8 @@ import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import {
-  spamFileExtensionSetOptionsSchema,
   type SpamFileExtensionSetOptions,
+  spamFileExtensionSetOptionsSchema,
 } from "./spamFileExtensionSetOptionsSchema.js"
 
 /**

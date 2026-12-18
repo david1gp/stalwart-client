@@ -1,4 +1,10 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
+import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
+import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
+import { cliFail } from "../../cli/cliFail.js"
+import { cliJsonParse } from "../../cli/cliJsonParse.js"
+import { cliRunApi } from "../../cli/cliRunApi.js"
+import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
 import { calendarEventChanges } from "../calendarEventChanges.js"
 import { calendarEventCopy } from "../calendarEventCopy.js"
 import { calendarEventGet } from "../calendarEventGet.js"
@@ -6,12 +12,6 @@ import { calendarEventParse } from "../calendarEventParse.js"
 import { calendarEventQuery } from "../calendarEventQuery.js"
 import { calendarEventQueryChanges } from "../calendarEventQueryChanges.js"
 import { calendarEventSet } from "../calendarEventSet.js"
-import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
-import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
-import { cliFail } from "../../cli/cliFail.js"
-import { cliJsonParse } from "../../cli/cliJsonParse.js"
-import { cliRunApi } from "../../cli/cliRunApi.js"
-import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
 
 function jsonFlagRead(
   op: string,

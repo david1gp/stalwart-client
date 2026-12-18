@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { metadataSetOptionsSchema, type MetadataSetOptions } from "./metadataSetOptionsSchema.js"
+import { type MetadataSetOptions, metadataSetOptionsSchema } from "./metadataSetOptionsSchema.js"
 
 /**
  * `x:Metadata/set` — patch the object metadata settings singleton.

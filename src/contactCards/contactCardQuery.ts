@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
-import { contactCardQueryOptionsSchema, type ContactCardQueryOptions } from "./contactCardQueryOptionsSchema.js"
+import { type ContactCardQueryOptions, contactCardQueryOptionsSchema } from "./contactCardQueryOptionsSchema.js"
 
 /** `ContactCard/query` — list contact card ids. */
 export async function contactCardQuery(options: ContactCardQueryOptions): PromiseResult<JmapQueryResponse> {

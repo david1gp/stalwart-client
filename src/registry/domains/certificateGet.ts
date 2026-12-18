@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { certificateGetOptionsSchema, type CertificateGetOptions } from "./certificateGetOptionsSchema.js"
+import { type CertificateGetOptions, certificateGetOptionsSchema } from "./certificateGetOptionsSchema.js"
 
 /**
  * `x:Certificate/get` — fetch TLS certificate and its associated private key by id (all of them when `ids` is omitted).

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthIntrospection } from "./OAuthIntrospection.js"
-import { oauthIntrospectOptionsSchema, type OauthIntrospectOptions } from "./oauthIntrospectOptionsSchema.js"
+import { type OauthIntrospectOptions, oauthIntrospectOptionsSchema } from "./oauthIntrospectOptionsSchema.js"
 
 /**
  * Introspect an access token (`POST /auth/introspect`, authenticated).

@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistrySecurity } from "../generated/RegistrySecurity.js"
 import { registryGet } from "../registryGet.js"
-import { securityGetOptionsSchema, type SecurityGetOptions } from "./securityGetOptionsSchema.js"
+import { type SecurityGetOptions, securityGetOptionsSchema } from "./securityGetOptionsSchema.js"
 
 /**
  * `x:Security/get` — read the automatic IP banning rules singleton

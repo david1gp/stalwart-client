@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { queuedMessageSetOptionsSchema, type QueuedMessageSetOptions } from "./queuedMessageSetOptionsSchema.js"
+import { type QueuedMessageSetOptions, queuedMessageSetOptionsSchema } from "./queuedMessageSetOptionsSchema.js"
 
 /**
  * `x:QueuedMessage/set` — create, update and/or destroy queued email message pending delivery.

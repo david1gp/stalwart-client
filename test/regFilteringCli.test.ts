@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { buildApplication, run, type CommandContext, type RouteMap } from "@stricli/core"
+import { buildApplication, type CommandContext, type RouteMap, run } from "@stricli/core"
 import { lookupCommands } from "../src/registry/lookups/cli/lookupCommands.js"
 import { reportSettingsCommands } from "../src/registry/reportSettings/cli/reportSettingsCommands.js"
 import { sieveCommands } from "../src/registry/sieve/cli/sieveCommands.js"

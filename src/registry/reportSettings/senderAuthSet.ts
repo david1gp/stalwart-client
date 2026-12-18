@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { senderAuthSetOptionsSchema, type SenderAuthSetOptions } from "./senderAuthSetOptionsSchema.js"
+import { type SenderAuthSetOptions, senderAuthSetOptionsSchema } from "./senderAuthSetOptionsSchema.js"
 
 /**
  * `x:SenderAuth/set` — Configures sender authentication verification including DKIM, SPF, DMARC, and ARC.

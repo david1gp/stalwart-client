@@ -74,7 +74,7 @@ Auth recap (verified in Stalwart source at `crates/http/src/auth/authenticate.rs
   client-layer resolver. v1 object metadata (`metadata`/`privateMetadata`
   properties + the six metadata query filters) needs
   `urn:ietf:params:jmap:metadata` in `using` on top — see `jmapMetadataUsing`.
-- `accountId` resolution (`jmapAccountIdResolve`): explicit arg ?? 
+- `accountId` resolution (`jmapAccountIdResolve`): explicit arg ??
   `config.accountId` ?? `session.primaryAccounts[capability]`. Stalwart
   auto-fills Core/PushSubscription/registry methods with the caller's account
   and requires it otherwise (`resolve_account_id`).
@@ -91,6 +91,7 @@ Auth recap (verified in Stalwart source at `crates/http/src/auth/authenticate.rs
 One bounded-context folder per API area. Three files per op:
 
 1. Options schema — `coreEchoOptionsSchema.ts`:
+
    ```ts
    import * as a from "valibot"
    import { jmapClientConfigSchema } from "../client/stalwartClientConfigSchema.js" // or jmap… for core ops
@@ -102,9 +103,11 @@ One bounded-context folder per API area. Three files per op:
 
    export type CoreEchoOptions = a.InferInput<typeof coreEchoOptionsSchema>
    ```
+
    Options always take `config` first. Types derive from the schema
    (`a.InferInput`); no shared `types.ts` buckets.
 2. Operation — `coreEcho.ts`:
+
    ```ts
    import * as a from "valibot"
    import { createResultError, type PromiseResult } from "#result"
@@ -122,6 +125,7 @@ One bounded-context folder per API area. Three files per op:
      })
    }
    ```
+
    Rules: `const op = "fnName"` first, `a.safeParse` →
    `createResultError(op, a.summarize(parsed.issues))` on failure, early
    returns (`if (!r.success) return r`), never throw. `errorData` is always
@@ -193,6 +197,7 @@ and the test passes.
 ## 7. Test conventions
 
 - `bun test` (mocked `fetch`, no network). Use `test/fetchMock.ts`:
+
   ```ts
   import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
   let mock: ReturnType<typeof fetchMockCreate> | undefined
@@ -204,6 +209,7 @@ and the test passes.
   })
   // mock.requests[n] = {url, method, headers, body}
   ```
+
   Assert exact URL/method/headers/`using`/body; assert `encodeURIComponent`
   path params; missing-arg and circular-input cases → `ResultErr` with `op`.
   `test/jmapTestSessionCreate.ts` helper: prefer the shared

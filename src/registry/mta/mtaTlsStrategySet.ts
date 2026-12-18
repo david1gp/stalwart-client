@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaTlsStrategySetOptionsSchema, type MtaTlsStrategySetOptions } from "./mtaTlsStrategySetOptionsSchema.js"
+import { type MtaTlsStrategySetOptions, mtaTlsStrategySetOptionsSchema } from "./mtaTlsStrategySetOptionsSchema.js"
 
 /**
  * `x:MtaTlsStrategy/set` — create, update and/or destroy TLS security strategy for outbound connections.
