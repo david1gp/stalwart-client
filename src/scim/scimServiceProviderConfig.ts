@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { scimRequest } from "./scimRequest.js"
 import type { ScimServiceProviderConfig } from "./ScimServiceProviderConfigType.js"
+import { scimRequest } from "./scimRequest.js"
 import {
-  scimServiceProviderConfigOptionsSchema,
   type ScimServiceProviderConfigOptions,
+  scimServiceProviderConfigOptionsSchema,
 } from "./scimServiceProviderConfigOptionsSchema.js"
 
 /**

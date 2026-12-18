@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { wellKnownMtaStsOptionsSchema, type WellKnownMtaStsOptions } from "./wellKnownMtaStsOptionsSchema.js"
+import { type WellKnownMtaStsOptions, wellKnownMtaStsOptionsSchema } from "./wellKnownMtaStsOptionsSchema.js"
 
 /** MTA-STS policy: parsed `key: value` lines plus the raw policy text. */
 export interface WellKnownMtaSts {

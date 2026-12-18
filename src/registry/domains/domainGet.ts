@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { domainGetOptionsSchema, type DomainGetOptions } from "./domainGetOptionsSchema.js"
+import { type DomainGetOptions, domainGetOptionsSchema } from "./domainGetOptionsSchema.js"
 
 /**
  * `x:Domain/get` — fetch email domain and its DNS, DKIM, and TLS certificate settings by id (all of them when `ids` is omitted).

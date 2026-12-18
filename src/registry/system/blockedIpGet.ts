@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryBlockedIp } from "../generated/RegistryBlockedIp.js"
 import { registryGet } from "../registryGet.js"
-import { blockedIpGetOptionsSchema, type BlockedIpGetOptions } from "./blockedIpGetOptionsSchema.js"
+import { type BlockedIpGetOptions, blockedIpGetOptionsSchema } from "./blockedIpGetOptionsSchema.js"
 
 /**
  * `x:BlockedIp/get` — fetch blocked IP addresses or network ranges by id.

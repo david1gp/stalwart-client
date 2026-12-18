@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStageAuthSetOptionsSchema, type MtaStageAuthSetOptions } from "./mtaStageAuthSetOptionsSchema.js"
+import { type MtaStageAuthSetOptions, mtaStageAuthSetOptionsSchema } from "./mtaStageAuthSetOptionsSchema.js"
 
 /**
  * `x:MtaStageAuth/set` — create, update and/or destroy SMTP authentication requirements and error handling.

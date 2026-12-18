@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
-import type { JmapSession } from "../src/jmap/jmapSession.js"
 import { calendarChanges } from "../src/calendars/calendarChanges.js"
 import { calendarGet } from "../src/calendars/calendarGet.js"
 import { calendarQuery } from "../src/calendars/calendarQuery.js"
 import { calendarSet } from "../src/calendars/calendarSet.js"
+import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
+import type { JmapSession } from "../src/jmap/jmapSession.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 import { jmapTestSessionCreate } from "./jmapTestSession.js"
 

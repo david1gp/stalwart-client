@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { jmapSetOptionsSchema, type JmapSetOptions } from "./jmapSetOptionsSchema.js"
+import { type JmapSetOptions, jmapSetOptionsSchema } from "./jmapSetOptionsSchema.js"
 
 /**
  * `x:Jmap/set` — patch the JMAP protocol limits singleton.

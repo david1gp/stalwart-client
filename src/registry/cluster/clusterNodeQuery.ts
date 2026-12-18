@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { clusterNodeQueryOptionsSchema, type ClusterNodeQueryOptions } from "./clusterNodeQueryOptionsSchema.js"
+import { type ClusterNodeQueryOptions, clusterNodeQueryOptionsSchema } from "./clusterNodeQueryOptionsSchema.js"
 
 /**
  * `x:ClusterNode/query` — list cluster node ids with an optional

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthServerMetadata } from "./OAuthServerMetadata.js"
-import { oauthMetadataOptionsSchema, type OauthMetadataOptions } from "./oauthMetadataOptionsSchema.js"
+import { type OauthMetadataOptions, oauthMetadataOptionsSchema } from "./oauthMetadataOptionsSchema.js"
 
 /** Fetch the OAuth authorization server metadata (anonymous, safe). */
 export async function oauthMetadata(options: OauthMetadataOptions): PromiseResult<OAuthServerMetadata> {

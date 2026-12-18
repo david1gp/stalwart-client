@@ -3,7 +3,7 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { sseEventsParse } from "../jmap/sseEventsParse.js"
 import type { LiveDeliveryStage } from "./LiveDeliveryStage.js"
-import { liveDeliveryOptionsSchema, type LiveDeliveryOptions } from "./liveDeliveryOptionsSchema.js"
+import { type LiveDeliveryOptions, liveDeliveryOptionsSchema } from "./liveDeliveryOptionsSchema.js"
 
 /**
  * Stream outbound-delivery diagnostics for a domain or email address

@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
-import { sieveScriptGetOptionsSchema, type SieveScriptGetOptions } from "./sieveScriptGetOptionsSchema.js"
 import type { SieveScript } from "./SieveScript.js"
+import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
+import { type SieveScriptGetOptions, sieveScriptGetOptionsSchema } from "./sieveScriptGetOptionsSchema.js"
 
 /**
  * `SieveScript/get` — fetch Sieve scripts by id (properties `id`, `name`,

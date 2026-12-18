@@ -1,11 +1,11 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryDsnReportSettings } from "../generated/RegistryDsnReportSettings.js"
+import { registryGet } from "../registryGet.js"
 import {
-  dsnReportSettingsGetOptionsSchema,
   type DsnReportSettingsGetOptions,
+  dsnReportSettingsGetOptionsSchema,
 } from "./dsnReportSettingsGetOptionsSchema.js"
 
 /**

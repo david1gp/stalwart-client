@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import type { OAuthTokenGranted } from "./OAuthTokenGranted.js"
 import { oauthDeviceApprove } from "./oauthDeviceApprove.js"
 import { oauthDeviceAuthorize } from "./oauthDeviceAuthorize.js"
+import { type OauthDeviceLoginOptions, oauthDeviceLoginOptionsSchema } from "./oauthDeviceLoginOptionsSchema.js"
 import { oauthToken } from "./oauthToken.js"
-import { oauthDeviceLoginOptionsSchema, type OauthDeviceLoginOptions } from "./oauthDeviceLoginOptionsSchema.js"
 
 function oauthTokenErrorCode(errorData: string | null | undefined): string | undefined {
   if (!errorData) return undefined

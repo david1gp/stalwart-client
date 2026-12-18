@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
-import { fileNodeGetOptionsSchema, type FileNodeGetOptions } from "./fileNodeGetOptionsSchema.js"
 import type { FileNode } from "./FileNode.js"
+import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
+import { type FileNodeGetOptions, fileNodeGetOptionsSchema } from "./fileNodeGetOptionsSchema.js"
 
 /** `FileNode/get` — fetch file nodes by id. */
 export async function fileNodeGet(options: FileNodeGetOptions): PromiseResult<JmapGetResponse<FileNode>> {

@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaStageEhloGetOptionsSchema, type MtaStageEhloGetOptions } from "./mtaStageEhloGetOptionsSchema.js"
+import { type MtaStageEhloGetOptions, mtaStageEhloGetOptionsSchema } from "./mtaStageEhloGetOptionsSchema.js"
 
 /**
  * `x:MtaStageEhlo/get` — fetch EHLO command requirements and validation by id (all of them when `ids` is omitted).

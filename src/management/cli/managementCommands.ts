@@ -12,9 +12,9 @@ import { managementAccount } from "../managementAccount.js"
 import { managementClientInfo } from "../managementClientInfo.js"
 import { managementDiscover } from "../managementDiscover.js"
 import { managementLogin } from "../managementLogin.js"
+import type { ManagementLoginOptions } from "../managementLoginOptionsSchema.js"
 import { managementSchema } from "../managementSchema.js"
 import { managementSchemaRedirect } from "../managementSchemaRedirect.js"
-import type { ManagementLoginOptions } from "../managementLoginOptionsSchema.js"
 
 function managementJsonFlag(brief: string) {
   return cliJsonFlagParam(brief) as { kind: "parsed"; parse: typeof String; optional: true; brief: string }

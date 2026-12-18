@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { coordinatorSetOptionsSchema, type CoordinatorSetOptions } from "./coordinatorSetOptionsSchema.js"
+import { type CoordinatorSetOptions, coordinatorSetOptionsSchema } from "./coordinatorSetOptionsSchema.js"
 
 /**
  * `x:Coordinator/set` — patch the cluster coordinator singleton.

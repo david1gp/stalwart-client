@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { spamAiSetOptionsSchema, type SpamAiSetOptions } from "./spamAiSetOptionsSchema.js"
+import { type SpamAiSetOptions, spamAiSetOptionsSchema } from "./spamAiSetOptionsSchema.js"
 
 /**
  * `x:SpamAi/set` — Configures the AI spam classifier (enterprise schema; Enable needs an AiModel id).

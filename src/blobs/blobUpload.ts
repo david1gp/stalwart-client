@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
-import { blobUploadOptionsSchema, type BlobUploadOptions } from "./blobUploadOptionsSchema.js"
+import { type BlobUploadOptions, blobUploadOptionsSchema } from "./blobUploadOptionsSchema.js"
 
 /** `Blob/upload` response (`BlobUploadResponse`, `crates/jmap-proto/src/method/upload.rs`). */
 export type BlobUploadResult = {

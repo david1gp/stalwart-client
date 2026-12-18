@@ -1,13 +1,13 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
-import { participantIdentityChanges } from "../participantIdentityChanges.js"
-import { participantIdentityGet } from "../participantIdentityGet.js"
-import { participantIdentitySet } from "../participantIdentitySet.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliFail } from "../../cli/cliFail.js"
 import { cliJsonParse } from "../../cli/cliJsonParse.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
+import { participantIdentityChanges } from "../participantIdentityChanges.js"
+import { participantIdentityGet } from "../participantIdentityGet.js"
+import { participantIdentitySet } from "../participantIdentitySet.js"
 
 function jsonFlagRead(
   op: string,

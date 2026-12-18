@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryApplication } from "../generated/RegistryApplication.js"
 import { registryGet } from "../registryGet.js"
-import { applicationGetOptionsSchema, type ApplicationGetOptions } from "./applicationGetOptionsSchema.js"
+import { type ApplicationGetOptions, applicationGetOptionsSchema } from "./applicationGetOptionsSchema.js"
 
 /**
  * `x:Application/get` — fetch web applications served by the server by id.

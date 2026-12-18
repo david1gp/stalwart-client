@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryBootstrap } from "../generated/RegistryBootstrap.js"
 import { registryGet } from "../registryGet.js"
-import { bootstrapGetOptionsSchema, type BootstrapGetOptions } from "./bootstrapGetOptionsSchema.js"
+import { type BootstrapGetOptions, bootstrapGetOptionsSchema } from "./bootstrapGetOptionsSchema.js"
 
 /**
  * `x:Bootstrap/get` — read the first-run setup singleton. Outside bootstrap

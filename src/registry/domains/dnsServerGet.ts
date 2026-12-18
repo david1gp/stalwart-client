@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { dnsServerGetOptionsSchema, type DnsServerGetOptions } from "./dnsServerGetOptionsSchema.js"
+import { type DnsServerGetOptions, dnsServerGetOptionsSchema } from "./dnsServerGetOptionsSchema.js"
 
 /**
  * `x:DnsServer/get` — fetch DNS server for automatic record management by id (all of them when `ids` is omitted).

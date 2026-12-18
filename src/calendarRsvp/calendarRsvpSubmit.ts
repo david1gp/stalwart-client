@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { CalendarRsvpResponse } from "./CalendarRsvpResponse.js"
-import { calendarRsvpSubmitOptionsSchema, type CalendarRsvpSubmitOptions } from "./calendarRsvpSubmitOptionsSchema.js"
+import { type CalendarRsvpSubmitOptions, calendarRsvpSubmitOptionsSchema } from "./calendarRsvpSubmitOptionsSchema.js"
 
 const calendarRsvpResponseSchema = a.variant("type", [
   a.looseObject({ type: a.literal("invitation") }),

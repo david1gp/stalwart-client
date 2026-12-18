@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test"
+import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { eventSourceListen } from "../src/eventSource/eventSourceListen.js"
 import { healthLive } from "../src/health/healthLive.js"
 import { healthReady } from "../src/health/healthReady.js"
 import { jmapAuthHeader } from "../src/jmap/jmapAuthHeader.js"
 import { metricsPrometheus } from "../src/metrics/metricsPrometheus.js"
 import { webSocketConnect } from "../src/webSocket/webSocketConnect.js"
-import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 import { jmapTestSessionCreate } from "./jmapTestSession.js"
 

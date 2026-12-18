@@ -5,8 +5,8 @@ import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { shareNotificationAccountIdResolve } from "./shareNotificationAccountIdResolve.js"
 import {
-  shareNotificationQueryOptionsSchema,
   type ShareNotificationQueryOptions,
+  shareNotificationQueryOptionsSchema,
 } from "./shareNotificationQueryOptionsSchema.js"
 
 /** `ShareNotification/query` — list share notification ids. */

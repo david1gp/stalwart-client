@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { clusterRoleSetOptionsSchema, type ClusterRoleSetOptions } from "./clusterRoleSetOptionsSchema.js"
+import { type ClusterRoleSetOptions, clusterRoleSetOptionsSchema } from "./clusterRoleSetOptionsSchema.js"
 
 /**
  * `x:ClusterRole/set` — create, update and/or destroy cluster node roles.

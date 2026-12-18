@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistrySharing } from "../generated/RegistrySharing.js"
 import { registryGet } from "../registryGet.js"
-import { sharingGetOptionsSchema, type SharingGetOptions } from "./sharingGetOptionsSchema.js"
+import { type SharingGetOptions, sharingGetOptionsSchema } from "./sharingGetOptionsSchema.js"
 
 /**
  * `x:Sharing/get` — read the sharing settings singleton

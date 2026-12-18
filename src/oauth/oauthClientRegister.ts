@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthClientRegistration } from "./OAuthClientRegistration.js"
 import {
-  oauthClientRegisterOptionsSchema,
   type OauthClientRegisterOptions,
+  oauthClientRegisterOptionsSchema,
 } from "./oauthClientRegisterOptionsSchema.js"
 
 /**

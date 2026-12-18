@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryEnterprise } from "../generated/RegistryEnterprise.js"
 import { registryGet } from "../registryGet.js"
-import { enterpriseGetOptionsSchema, type EnterpriseGetOptions } from "./enterpriseGetOptionsSchema.js"
+import { type EnterpriseGetOptions, enterpriseGetOptionsSchema } from "./enterpriseGetOptionsSchema.js"
 
 /**
  * `x:Enterprise/get` — read the enterprise licensing and branding singleton.

@@ -2,8 +2,8 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import type { OAuthPkcePair } from "./OAuthPkcePair.js"
 import {
-  oauthPkcePairCreateOptionsSchema,
   type OauthPkcePairCreateOptions,
+  oauthPkcePairCreateOptionsSchema,
 } from "./oauthPkcePairCreateOptionsSchema.js"
 
 /**

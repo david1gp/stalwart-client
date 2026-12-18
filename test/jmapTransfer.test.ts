@@ -1,8 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { jmapDownload, jmapUpload } from "../src/index.js"
+import { jmapDownload, jmapUpload, sseEventsCollect, sseEventsParse } from "../src/index.js"
 import { jmapClientConfig } from "../src/jmap/jmapClientConfig.js"
 import { jmapUrlTemplateFill } from "../src/jmap/jmapUrlTemplateFill.js"
-import { sseEventsCollect, sseEventsParse } from "../src/index.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 import { jmapTestSessionCreate } from "./jmapTestSession.js"
 

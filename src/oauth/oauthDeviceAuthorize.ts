@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthDeviceAuthorization } from "./OAuthDeviceAuthorization.js"
 import {
-  oauthDeviceAuthorizeOptionsSchema,
   type OauthDeviceAuthorizeOptions,
+  oauthDeviceAuthorizeOptionsSchema,
 } from "./oauthDeviceAuthorizeOptionsSchema.js"
 
 /**

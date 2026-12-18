@@ -2,9 +2,9 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { managementLogin } from "../management/managementLogin.js"
 import type { OAuthTokenGranted } from "./OAuthTokenGranted.js"
+import { type OauthAuthCodeLoginOptions, oauthAuthCodeLoginOptionsSchema } from "./oauthAuthCodeLoginOptionsSchema.js"
 import { oauthPkcePairCreate } from "./oauthPkcePairCreate.js"
 import { oauthToken } from "./oauthToken.js"
-import { oauthAuthCodeLoginOptionsSchema, type OauthAuthCodeLoginOptions } from "./oauthAuthCodeLoginOptionsSchema.js"
 
 /**
  * Full authorization-code + PKCE login as tokens (Stalwart v1).

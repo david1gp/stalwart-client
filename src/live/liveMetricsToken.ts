@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { liveMetricsTokenOptionsSchema, type LiveMetricsTokenOptions } from "./liveMetricsTokenOptionsSchema.js"
+import { type LiveMetricsTokenOptions, liveMetricsTokenOptionsSchema } from "./liveMetricsTokenOptionsSchema.js"
 
 /**
  * Issue a short-lived plain-text token for live metrics (`GET /api/token/metrics`).

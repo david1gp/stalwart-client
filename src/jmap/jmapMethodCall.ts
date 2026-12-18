@@ -1,10 +1,10 @@
 import { createResult, createResultError, type PromiseResult } from "#result"
 import type { JmapCapabilityResolver } from "./jmapCapabilityResolver.js"
 import type { JmapClientConfig } from "./jmapClientConfigSchema.js"
+import type { JmapMethodCallOptions } from "./jmapMethodCallOptions.js"
 import type { JmapMethodError } from "./jmapMethodError.js"
 import { jmapRequest } from "./jmapRequest.js"
 import type { JmapSession } from "./jmapSession.js"
-import type { JmapMethodCallOptions } from "./jmapMethodCallOptions.js"
 
 /** Single JMAP method call → `Result<T>`. A method-level `error` response becomes a ResultErr. */
 export async function jmapMethodCall<T = unknown>(options: JmapMethodCallOptions): PromiseResult<T> {

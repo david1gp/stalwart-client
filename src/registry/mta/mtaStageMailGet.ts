@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaStageMailGetOptionsSchema, type MtaStageMailGetOptions } from "./mtaStageMailGetOptionsSchema.js"
+import { type MtaStageMailGetOptions, mtaStageMailGetOptionsSchema } from "./mtaStageMailGetOptionsSchema.js"
 
 /**
  * `x:MtaStageMail/get` — fetch MAIL FROM stage processing and sender validation by id (all of them when `ids` is omitted).

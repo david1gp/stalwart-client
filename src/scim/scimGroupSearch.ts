@@ -2,8 +2,8 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimGroup } from "./ScimGroup.js"
 import type { ScimListResponse } from "./ScimListResponse.js"
+import { type ScimGroupSearchOptions, scimGroupSearchOptionsSchema } from "./scimGroupSearchOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupSearchOptionsSchema, type ScimGroupSearchOptions } from "./scimGroupSearchOptionsSchema.js"
 
 /**
  * `POST /scim/v2/Groups/.search` — query groups with a `SearchRequest` body

@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySieveUserScript } from "../generated/RegistrySieveUserScript.js"
-import { sieveUserScriptGetOptionsSchema, type SieveUserScriptGetOptions } from "./sieveUserScriptGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SieveUserScriptGetOptions, sieveUserScriptGetOptionsSchema } from "./sieveUserScriptGetOptionsSchema.js"
 
 /**
  * `x:SieveUserScript/get` — Defines a global Sieve script available for user imports. Contents are compiled on set; failures surface as invalidProperties on contents. Source: crates/jmap/src/registry/mapping/sieve.rs.

@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { spamRuleSetOptionsSchema, type SpamRuleSetOptions } from "./spamRuleSetOptionsSchema.js"
+import { type SpamRuleSetOptions, spamRuleSetOptionsSchema } from "./spamRuleSetOptionsSchema.js"
 
 /**
  * `x:SpamRule/set` — Defines a spam filter rule for message classification.

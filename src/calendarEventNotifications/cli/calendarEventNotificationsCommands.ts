@@ -1,15 +1,15 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
-import { calendarEventNotificationChanges } from "../calendarEventNotificationChanges.js"
-import { calendarEventNotificationGet } from "../calendarEventNotificationGet.js"
-import { calendarEventNotificationQuery } from "../calendarEventNotificationQuery.js"
-import { calendarEventNotificationQueryChanges } from "../calendarEventNotificationQueryChanges.js"
-import { calendarEventNotificationSet } from "../calendarEventNotificationSet.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliFail } from "../../cli/cliFail.js"
 import { cliJsonParse } from "../../cli/cliJsonParse.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
+import { calendarEventNotificationChanges } from "../calendarEventNotificationChanges.js"
+import { calendarEventNotificationGet } from "../calendarEventNotificationGet.js"
+import { calendarEventNotificationQuery } from "../calendarEventNotificationQuery.js"
+import { calendarEventNotificationQueryChanges } from "../calendarEventNotificationQueryChanges.js"
+import { calendarEventNotificationSet } from "../calendarEventNotificationSet.js"
 
 function jsonFlagRead(
   op: string,

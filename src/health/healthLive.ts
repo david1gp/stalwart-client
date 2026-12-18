@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import type { HealthStatus } from "./healthStatus.js"
 import { type HealthLiveOptions, healthLiveOptionsSchema } from "./healthLiveOptionsSchema.js"
+import type { HealthStatus } from "./healthStatus.js"
 
 const healthBodySchema = a.object({
   status: a.number(),

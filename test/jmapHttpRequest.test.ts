@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test"
+import { jmapClientConfig } from "../src/jmap/jmapClientConfig.js"
 import { jmapHttpRequest } from "../src/jmap/jmapHttpRequest.js"
 import { jmapHttpRequestQueryString } from "../src/jmap/jmapHttpRequestQueryString.js"
 import { jmapHttpRequestUrl } from "../src/jmap/jmapHttpRequestUrl.js"
-import { jmapClientConfig } from "../src/jmap/jmapClientConfig.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 
 const config = jmapClientConfig({ baseUrl: "https://mail.example.com", token: "API_x" })

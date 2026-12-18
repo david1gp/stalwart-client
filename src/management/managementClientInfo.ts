@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { ManagementClientInfoResponse } from "./ManagementClientInfoResponse.js"
 import {
-  managementClientInfoOptionsSchema,
   type ManagementClientInfoOptions,
+  managementClientInfoOptionsSchema,
 } from "./managementClientInfoOptionsSchema.js"
 
 /**

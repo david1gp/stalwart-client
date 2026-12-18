@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaVirtualQueueSetOptionsSchema, type MtaVirtualQueueSetOptions } from "./mtaVirtualQueueSetOptionsSchema.js"
+import { type MtaVirtualQueueSetOptions, mtaVirtualQueueSetOptionsSchema } from "./mtaVirtualQueueSetOptionsSchema.js"
 
 /**
  * `x:MtaVirtualQueue/set` — create, update and/or destroy virtual queue for organizing outbound message delivery.

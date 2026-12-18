@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { jmapAuthHeader } from "../src/jmap/jmapAuthHeader.js"
-import { stalwartCapabilityResolver, STALWART_CAPABILITY } from "../src/index.js"
 import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { stalwartClientFromEnv } from "../src/client/stalwartClientFromEnv.js"
+import { STALWART_CAPABILITY, stalwartCapabilityResolver } from "../src/index.js"
+import { jmapAuthHeader } from "../src/jmap/jmapAuthHeader.js"
 
 afterEach(() => {})
 

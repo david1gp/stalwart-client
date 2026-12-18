@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { contactFormSubmitOptionsSchema, type ContactFormSubmitOptions } from "./contactFormSubmitOptionsSchema.js"
+import { type ContactFormSubmitOptions, contactFormSubmitOptionsSchema } from "./contactFormSubmitOptionsSchema.js"
 
 /** Contact-form delivery outcome: `success` plus the server's failure detail, if any. */
 export interface ContactFormSubmit {

@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { imapSetOptionsSchema, type ImapSetOptions } from "./imapSetOptionsSchema.js"
+import { type ImapSetOptions, imapSetOptionsSchema } from "./imapSetOptionsSchema.js"
 
 /**
  * `x:Imap/set` — patch the IMAP protocol settings singleton

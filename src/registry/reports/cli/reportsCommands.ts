@@ -1,10 +1,11 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
 import { cliConfigFlagParams } from "../../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../../cli/cliConfigFlags.js"
+import { cliFail } from "../../../cli/cliFail.js"
 import { cliJsonParse } from "../../../cli/cliJsonParse.js"
 import { cliRunApi } from "../../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../../cli/cliScalarFlagParams.js"
-import { cliFail } from "../../../cli/cliFail.js"
+import type { RegistryFilter } from "../../registryFilterSchema.js"
 import { arfExternalReportGet } from "../arfExternalReportGet.js"
 import { arfExternalReportQuery } from "../arfExternalReportQuery.js"
 import { dmarcExternalReportGet } from "../dmarcExternalReportGet.js"
@@ -17,7 +18,6 @@ import { tlsExternalReportGet } from "../tlsExternalReportGet.js"
 import { tlsExternalReportQuery } from "../tlsExternalReportQuery.js"
 import { tlsInternalReportGet } from "../tlsInternalReportGet.js"
 import { tlsInternalReportQuery } from "../tlsInternalReportQuery.js"
-import type { RegistryFilter } from "../../registryFilterSchema.js"
 
 // biome-ignore lint/suspicious/noExplicitAny: route builders share one shape across 6 report families.
 type AnyOp = (options: any) => Promise<any>

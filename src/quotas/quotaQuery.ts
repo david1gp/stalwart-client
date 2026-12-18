@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
-import { quotaQueryOptionsSchema, type QuotaQueryOptions } from "./quotaQueryOptionsSchema.js"
+import { type QuotaQueryOptions, quotaQueryOptionsSchema } from "./quotaQueryOptionsSchema.js"
 
 /** `Quota/query` — list quota ids. */
 export async function quotaQuery(options: QuotaQueryOptions): PromiseResult<JmapQueryResponse> {

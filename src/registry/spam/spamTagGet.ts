@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamTag } from "../generated/RegistrySpamTag.js"
-import { spamTagGetOptionsSchema, type SpamTagGetOptions } from "./spamTagGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamTagGetOptions, spamTagGetOptionsSchema } from "./spamTagGetOptionsSchema.js"
 
 /**
  * `x:SpamTag/get` — Defines a score or action assigned to a spam classification tag.

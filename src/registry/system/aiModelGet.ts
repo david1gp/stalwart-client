@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryAiModel } from "../generated/RegistryAiModel.js"
 import { registryGet } from "../registryGet.js"
-import { aiModelGetOptionsSchema, type AiModelGetOptions } from "./aiModelGetOptionsSchema.js"
+import { type AiModelGetOptions, aiModelGetOptionsSchema } from "./aiModelGetOptionsSchema.js"
 
 /**
  * `x:AiModel/get` — fetch AI model endpoints for LLM-based features by id.

@@ -1,15 +1,15 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { stalwartRequest } from "../client/stalwartRequest.js"
+import type { EmailSubmission } from "../emailSubmissions/EmailSubmission.js"
 import { identityGet } from "../identities/identityGet.js"
-import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
-import { mailboxByRole } from "../mailboxes/mailboxByRole.js"
+import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import { mailAccountIdResolve } from "../mailboxes/mailAccountIdResolve.js"
+import { mailboxByRole } from "../mailboxes/mailboxByRole.js"
 import type { Email } from "./Email.js"
 import type { EmailSendResult } from "./EmailSendResult.js"
 import { type EmailSendOptions, emailSendOptionsSchema } from "./emailSendOptionsSchema.js"
-import type { EmailSubmission } from "../emailSubmissions/EmailSubmission.js"
 
 const capability = "urn:ietf:params:jmap:mail"
 

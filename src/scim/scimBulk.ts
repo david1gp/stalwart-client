@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimBulkResponse } from "./ScimBulkResponse.js"
-import { scimBulkOptionsSchema, type ScimBulkOptions } from "./scimBulkOptionsSchema.js"
+import { type ScimBulkOptions, scimBulkOptionsSchema } from "./scimBulkOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
 const scimBulkRequestSchemaUrn = "urn:ietf:params:scim:api:messages:2.0:BulkRequest"

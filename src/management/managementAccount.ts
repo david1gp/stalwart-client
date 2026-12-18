@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { ManagementAccountInfo as ManagementAccountInfoResult } from "./ManagementAccountInfo.js"
-import { managementAccountOptionsSchema, type ManagementAccountOptions } from "./managementAccountOptionsSchema.js"
+import { type ManagementAccountOptions, managementAccountOptionsSchema } from "./managementAccountOptionsSchema.js"
 
 /** Fetch the authenticated account's permissions, edition and locale. */
 export async function managementAccount(options: ManagementAccountOptions): PromiseResult<ManagementAccountInfoResult> {

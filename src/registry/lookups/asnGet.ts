@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryAsn } from "../generated/RegistryAsn.js"
-import { asnGetOptionsSchema, type AsnGetOptions } from "./asnGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type AsnGetOptions, asnGetOptionsSchema } from "./asnGetOptionsSchema.js"
 
 /**
  * `x:Asn/get` — Configures ASN and geolocation data sources for IP address lookups.

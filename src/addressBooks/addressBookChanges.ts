@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
-import { addressBookChangesOptionsSchema, type AddressBookChangesOptions } from "./addressBookChangesOptionsSchema.js"
+import { type AddressBookChangesOptions, addressBookChangesOptionsSchema } from "./addressBookChangesOptionsSchema.js"
 
 /**
  * `AddressBook/changes` — poll address book changes since `sinceState`

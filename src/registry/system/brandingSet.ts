@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { brandingSetOptionsSchema, type BrandingSetOptions } from "./brandingSetOptionsSchema.js"
+import { type BrandingSetOptions, brandingSetOptionsSchema } from "./brandingSetOptionsSchema.js"
 
 /**
  * `x:Branding/set` — patch the server-wide branding singleton. Requires `sysBrandingUpdate`.

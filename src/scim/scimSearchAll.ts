@@ -4,7 +4,7 @@ import type { ScimGroup } from "./ScimGroup.js"
 import type { ScimListResponse } from "./ScimListResponse.js"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimSearchAllOptionsSchema, type ScimSearchAllOptions } from "./scimSearchAllOptionsSchema.js"
+import { type ScimSearchAllOptions, scimSearchAllOptionsSchema } from "./scimSearchAllOptionsSchema.js"
 
 /**
  * `POST /scim/v2/.search` — search users and groups in one call

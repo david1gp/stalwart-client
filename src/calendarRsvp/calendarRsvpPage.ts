@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { calendarRsvpPageOptionsSchema, type CalendarRsvpPageOptions } from "./calendarRsvpPageOptionsSchema.js"
+import { type CalendarRsvpPageOptions, calendarRsvpPageOptionsSchema } from "./calendarRsvpPageOptionsSchema.js"
 
 /**
  * `GET /calendar/rsvp` — the built-in RSVP web page (`crates/http/src/request.rs:683-692`).

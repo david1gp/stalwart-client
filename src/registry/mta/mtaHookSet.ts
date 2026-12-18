@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaHookSetOptionsSchema, type MtaHookSetOptions } from "./mtaHookSetOptionsSchema.js"
+import { type MtaHookSetOptions, mtaHookSetOptionsSchema } from "./mtaHookSetOptionsSchema.js"
 
 /**
  * `x:MtaHook/set` — create, update and/or destroy MTA hook endpoint for message processing.

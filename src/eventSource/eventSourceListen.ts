@@ -4,8 +4,8 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { jmapSessionGet } from "../jmap/jmapSessionGet.js"
 import { jmapUrlTemplateFill } from "../jmap/jmapUrlTemplateFill.js"
 import { sseEventsParse } from "../jmap/sseEventsParse.js"
-import type { EventSourceSubscription } from "./eventSourceSubscription.js"
 import { type EventSourceListenOptions, eventSourceListenOptionsSchema } from "./eventSourceListenOptionsSchema.js"
+import type { EventSourceSubscription } from "./eventSourceSubscription.js"
 import { type JmapStateChange, jmapStateChangeSchema } from "./jmapStateChangeSchema.js"
 
 /**

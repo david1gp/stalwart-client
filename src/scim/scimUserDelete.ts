@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserDeleteOptionsSchema, type ScimUserDeleteOptions } from "./scimUserDeleteOptionsSchema.js"
+import { type ScimUserDeleteOptions, scimUserDeleteOptionsSchema } from "./scimUserDeleteOptionsSchema.js"
 
 /**
  * `DELETE /scim/v2/Users/{id}` — delete a user (answers `204 No Content`;

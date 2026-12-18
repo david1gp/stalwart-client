@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryClusterRole } from "../generated/RegistryClusterRole.js"
 import { registryGet } from "../registryGet.js"
-import { clusterRoleGetOptionsSchema, type ClusterRoleGetOptions } from "./clusterRoleGetOptionsSchema.js"
+import { type ClusterRoleGetOptions, clusterRoleGetOptionsSchema } from "./clusterRoleGetOptionsSchema.js"
 
 /**
  * `x:ClusterRole/get` — fetch cluster node role definitions by id

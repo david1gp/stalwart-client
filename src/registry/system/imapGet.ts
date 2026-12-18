@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryImap } from "../generated/RegistryImap.js"
 import { registryGet } from "../registryGet.js"
-import { imapGetOptionsSchema, type ImapGetOptions } from "./imapGetOptionsSchema.js"
+import { type ImapGetOptions, imapGetOptionsSchema } from "./imapGetOptionsSchema.js"
 
 /**
  * `x:Imap/get` — read the IMAP protocol settings singleton

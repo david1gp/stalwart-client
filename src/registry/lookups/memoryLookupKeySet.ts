@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { memoryLookupKeySetOptionsSchema, type MemoryLookupKeySetOptions } from "./memoryLookupKeySetOptionsSchema.js"
+import { type MemoryLookupKeySetOptions, memoryLookupKeySetOptionsSchema } from "./memoryLookupKeySetOptionsSchema.js"
 
 /**
  * `x:MemoryLookupKey/set` — Defines an in-memory lookup key for fast data access.

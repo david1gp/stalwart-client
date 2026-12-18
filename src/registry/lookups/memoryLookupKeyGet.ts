@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryMemoryLookupKey } from "../generated/RegistryMemoryLookupKey.js"
-import { memoryLookupKeyGetOptionsSchema, type MemoryLookupKeyGetOptions } from "./memoryLookupKeyGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type MemoryLookupKeyGetOptions, memoryLookupKeyGetOptionsSchema } from "./memoryLookupKeyGetOptionsSchema.js"
 
 /**
  * `x:MemoryLookupKey/get` — Defines an in-memory lookup key for fast data access.

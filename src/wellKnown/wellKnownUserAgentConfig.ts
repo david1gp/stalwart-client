@@ -3,8 +3,8 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { UserAgentConfig } from "./UserAgentConfig.js"
 import {
-  wellKnownUserAgentConfigOptionsSchema,
   type WellKnownUserAgentConfigOptions,
+  wellKnownUserAgentConfigOptionsSchema,
 } from "./wellKnownUserAgentConfigOptionsSchema.js"
 
 /** Parsed PACC document plus the raw JSON text. */

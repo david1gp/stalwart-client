@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { dkimSignatureQuery } from "./dkimSignatureQuery.js"
 import { dkimSignatureSet } from "./dkimSignatureSet.js"
-import { domainDestroyOptionsSchema, type DomainDestroyOptions } from "./domainDestroyOptionsSchema.js"
+import { type DomainDestroyOptions, domainDestroyOptionsSchema } from "./domainDestroyOptionsSchema.js"
 import { domainSet } from "./domainSet.js"
 
 /**

@@ -3,11 +3,11 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import {
-  pushSubscriptionGetOptionsSchema,
-  type PushSubscriptionGetOptions,
-} from "./pushSubscriptionGetOptionsSchema.js"
 import type { PushSubscription } from "./PushSubscription.js"
+import {
+  type PushSubscriptionGetOptions,
+  pushSubscriptionGetOptionsSchema,
+} from "./pushSubscriptionGetOptionsSchema.js"
 
 /**
  * `PushSubscription/get` — fetch push subscriptions (capability is core,

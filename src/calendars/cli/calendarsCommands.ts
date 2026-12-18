@@ -1,14 +1,14 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
-import { calendarChanges } from "../calendarChanges.js"
-import { calendarGet } from "../calendarGet.js"
-import { calendarQuery } from "../calendarQuery.js"
-import { calendarSet } from "../calendarSet.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliFail } from "../../cli/cliFail.js"
 import { cliJsonParse } from "../../cli/cliJsonParse.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
+import { calendarChanges } from "../calendarChanges.js"
+import { calendarGet } from "../calendarGet.js"
+import { calendarQuery } from "../calendarQuery.js"
+import { calendarSet } from "../calendarSet.js"
 
 function jsonFlagRead(
   op: string,

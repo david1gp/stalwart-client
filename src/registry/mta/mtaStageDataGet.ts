@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaStageDataGetOptionsSchema, type MtaStageDataGetOptions } from "./mtaStageDataGetOptionsSchema.js"
+import { type MtaStageDataGetOptions, mtaStageDataGetOptionsSchema } from "./mtaStageDataGetOptionsSchema.js"
 
 /**
  * `x:MtaStageData/get` — fetch message processing rules for the SMTP DATA stage by id (all of them when `ids` is omitted).

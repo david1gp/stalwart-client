@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { dnsServerSetOptionsSchema, type DnsServerSetOptions } from "./dnsServerSetOptionsSchema.js"
+import { type DnsServerSetOptions, dnsServerSetOptionsSchema } from "./dnsServerSetOptionsSchema.js"
 
 /**
  * `x:DnsServer/set` — create, update and/or destroy DNS server for automatic record management.

@@ -4,12 +4,12 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
+import type { ShareNotification } from "./ShareNotification.js"
 import { shareNotificationAccountIdResolve } from "./shareNotificationAccountIdResolve.js"
 import {
-  shareNotificationSetOptionsSchema,
   type ShareNotificationSetOptions,
+  shareNotificationSetOptionsSchema,
 } from "./shareNotificationSetOptionsSchema.js"
-import type { ShareNotification } from "./ShareNotification.js"
 
 /**
  * `ShareNotification/set` — in practice only `destroy` (acknowledge a share).

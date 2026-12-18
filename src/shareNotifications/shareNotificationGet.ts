@@ -3,12 +3,12 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
+import type { ShareNotification } from "./ShareNotification.js"
 import { shareNotificationAccountIdResolve } from "./shareNotificationAccountIdResolve.js"
 import {
-  shareNotificationGetOptionsSchema,
   type ShareNotificationGetOptions,
+  shareNotificationGetOptionsSchema,
 } from "./shareNotificationGetOptionsSchema.js"
-import type { ShareNotification } from "./ShareNotification.js"
 
 /** `ShareNotification/get` — fetch share notifications by id. */
 export async function shareNotificationGet(

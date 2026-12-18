@@ -3,9 +3,9 @@ import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
-import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
-import { quotaGetOptionsSchema, type QuotaGetOptions } from "./quotaGetOptionsSchema.js"
 import type { Quota } from "./Quota.js"
+import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
+import { type QuotaGetOptions, quotaGetOptionsSchema } from "./quotaGetOptionsSchema.js"
 
 /**
  * `Quota/get` — fetch quota objects (empty list when the account has no disk

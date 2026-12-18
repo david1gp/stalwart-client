@@ -4,9 +4,9 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
-import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
-import { sieveScriptSetOptionsSchema, type SieveScriptSetOptions } from "./sieveScriptSetOptionsSchema.js"
 import type { SieveScript } from "./SieveScript.js"
+import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
+import { type SieveScriptSetOptions, sieveScriptSetOptionsSchema } from "./sieveScriptSetOptionsSchema.js"
 
 /**
  * `SieveScript/set` — create, update and/or destroy Sieve scripts. `create`

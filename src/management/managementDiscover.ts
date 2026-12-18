@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OidcDiscoveryDocument } from "../oauth/OidcDiscoveryDocument.js"
-import { managementDiscoverOptionsSchema, type ManagementDiscoverOptions } from "./managementDiscoverOptionsSchema.js"
+import { type ManagementDiscoverOptions, managementDiscoverOptionsSchema } from "./managementDiscoverOptionsSchema.js"
 
 /**
  * Discover the OIDC provider for an email address (`GET /api/discover/{email}`,

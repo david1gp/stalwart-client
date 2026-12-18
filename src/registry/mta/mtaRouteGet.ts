@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaRouteGetOptionsSchema, type MtaRouteGetOptions } from "./mtaRouteGetOptionsSchema.js"
+import { type MtaRouteGetOptions, mtaRouteGetOptionsSchema } from "./mtaRouteGetOptionsSchema.js"
 
 /**
  * `x:MtaRoute/get` — fetch routing rule for outbound message delivery by id (all of them when `ids` is omitted).

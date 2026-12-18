@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import { buildApplication, buildRouteMap, run } from "@stricli/core"
-import { stalwartClientApp } from "../src/cli/cliApp.js"
-import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { publicBrandCommands } from "../src/branding/cli/publicBrandCommands.js"
 import { publicBrandGet } from "../src/branding/publicBrandGet.js"
+import { stalwartClientApp } from "../src/cli/cliApp.js"
+import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 
 const config = stalwartClientConfig({ baseUrl: "https://mail.example.com", token: "API_x" })

@@ -42,6 +42,7 @@ export async function* sseEventsParse(stream: ReadableStream<Uint8Array>): Async
       if (done) break
       buffer += decoder.decode(value, { stream: true })
       let newlineIndex: number
+      // biome-ignore lint/suspicious/noAssignInExpressions: idiomatic line reader: assignment in the loop condition is intended
       while ((newlineIndex = buffer.indexOf("\n")) >= 0) {
         const rawLine = buffer.slice(0, newlineIndex)
         buffer = buffer.slice(newlineIndex + 1)

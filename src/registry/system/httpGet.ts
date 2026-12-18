@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryHttp } from "../generated/RegistryHttp.js"
 import { registryGet } from "../registryGet.js"
-import { httpGetOptionsSchema, type HttpGetOptions } from "./httpGetOptionsSchema.js"
+import { type HttpGetOptions, httpGetOptionsSchema } from "./httpGetOptionsSchema.js"
 
 /**
  * `x:Http/get` — read the HTTP server settings singleton

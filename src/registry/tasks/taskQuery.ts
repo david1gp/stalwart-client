@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { taskQueryOptionsSchema, type TaskQueryOptions } from "./taskQueryOptionsSchema.js"
+import { type TaskQueryOptions, taskQueryOptionsSchema } from "./taskQueryOptionsSchema.js"
 
 /**
  * `x:Task/query` — list background task ids. Unlike the generic

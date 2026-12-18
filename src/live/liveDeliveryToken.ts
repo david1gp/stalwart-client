@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { liveDeliveryTokenOptionsSchema, type LiveDeliveryTokenOptions } from "./liveDeliveryTokenOptionsSchema.js"
+import { type LiveDeliveryTokenOptions, liveDeliveryTokenOptionsSchema } from "./liveDeliveryTokenOptionsSchema.js"
 
 /**
  * Issue a short-lived plain-text token for live delivery diagnostics

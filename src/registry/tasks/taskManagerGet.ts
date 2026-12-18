@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryTaskManager } from "../generated/RegistryTaskManager.js"
 import { registryGet } from "../registryGet.js"
-import { taskManagerGetOptionsSchema, type TaskManagerGetOptions } from "./taskManagerGetOptionsSchema.js"
+import { type TaskManagerGetOptions, taskManagerGetOptionsSchema } from "./taskManagerGetOptionsSchema.js"
 
 /**
  * `x:TaskManager/get` — read the task execution settings singleton

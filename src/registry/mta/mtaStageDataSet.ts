@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStageDataSetOptionsSchema, type MtaStageDataSetOptions } from "./mtaStageDataSetOptionsSchema.js"
+import { type MtaStageDataSetOptions, mtaStageDataSetOptionsSchema } from "./mtaStageDataSetOptionsSchema.js"
 
 /**
  * `x:MtaStageData/set` — create, update and/or destroy message processing rules for the SMTP DATA stage.

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { httpLookupQueryOptionsSchema, type HttpLookupQueryOptions } from "./httpLookupQueryOptionsSchema.js"
+import { type HttpLookupQueryOptions, httpLookupQueryOptionsSchema } from "./httpLookupQueryOptionsSchema.js"
 
 /**
  * `x:HttpLookup/query` — Defines an HTTP-based lookup list.

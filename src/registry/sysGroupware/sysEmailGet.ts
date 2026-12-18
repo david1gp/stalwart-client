@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryEmail } from "../generated/RegistryEmail.js"
 import { registryGet } from "../registryGet.js"
-import { sysEmailGetOptionsSchema, type SysEmailGetOptions } from "./sysEmailGetOptionsSchema.js"
+import { type SysEmailGetOptions, sysEmailGetOptionsSchema } from "./sysEmailGetOptionsSchema.js"
 
 /**
  * `x:Email/get` — read the email server settings singleton

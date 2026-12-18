@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { systemSettingsSetOptionsSchema, type SystemSettingsSetOptions } from "./systemSettingsSetOptionsSchema.js"
+import { type SystemSettingsSetOptions, systemSettingsSetOptionsSchema } from "./systemSettingsSetOptionsSchema.js"
 
 /**
  * `x:SystemSettings/set` — patch the core server settings singleton.

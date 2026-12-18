@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { AutoconfigClientConfig, AutoconfigServer, AutoconfigService } from "./AutoconfigClientConfig.js"
-import { autoconfigMailV1OptionsSchema, type AutoconfigMailV1Options } from "./autoconfigMailV1OptionsSchema.js"
+import { type AutoconfigMailV1Options, autoconfigMailV1OptionsSchema } from "./autoconfigMailV1OptionsSchema.js"
 
 /** Parsed autoconfig document plus the raw XML text. */
 export interface AutoconfigMailV1 {

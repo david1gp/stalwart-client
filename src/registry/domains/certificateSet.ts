@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { certificateSetOptionsSchema, type CertificateSetOptions } from "./certificateSetOptionsSchema.js"
+import { type CertificateSetOptions, certificateSetOptionsSchema } from "./certificateSetOptionsSchema.js"
 
 /**
  * `x:Certificate/set` — create, update and/or destroy TLS certificate and its associated private key.

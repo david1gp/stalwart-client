@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStageEhloSetOptionsSchema, type MtaStageEhloSetOptions } from "./mtaStageEhloSetOptionsSchema.js"
+import { type MtaStageEhloSetOptions, mtaStageEhloSetOptionsSchema } from "./mtaStageEhloSetOptionsSchema.js"
 
 /**
  * `x:MtaStageEhlo/set` — create, update and/or destroy EHLO command requirements and validation.

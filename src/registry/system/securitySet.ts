@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { securitySetOptionsSchema, type SecuritySetOptions } from "./securitySetOptionsSchema.js"
+import { type SecuritySetOptions, securitySetOptionsSchema } from "./securitySetOptionsSchema.js"
 
 /**
  * `x:Security/set` — patch the automatic IP banning rules singleton.

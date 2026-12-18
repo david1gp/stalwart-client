@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { mtaMilterQueryOptionsSchema, type MtaMilterQueryOptions } from "./mtaMilterQueryOptionsSchema.js"
+import { type MtaMilterQueryOptions, mtaMilterQueryOptionsSchema } from "./mtaMilterQueryOptionsSchema.js"
 
 /**
  * `x:MtaMilter/query` — list Milter filter endpoint for message processing ids with an optional filter/sort/page.

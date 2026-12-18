@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { domainSetOptionsSchema, type DomainSetOptions } from "./domainSetOptionsSchema.js"
+import { type DomainSetOptions, domainSetOptionsSchema } from "./domainSetOptionsSchema.js"
 
 /**
  * `x:Domain/set` — create, update and/or destroy email domain and its DNS, DKIM, and TLS certificate settings.

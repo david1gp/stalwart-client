@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { dkimSignatureQueryOptionsSchema, type DkimSignatureQueryOptions } from "./dkimSignatureQueryOptionsSchema.js"
+import { type DkimSignatureQueryOptions, dkimSignatureQueryOptionsSchema } from "./dkimSignatureQueryOptionsSchema.js"
 
 /**
  * `x:DkimSignature/query` — list DKIM signature used to sign outgoing email messages ids with an optional filter/sort/page.

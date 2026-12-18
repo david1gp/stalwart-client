@@ -1,14 +1,21 @@
 import { afterEach, describe, expect, test } from "bun:test"
+import {
+  jmapMethodCall,
+  jmapMethodCapabilities,
+  jmapRequest,
+  jmapSessionCacheClear,
+  jmapSessionCacheCreate,
+  jmapSetErrorCheck,
+  STALWART_CAPABILITY,
+  stalwartCapabilityResolver,
+} from "../src/index.js"
 import { jmapAccountIdForCapability } from "../src/jmap/jmapAccountIdForCapability.js"
 import { jmapAccountIdResolve } from "../src/jmap/jmapAccountIdResolve.js"
 import { jmapApiUrlResolve } from "../src/jmap/jmapApiUrlResolve.js"
-import { jmapMethodCapabilities, jmapMethodCall, jmapRequest, jmapSetErrorCheck } from "../src/index.js"
 import { jmapCapabilities } from "../src/jmap/jmapCapabilities.js"
-import { jmapMetadataUsing } from "../src/jmap/jmapMetadata.js"
-import { stalwartCapabilityResolver, STALWART_CAPABILITY } from "../src/index.js"
-import { jmapSessionCacheClear, jmapSessionCacheCreate } from "../src/index.js"
-import { jmapSessionGet } from "../src/jmap/jmapSessionGet.js"
 import { jmapClientConfig } from "../src/jmap/jmapClientConfig.js"
+import { jmapMetadataUsing } from "../src/jmap/jmapMetadata.js"
+import { jmapSessionGet } from "../src/jmap/jmapSessionGet.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 import { jmapTestSessionCreate } from "./jmapTestSession.js"
 

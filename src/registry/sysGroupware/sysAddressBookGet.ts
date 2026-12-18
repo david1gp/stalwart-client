@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryAddressBook } from "../generated/RegistryAddressBook.js"
 import { registryGet } from "../registryGet.js"
-import { sysAddressBookGetOptionsSchema, type SysAddressBookGetOptions } from "./sysAddressBookGetOptionsSchema.js"
+import { type SysAddressBookGetOptions, sysAddressBookGetOptionsSchema } from "./sysAddressBookGetOptionsSchema.js"
 
 /**
  * `x:AddressBook/get` — read the address book server settings singleton

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { ManagementLoginResponse } from "./ManagementLoginResponse.js"
-import { managementLoginOptionsSchema, type ManagementLoginOptions } from "./managementLoginOptionsSchema.js"
+import { type ManagementLoginOptions, managementLoginOptionsSchema } from "./managementLoginOptionsSchema.js"
 
 /**
  * Authenticate a user for the OAuth flows (`POST /api/auth`, anonymous).

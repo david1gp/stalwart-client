@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { calendarAlarmSetOptionsSchema, type CalendarAlarmSetOptions } from "./calendarAlarmSetOptionsSchema.js"
+import { type CalendarAlarmSetOptions, calendarAlarmSetOptionsSchema } from "./calendarAlarmSetOptionsSchema.js"
 
 /**
  * `x:CalendarAlarm/set` — patch the calendar alarm email settings singleton.

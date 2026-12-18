@@ -3,12 +3,12 @@ import { createResultError, type PromiseResult } from "#result"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
+import type { SieveScript } from "./SieveScript.js"
 import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
 import {
-  sieveScriptActivateOptionsSchema,
   type SieveScriptActivateOptions,
+  sieveScriptActivateOptionsSchema,
 } from "./sieveScriptActivateOptionsSchema.js"
-import type { SieveScript } from "./SieveScript.js"
 
 /**
  * Activate a Sieve script via `SieveScript/set` with `onSuccessActivateScript`

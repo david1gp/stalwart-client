@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryReportSettings } from "../generated/RegistryReportSettings.js"
-import { reportSettingsGetOptionsSchema, type ReportSettingsGetOptions } from "./reportSettingsGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type ReportSettingsGetOptions, reportSettingsGetOptionsSchema } from "./reportSettingsGetOptionsSchema.js"
 
 /**
  * `x:ReportSettings/get` — Configures inbound report analysis and outbound report settings.

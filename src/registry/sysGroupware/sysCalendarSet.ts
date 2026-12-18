@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { sysCalendarSetOptionsSchema, type SysCalendarSetOptions } from "./sysCalendarSetOptionsSchema.js"
+import { type SysCalendarSetOptions, sysCalendarSetOptionsSchema } from "./sysCalendarSetOptionsSchema.js"
 
 /**
  * `x:Calendar/set` — patch the calendar server settings singleton.

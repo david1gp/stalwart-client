@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { dnsResolverGetOptionsSchema, type DnsResolverGetOptions } from "./dnsResolverGetOptionsSchema.js"
+import { type DnsResolverGetOptions, dnsResolverGetOptionsSchema } from "./dnsResolverGetOptionsSchema.js"
 
 /**
  * `x:DnsResolver/get` — fetch DNS resolver used for domain lookups by id (all of them when `ids` is omitted).

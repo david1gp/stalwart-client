@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { domainGet } from "./domainGet.js"
-import { domainZoneFileOptionsSchema, type DomainZoneFileOptions } from "./domainZoneFileOptionsSchema.js"
+import { type DomainZoneFileOptions, domainZoneFileOptionsSchema } from "./domainZoneFileOptionsSchema.js"
 
 /**
  * Read the `dnsZoneFile` property of an `x:Domain` — the `x:Domain/DomainZone`

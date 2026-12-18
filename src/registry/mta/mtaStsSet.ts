@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { mtaStsSetOptionsSchema, type MtaStsSetOptions } from "./mtaStsSetOptionsSchema.js"
+import { type MtaStsSetOptions, mtaStsSetOptionsSchema } from "./mtaStsSetOptionsSchema.js"
 
 /**
  * `x:MtaSts/set` — create, update and/or destroy MTA-STS policy for the server.

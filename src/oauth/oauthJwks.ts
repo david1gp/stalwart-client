@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthJwksSet } from "./OAuthJwksSet.js"
-import { oauthJwksOptionsSchema, type OauthJwksOptions } from "./oauthJwksOptionsSchema.js"
+import { type OauthJwksOptions, oauthJwksOptionsSchema } from "./oauthJwksOptionsSchema.js"
 
 /** Fetch the OIDC JSON Web Key Set (anonymous, safe). */
 export async function oauthJwks(options: OauthJwksOptions): PromiseResult<OAuthJwksSet> {

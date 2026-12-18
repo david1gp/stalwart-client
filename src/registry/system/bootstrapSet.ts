@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { bootstrapSetOptionsSchema, type BootstrapSetOptions } from "./bootstrapSetOptionsSchema.js"
+import { type BootstrapSetOptions, bootstrapSetOptionsSchema } from "./bootstrapSetOptionsSchema.js"
 
 /**
  * `x:Bootstrap/set` — write the first-run setup singleton. Only accessible

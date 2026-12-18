@@ -3,8 +3,8 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import type { RegistryDmarcTroubleshoot } from "../generated/RegistryDmarcTroubleshoot.js"
 import { registrySet } from "../registrySet.js"
 import {
-  actionTroubleshootDmarcOptionsSchema,
   type ActionTroubleshootDmarcOptions,
+  actionTroubleshootDmarcOptionsSchema,
 } from "./actionTroubleshootDmarcOptionsSchema.js"
 
 /**

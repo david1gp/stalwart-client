@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { spamSettingsSetOptionsSchema, type SpamSettingsSetOptions } from "./spamSettingsSetOptionsSchema.js"
+import { type SpamSettingsSetOptions, spamSettingsSetOptionsSchema } from "./spamSettingsSetOptionsSchema.js"
 
 /**
  * `x:SpamSettings/set` — Configures global spam filter thresholds, greylisting, and trust settings.

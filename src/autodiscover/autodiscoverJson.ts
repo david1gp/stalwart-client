@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { autodiscoverJsonOptionsSchema, type AutodiscoverJsonOptions } from "./autodiscoverJsonOptionsSchema.js"
+import { type AutodiscoverJsonOptions, autodiscoverJsonOptionsSchema } from "./autodiscoverJsonOptionsSchema.js"
 
 /**
  * Autodiscover V2 result: either the redirect to the XML endpoint or the

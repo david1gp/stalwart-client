@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { taskManagerSetOptionsSchema, type TaskManagerSetOptions } from "./taskManagerSetOptionsSchema.js"
+import { type TaskManagerSetOptions, taskManagerSetOptionsSchema } from "./taskManagerSetOptionsSchema.js"
 
 /**
  * `x:TaskManager/set` — patch the task execution settings singleton.

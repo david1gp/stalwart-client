@@ -5,8 +5,8 @@ import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryChangesResponse } from "../jmap/jmapQueryChangesResponse.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import {
-  contactCardQueryChangesOptionsSchema,
   type ContactCardQueryChangesOptions,
+  contactCardQueryChangesOptionsSchema,
 } from "./contactCardQueryChangesOptionsSchema.js"
 
 /**

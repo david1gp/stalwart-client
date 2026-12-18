@@ -1,10 +1,10 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
+import { autodiscoverJson } from "../../autodiscover/autodiscoverJson.js"
+import { autodiscoverXml } from "../../autodiscover/autodiscoverXml.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
-import { autodiscoverJson } from "../../autodiscover/autodiscoverJson.js"
-import { autodiscoverXml } from "../../autodiscover/autodiscoverXml.js"
 
 const xmlCommand = buildCommand({
   async func(this: CommandContext, flags: CliConfigFlags & { requestXml: string }) {

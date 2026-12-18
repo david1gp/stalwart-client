@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
-import type { JmapSession } from "../src/jmap/jmapSession.js"
 import { calendarEventNotificationChanges } from "../src/calendarEventNotifications/calendarEventNotificationChanges.js"
 import { calendarEventNotificationGet } from "../src/calendarEventNotifications/calendarEventNotificationGet.js"
 import { calendarEventNotificationQuery } from "../src/calendarEventNotifications/calendarEventNotificationQuery.js"
 import { calendarEventNotificationQueryChanges } from "../src/calendarEventNotifications/calendarEventNotificationQueryChanges.js"
 import { calendarEventNotificationSet } from "../src/calendarEventNotifications/calendarEventNotificationSet.js"
+import { stalwartClientConfig } from "../src/client/stalwartClientConfig.js"
+import type { JmapSession } from "../src/jmap/jmapSession.js"
 import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 import { jmapTestSessionCreate } from "./jmapTestSession.js"
 

@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthLogoutResult } from "./OAuthLogoutResult.js"
-import { oauthLogoutOptionsSchema, type OauthLogoutOptions } from "./oauthLogoutOptionsSchema.js"
+import { type OauthLogoutOptions, oauthLogoutOptionsSchema } from "./oauthLogoutOptionsSchema.js"
 
 /**
  * End the SSO session (`GET /auth/logout`, anonymous; Stalwart v1).

@@ -1,10 +1,10 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult, type Result } from "#result"
 import { stalwartCapabilityResolver } from "../client/stalwartCapabilityResolver.js"
+import { type JmapStateChange, jmapStateChangeSchema } from "../eventSource/jmapStateChangeSchema.js"
 import { jmapAuthHeader } from "../jmap/jmapAuthHeader.js"
 import { jmapMethodCapabilities } from "../jmap/jmapMethodCapabilities.js"
 import { jmapSessionGet } from "../jmap/jmapSessionGet.js"
-import { type JmapStateChange, jmapStateChangeSchema } from "../eventSource/jmapStateChangeSchema.js"
 import type { JmapWebSocketClient } from "./jmapWebSocketClient.js"
 import type { JmapWebSocketSend } from "./jmapWebSocketSend.js"
 import type { JmapWebSocketSendResult } from "./jmapWebSocketSendResult.js"
@@ -105,9 +105,7 @@ export async function webSocketConnect(options: WebSocketConnectOptions): Promis
     for (const listener of [...listeners]) {
       try {
         listener(change)
-      } catch {
-        continue
-      }
+      } catch {}
     }
   }
 

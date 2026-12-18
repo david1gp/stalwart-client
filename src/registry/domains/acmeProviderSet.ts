@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { acmeProviderSetOptionsSchema, type AcmeProviderSetOptions } from "./acmeProviderSetOptionsSchema.js"
+import { type AcmeProviderSetOptions, acmeProviderSetOptionsSchema } from "./acmeProviderSetOptionsSchema.js"
 
 /**
  * `x:AcmeProvider/set` — create, update and/or destroy ACME provider for automatic TLS certificate management.

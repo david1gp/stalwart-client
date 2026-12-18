@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { clusterRoleQueryOptionsSchema, type ClusterRoleQueryOptions } from "./clusterRoleQueryOptionsSchema.js"
+import { type ClusterRoleQueryOptions, clusterRoleQueryOptionsSchema } from "./clusterRoleQueryOptionsSchema.js"
 
 /**
  * `x:ClusterRole/query` — list cluster role ids with an optional

@@ -1,4 +1,10 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
+import { cliConfigFlagParams } from "../../../cli/cliConfigFlagParams.js"
+import type { CliConfigFlags } from "../../../cli/cliConfigFlags.js"
+import { cliFail } from "../../../cli/cliFail.js"
+import { cliJsonParse } from "../../../cli/cliJsonParse.js"
+import { cliRunApi } from "../../../cli/cliRunApi.js"
+import { cliScalarFlagParams } from "../../../cli/cliScalarFlagParams.js"
 import { acmeProviderGet } from "../acmeProviderGet.js"
 import { acmeProviderQuery } from "../acmeProviderQuery.js"
 import { acmeProviderSet } from "../acmeProviderSet.js"
@@ -21,12 +27,6 @@ import { domainGet } from "../domainGet.js"
 import { domainQuery } from "../domainQuery.js"
 import { domainSet } from "../domainSet.js"
 import { domainZoneFile } from "../domainZoneFile.js"
-import { cliConfigFlagParams } from "../../../cli/cliConfigFlagParams.js"
-import type { CliConfigFlags } from "../../../cli/cliConfigFlags.js"
-import { cliFail } from "../../../cli/cliFail.js"
-import { cliJsonParse } from "../../../cli/cliJsonParse.js"
-import { cliRunApi } from "../../../cli/cliRunApi.js"
-import { cliScalarFlagParams } from "../../../cli/cliScalarFlagParams.js"
 
 function jsonFlagRead(op: string, flag: string, value: string | undefined): Record<string, unknown> | undefined {
   if (value === undefined) return undefined

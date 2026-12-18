@@ -1,6 +1,6 @@
 import { createResultError, type Result } from "#result"
-import type { StalwartClientConfig } from "./stalwartClientConfigSchema.js"
 import { stalwartClientConfig } from "./stalwartClientConfig.js"
+import type { StalwartClientConfig } from "./stalwartClientConfigSchema.js"
 
 /**
  * Load Stalwart client config from process.env (Bun auto-loads `.env` into process.env).

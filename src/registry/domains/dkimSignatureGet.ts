@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { dkimSignatureGetOptionsSchema, type DkimSignatureGetOptions } from "./dkimSignatureGetOptionsSchema.js"
+import { type DkimSignatureGetOptions, dkimSignatureGetOptionsSchema } from "./dkimSignatureGetOptionsSchema.js"
 
 /**
  * `x:DkimSignature/get` — fetch DKIM signature used to sign outgoing email messages by id (all of them when `ids` is omitted).

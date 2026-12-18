@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { storeLookupSetOptionsSchema, type StoreLookupSetOptions } from "./storeLookupSetOptionsSchema.js"
+import { type StoreLookupSetOptions, storeLookupSetOptionsSchema } from "./storeLookupSetOptionsSchema.js"
 
 /**
  * `x:StoreLookup/set` — Defines an external store used for lookups.

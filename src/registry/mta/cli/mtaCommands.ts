@@ -1,4 +1,10 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
+import { cliConfigFlagParams } from "../../../cli/cliConfigFlagParams.js"
+import type { CliConfigFlags } from "../../../cli/cliConfigFlags.js"
+import { cliFail } from "../../../cli/cliFail.js"
+import { cliJsonParse } from "../../../cli/cliJsonParse.js"
+import { cliRunApi } from "../../../cli/cliRunApi.js"
+import { cliScalarFlagParams } from "../../../cli/cliScalarFlagParams.js"
 import { mtaConnectionStrategyGet } from "../mtaConnectionStrategyGet.js"
 import { mtaConnectionStrategyQuery } from "../mtaConnectionStrategyQuery.js"
 import { mtaConnectionStrategySet } from "../mtaConnectionStrategySet.js"
@@ -58,12 +64,6 @@ import { queuedMessageGet } from "../queuedMessageGet.js"
 import { queuedMessageQuery } from "../queuedMessageQuery.js"
 import { queuedMessageRetry } from "../queuedMessageRetry.js"
 import { queuedMessageSet } from "../queuedMessageSet.js"
-import { cliConfigFlagParams } from "../../../cli/cliConfigFlagParams.js"
-import type { CliConfigFlags } from "../../../cli/cliConfigFlags.js"
-import { cliFail } from "../../../cli/cliFail.js"
-import { cliJsonParse } from "../../../cli/cliJsonParse.js"
-import { cliRunApi } from "../../../cli/cliRunApi.js"
-import { cliScalarFlagParams } from "../../../cli/cliScalarFlagParams.js"
 
 function jsonFlagRead(op: string, flag: string, value: string | undefined): Record<string, unknown> | undefined {
   if (value === undefined) return undefined

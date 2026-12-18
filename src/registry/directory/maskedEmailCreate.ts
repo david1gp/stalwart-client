@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
-import type { RegistryCreated } from "../RegistryCreated.js"
 import type { RegistryMaskedEmailCreate } from "../generated/RegistryMaskedEmailCreate.js"
+import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MaskedEmailCreateOptions, maskedEmailCreateOptionsSchema } from "./maskedEmailCreateOptionsSchema.js"
 

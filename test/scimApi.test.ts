@@ -175,6 +175,7 @@ describe("scim user item routes", () => {
     if (r.success) expect(r.data.displayName).toBe("A. Liddell")
     expect(m.sent[0]?.method).toBe("PUT")
     expect(new URL(m.sent[0]?.url ?? "").pathname).toBe("/scim/v2/Users/c")
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     expect((m.sent[0]?.body as Record<string, unknown>)["displayName"]).toBe("A. Liddell")
   })
 
@@ -246,6 +247,7 @@ describe("scim group routes", () => {
     if (r.success) expect(r.data.id).toBe("e")
     expect(m.sent[0]?.method).toBe("POST")
     expect(new URL(m.sent[0]?.url ?? "").pathname).toBe("/scim/v2/Groups")
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     expect((m.sent[0]?.body as Record<string, unknown>)["displayName"]).toBe("admins")
   })
 
@@ -274,6 +276,7 @@ describe("scim group routes", () => {
     const r = await scimGroupSearch({ config: config.data, count: 5 })
     expect(r.success).toBe(true)
     expect(new URL(m.sent[0]?.url ?? "").pathname).toBe("/scim/v2/Groups/.search")
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     expect((m.sent[0]?.body as Record<string, unknown>)["count"]).toBe(5)
   })
 
@@ -293,6 +296,7 @@ describe("scim group routes", () => {
     const r = await scimGroupReplace({ config: config.data, id: "e", group: { displayName: "super-admins" } })
     expect(r.success).toBe(true)
     expect(m.sent[0]?.method).toBe("PUT")
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     expect((m.sent[0]?.body as Record<string, unknown>)["displayName"]).toBe("super-admins")
   })
 

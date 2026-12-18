@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
-import { taskFailedQueryOptionsSchema, type TaskFailedQueryOptions } from "./taskFailedQueryOptionsSchema.js"
+import { type TaskFailedQueryOptions, taskFailedQueryOptionsSchema } from "./taskFailedQueryOptionsSchema.js"
 import { taskQuery } from "./taskQuery.js"
 
 /**

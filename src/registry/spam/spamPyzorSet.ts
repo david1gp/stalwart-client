@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { spamPyzorSetOptionsSchema, type SpamPyzorSetOptions } from "./spamPyzorSetOptionsSchema.js"
+import { type SpamPyzorSetOptions, spamPyzorSetOptionsSchema } from "./spamPyzorSetOptionsSchema.js"
 
 /**
  * `x:SpamPyzor/set` — Configures the Pyzor collaborative spam detection service.

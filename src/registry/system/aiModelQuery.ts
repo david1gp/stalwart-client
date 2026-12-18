@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
-import { aiModelQueryOptionsSchema, type AiModelQueryOptions } from "./aiModelQueryOptionsSchema.js"
+import { type AiModelQueryOptions, aiModelQueryOptionsSchema } from "./aiModelQueryOptionsSchema.js"
 
 /**
  * `x:AiModel/query` — list AI model endpoint ids with an optional

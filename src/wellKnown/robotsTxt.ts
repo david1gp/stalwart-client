@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
-import { robotsTxtOptionsSchema, type RobotsTxtOptions } from "./robotsTxtOptionsSchema.js"
+import { type RobotsTxtOptions, robotsTxtOptionsSchema } from "./robotsTxtOptionsSchema.js"
 
 /**
  * `GET /robots.txt` — the static crawler policy (`User-agent: * / Disallow: /`,

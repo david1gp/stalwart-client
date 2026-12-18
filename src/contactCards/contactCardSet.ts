@@ -4,9 +4,9 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
-import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
-import { contactCardSetOptionsSchema, type ContactCardSetOptions } from "./contactCardSetOptionsSchema.js"
 import type { ContactCard } from "./ContactCard.js"
+import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
+import { type ContactCardSetOptions, contactCardSetOptionsSchema } from "./contactCardSetOptionsSchema.js"
 
 /**
  * `ContactCard/set` — create, update and/or destroy JSContact cards (RFC 9553;

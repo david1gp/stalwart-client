@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthResourceMetadata } from "./OAuthResourceMetadata.js"
 import {
-  oauthProtectedResourceOptionsSchema,
   type OauthProtectedResourceOptions,
+  oauthProtectedResourceOptionsSchema,
 } from "./oauthProtectedResourceOptionsSchema.js"
 
 /** Fetch the OAuth protected resource metadata (anonymous, safe). */

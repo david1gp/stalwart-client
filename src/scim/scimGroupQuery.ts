@@ -2,8 +2,8 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimGroup } from "./ScimGroup.js"
 import type { ScimListResponse } from "./ScimListResponse.js"
+import { type ScimGroupQueryOptions, scimGroupQueryOptionsSchema } from "./scimGroupQueryOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimGroupQueryOptionsSchema, type ScimGroupQueryOptions } from "./scimGroupQueryOptionsSchema.js"
 
 /**
  * `GET /scim/v2/Groups` — list groups (RFC 7644 §3.4.2;

@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import {
-  queuedMessageCancelOptionsSchema,
   type QueuedMessageCancelOptions,
+  queuedMessageCancelOptionsSchema,
 } from "./queuedMessageCancelOptionsSchema.js"
 import { queuedMessageSet } from "./queuedMessageSet.js"
 

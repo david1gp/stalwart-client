@@ -1,7 +1,7 @@
 import * as a from "valibot"
 import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
-import { domainCreateOptionsSchema, type DomainCreateOptions } from "./domainCreateOptionsSchema.js"
+import { type DomainCreateOptions, domainCreateOptionsSchema } from "./domainCreateOptionsSchema.js"
 
 /**
  * Create an `x:Domain` with the given name (plus optional extra

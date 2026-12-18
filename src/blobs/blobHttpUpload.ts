@@ -1,8 +1,8 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
-import { jmapUpload, type JmapUploadResult } from "../jmap/jmapUpload.js"
+import { type JmapUploadResult, jmapUpload } from "../jmap/jmapUpload.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
-import { blobHttpUploadOptionsSchema, type BlobHttpUploadOptions } from "./blobHttpUploadOptionsSchema.js"
+import { type BlobHttpUploadOptions, blobHttpUploadOptionsSchema } from "./blobHttpUploadOptionsSchema.js"
 
 /**
  * Raw blob upload via the session `uploadUrl` template

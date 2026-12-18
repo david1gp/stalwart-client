@@ -3,8 +3,8 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { AutoconfigClientConfig, AutoconfigServer, AutoconfigService } from "./AutoconfigClientConfig.js"
 import {
-  autoconfigThunderbirdOptionsSchema,
   type AutoconfigThunderbirdOptions,
+  autoconfigThunderbirdOptionsSchema,
 } from "./autoconfigThunderbirdOptionsSchema.js"
 
 /** Parsed autoconfig document plus the raw XML text. */

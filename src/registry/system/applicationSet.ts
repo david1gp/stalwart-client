@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { applicationSetOptionsSchema, type ApplicationSetOptions } from "./applicationSetOptionsSchema.js"
+import { type ApplicationSetOptions, applicationSetOptionsSchema } from "./applicationSetOptionsSchema.js"
 
 /**
  * `x:Application/set` — create, update and/or destroy web applications.

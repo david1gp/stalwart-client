@@ -1,4 +1,6 @@
 import { buildCommand, buildRouteMap, type CommandContext } from "@stricli/core"
+import { calendarRsvpPage } from "../../calendarRsvp/calendarRsvpPage.js"
+import { calendarRsvpSubmit } from "../../calendarRsvp/calendarRsvpSubmit.js"
 import { cliBinaryOutput } from "../../cli/cliBinaryOutput.js"
 import { cliConfigFlagParams } from "../../cli/cliConfigFlagParams.js"
 import type { CliConfigFlags } from "../../cli/cliConfigFlags.js"
@@ -7,8 +9,6 @@ import { cliFail } from "../../cli/cliFail.js"
 import { cliRunApi } from "../../cli/cliRunApi.js"
 import { cliScalarFlagParams } from "../../cli/cliScalarFlagParams.js"
 import { cliWriteJson } from "../../cli/cliWriteJson.js"
-import { calendarRsvpPage } from "../../calendarRsvp/calendarRsvpPage.js"
-import { calendarRsvpSubmit } from "../../calendarRsvp/calendarRsvpSubmit.js"
 
 const pageCommand = buildCommand({
   async func(this: CommandContext, flags: CliConfigFlags & { output?: string }) {

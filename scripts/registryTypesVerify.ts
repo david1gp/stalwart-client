@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+
 /**
  * Verify the generated registry types against the LOCAL Stalwart instance.
  *
@@ -12,10 +13,10 @@
  * - Raw `fetch` only; no `src/` imports (generated files are read as text).
  */
 
+import { randomBytes } from "node:crypto"
 import { readdir, readFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { randomBytes } from "node:crypto"
 
 const thisDir = dirname(fileURLToPath(import.meta.url))
 const repoRoot = dirname(thisDir)
@@ -102,7 +103,7 @@ function generatedPropKeys(files: Map<string, string>, file: string, seen: Set<s
   }
   // Interface file: two literal spaces then `propName:` / `propName?:`
   // (note: `/^ {2} /` miscompiles on this runtime, so spell spaces out).
-  for (const match of content.matchAll(/^  ([A-Za-z_][A-Za-z0-9_]*)(\?)?: /gm)) {
+  for (const match of content.matchAll(/^ {2}([A-Za-z_][A-Za-z0-9_]*)(\?)?: /gm)) {
     keys.add(match[1] ?? "")
   }
   return keys
@@ -186,8 +187,9 @@ const fullName = `typegen-${suffix}.test`
 // Probe: minimal input (spec rule says more is required; the server is known
 // to fill absent create props with defaults, so this documents behavior).
 const probeCreate = await jmapCall(baseUrl, auth, [
-  [`x:Domain/set`, { accountId, create: { d1: { name: probeName } } }, "c"],
+  ["x:Domain/set", { accountId, create: { d1: { name: probeName } } }, "c"],
 ])
+// biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
 const probeCreated = (probeCreate.methodResponses[0]?.[1] as { created?: Record<string, { id: string }> }).created?.[
   "d1"
 ]?.id
@@ -206,7 +208,8 @@ const fullInput = {
   dnsManagement: { "@type": "Manual" },
   subAddressing: { "@type": "Enabled" },
 }
-const fullCreate = await jmapCall(baseUrl, auth, [[`x:Domain/set`, { accountId, create: { d2: fullInput } }, "c"]])
+const fullCreate = await jmapCall(baseUrl, auth, [["x:Domain/set", { accountId, create: { d2: fullInput } }, "c"]])
+// biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
 const fullCreated = (fullCreate.methodResponses[0]?.[1] as { created?: Record<string, { id: string }> }).created?.["d2"]
   ?.id
 if (fullCreated === undefined) {
@@ -214,7 +217,8 @@ if (fullCreated === undefined) {
   console.log(`- Domain full create: REJECTED ${JSON.stringify(fullCreate.methodResponses[0]?.[1]).slice(0, 300)}`)
 } else {
   console.log(`- Domain RegistryDomainCreate-shaped create: accepted (id ${fullCreated})`)
-  const get = await jmapCall(baseUrl, auth, [[`x:Domain/get`, { accountId, ids: [fullCreated] }, "g"]])
+  const get = await jmapCall(baseUrl, auth, [["x:Domain/get", { accountId, ids: [fullCreated] }, "g"]])
+  // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const item = ((get.methodResponses[0]?.[1] as { list?: Record<string, unknown>[] }).list ?? [])[0]
   if (item === undefined) {
     failures += 1
@@ -236,20 +240,23 @@ const destroyIds = [probeCreated, fullCreated].filter((id) => id !== undefined)
 if (destroyIds.length > 0) {
   // Creating a domain auto-provisions DkimSignature objects linked to it,
   // which block the destroy with objectIsLinked: remove those first.
-  const sigQuery = await jmapCall(baseUrl, auth, [[`x:DkimSignature/query`, { accountId, limit: 100 }, "q"]])
+  const sigQuery = await jmapCall(baseUrl, auth, [["x:DkimSignature/query", { accountId, limit: 100 }, "q"]])
+  // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const sigIds = (sigQuery.methodResponses[0]?.[1] as { ids?: string[] }).ids ?? []
   if (sigIds.length > 0) {
-    const sigGet = await jmapCall(baseUrl, auth, [[`x:DkimSignature/get`, { accountId, ids: sigIds }, "g"]])
+    const sigGet = await jmapCall(baseUrl, auth, [["x:DkimSignature/get", { accountId, ids: sigIds }, "g"]])
+    // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     const sigList = (sigGet.methodResponses[0]?.[1] as { list?: { id: string; domainId?: string }[] }).list ?? []
     const linked = sigList
       .filter((sig) => sig.domainId !== undefined && destroyIds.includes(sig.domainId))
       .map((sig) => sig.id)
     if (linked.length > 0) {
-      await jmapCall(baseUrl, auth, [[`x:DkimSignature/set`, { accountId, destroy: linked }, "c"]])
+      await jmapCall(baseUrl, auth, [["x:DkimSignature/set", { accountId, destroy: linked }, "c"]])
       console.log(`- Domain cleanup: destroyed ${linked.length} linked signatures`)
     }
   }
-  const destroy = await jmapCall(baseUrl, auth, [[`x:Domain/set`, { accountId, destroy: destroyIds }, "c"]])
+  const destroy = await jmapCall(baseUrl, auth, [["x:Domain/set", { accountId, destroy: destroyIds }, "c"]])
+  // biome-ignore lint/correctness/noUnsafeOptionalChaining: a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const destroyed = (destroy.methodResponses[0]?.[1] as { destroyed?: string[] }).destroyed ?? []
   console.log(`- Domain destroy: ${destroyed.length}/${destroyIds.length} destroyed`)
   if (destroyed.length !== destroyIds.length) {

@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
-import { fileNodeChangesOptionsSchema, type FileNodeChangesOptions } from "./fileNodeChangesOptionsSchema.js"
+import { type FileNodeChangesOptions, fileNodeChangesOptionsSchema } from "./fileNodeChangesOptionsSchema.js"
 
 /**
  * `FileNode/changes` — poll file node changes since `sinceState` (usually the

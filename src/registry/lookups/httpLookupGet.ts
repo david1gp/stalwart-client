@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistryHttpLookup } from "../generated/RegistryHttpLookup.js"
-import { httpLookupGetOptionsSchema, type HttpLookupGetOptions } from "./httpLookupGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type HttpLookupGetOptions, httpLookupGetOptionsSchema } from "./httpLookupGetOptionsSchema.js"
 
 /**
  * `x:HttpLookup/get` — Defines an HTTP-based lookup list.

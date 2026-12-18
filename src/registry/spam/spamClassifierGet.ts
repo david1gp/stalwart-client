@@ -1,9 +1,9 @@
 import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
-import { registryGet } from "../registryGet.js"
 import type { RegistrySpamClassifier } from "../generated/RegistrySpamClassifier.js"
-import { spamClassifierGetOptionsSchema, type SpamClassifierGetOptions } from "./spamClassifierGetOptionsSchema.js"
+import { registryGet } from "../registryGet.js"
+import { type SpamClassifierGetOptions, spamClassifierGetOptionsSchema } from "./spamClassifierGetOptionsSchema.js"
 
 /**
  * `x:SpamClassifier/get` — Configures the spam classifier model, training parameters, and auto-learning settings.

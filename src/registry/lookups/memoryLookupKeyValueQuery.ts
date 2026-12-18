@@ -3,8 +3,8 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import {
-  memoryLookupKeyValueQueryOptionsSchema,
   type MemoryLookupKeyValueQueryOptions,
+  memoryLookupKeyValueQueryOptionsSchema,
 } from "./memoryLookupKeyValueQueryOptionsSchema.js"
 
 /**

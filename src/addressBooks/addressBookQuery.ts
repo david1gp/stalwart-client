@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
-import { addressBookQueryOptionsSchema, type AddressBookQueryOptions } from "./addressBookQueryOptionsSchema.js"
+import { type AddressBookQueryOptions, addressBookQueryOptionsSchema } from "./addressBookQueryOptionsSchema.js"
 
 /** `AddressBook/query` — list address book ids. */
 export async function addressBookQuery(options: AddressBookQueryOptions): PromiseResult<JmapQueryResponse> {

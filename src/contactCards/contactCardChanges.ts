@@ -4,7 +4,7 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
-import { contactCardChangesOptionsSchema, type ContactCardChangesOptions } from "./contactCardChangesOptionsSchema.js"
+import { type ContactCardChangesOptions, contactCardChangesOptionsSchema } from "./contactCardChangesOptionsSchema.js"
 
 /**
  * `ContactCard/changes` — poll contact card changes since `sinceState`

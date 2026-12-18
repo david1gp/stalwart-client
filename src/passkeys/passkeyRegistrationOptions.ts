@@ -2,12 +2,12 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { STALWART_CAPABILITY } from "../client/stalwartCapabilityResolver.js"
-import { jmapAccountIdForCapability } from "../jmap/jmapAccountIdForCapability.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
+import { jmapAccountIdForCapability } from "../jmap/jmapAccountIdForCapability.js"
 import type { PasskeyRegistrationOptionsResponse } from "./PasskeyRegistrationOptionsResponse.js"
 import {
-  passkeyRegistrationOptionsSchema,
   type PasskeyRegistrationOptionsOptions,
+  passkeyRegistrationOptionsSchema,
 } from "./passkeyRegistrationOptionsSchema.js"
 
 /**

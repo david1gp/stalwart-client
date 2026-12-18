@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaStageRcptGetOptionsSchema, type MtaStageRcptGetOptions } from "./mtaStageRcptGetOptionsSchema.js"
+import { type MtaStageRcptGetOptions, mtaStageRcptGetOptionsSchema } from "./mtaStageRcptGetOptionsSchema.js"
 
 /**
  * `x:MtaStageRcpt/get` — fetch RCPT TO stage processing and recipient validation by id (all of them when `ids` is omitted).

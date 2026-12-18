@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
-import { mtaMilterGetOptionsSchema, type MtaMilterGetOptions } from "./mtaMilterGetOptionsSchema.js"
+import { type MtaMilterGetOptions, mtaMilterGetOptionsSchema } from "./mtaMilterGetOptionsSchema.js"
 
 /**
  * `x:MtaMilter/get` — fetch Milter filter endpoint for message processing by id (all of them when `ids` is omitted).

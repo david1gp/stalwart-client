@@ -4,9 +4,9 @@ import { bodyOmitUndefined } from "../client/bodyOmitUndefined.js"
 import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
-import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
-import { addressBookSetOptionsSchema, type AddressBookSetOptions } from "./addressBookSetOptionsSchema.js"
 import type { AddressBook } from "./AddressBook.js"
+import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
+import { type AddressBookSetOptions, addressBookSetOptionsSchema } from "./addressBookSetOptionsSchema.js"
 
 /**
  * `AddressBook/set` — create, update and/or destroy address books. Sharing

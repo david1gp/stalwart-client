@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryAllowedIp } from "../generated/RegistryAllowedIp.js"
 import { registryGet } from "../registryGet.js"
-import { allowedIpGetOptionsSchema, type AllowedIpGetOptions } from "./allowedIpGetOptionsSchema.js"
+import { type AllowedIpGetOptions, allowedIpGetOptionsSchema } from "./allowedIpGetOptionsSchema.js"
 
 /**
  * `x:AllowedIp/get` — fetch allowed IP addresses or network ranges by id.

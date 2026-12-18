@@ -2,7 +2,7 @@ import * as a from "valibot"
 import { createResultError, type PromiseResult } from "#result"
 import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
-import { scimUserPatchOptionsSchema, type ScimUserPatchOptions } from "./scimUserPatchOptionsSchema.js"
+import { type ScimUserPatchOptions, scimUserPatchOptionsSchema } from "./scimUserPatchOptionsSchema.js"
 
 const scimPatchOpSchemaUrn = "urn:ietf:params:scim:api:messages:2.0:PatchOp"
 

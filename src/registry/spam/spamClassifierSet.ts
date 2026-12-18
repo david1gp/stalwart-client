@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapSetResponse } from "../../jmap/jmapSetResponse.js"
 import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
-import { spamClassifierSetOptionsSchema, type SpamClassifierSetOptions } from "./spamClassifierSetOptionsSchema.js"
+import { type SpamClassifierSetOptions, spamClassifierSetOptionsSchema } from "./spamClassifierSetOptionsSchema.js"
 
 /**
  * `x:SpamClassifier/set` — Configures the spam classifier model, training parameters, and auto-learning settings.

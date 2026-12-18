@@ -3,7 +3,7 @@ import { createResultError, type PromiseResult } from "#result"
 import type { JmapGetResponse } from "../../jmap/jmapGetResponse.js"
 import type { RegistryClusterNode } from "../generated/RegistryClusterNode.js"
 import { registryGet } from "../registryGet.js"
-import { clusterNodeGetOptionsSchema, type ClusterNodeGetOptions } from "./clusterNodeGetOptionsSchema.js"
+import { type ClusterNodeGetOptions, clusterNodeGetOptionsSchema } from "./clusterNodeGetOptionsSchema.js"
 
 /**
  * `x:ClusterNode/get` — fetch cluster nodes by id. Nodes are read-only;
