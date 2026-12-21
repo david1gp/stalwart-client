@@ -92,6 +92,7 @@ if (!configured.success) throw new Error(configured.errorMessage)
 - **OAuth/OIDC** — discovery, device and authorization-code flows, PKCE helpers, token issuance and introspection, UserInfo, client registration, passkey login challenge transport (the WebAuthn ceremony itself happens in your browser or platform authenticator — the client only moves challenges and assertions)
 - **SCIM 2.0** — users, groups, bulk, search, and service discovery
 - **HTTP helpers** — `.well-known` discovery, Outlook autodiscover, contact forms, calendar RSVP pages, public branding (`GET /branding`), health and Prometheus metrics
+- **Visitor scheduling (anonymous HTTP)** — all 24 public `POST /api/booking/*`, `POST /api/poll/*`, `POST /api/signin/*` and `POST /api/pow` routes of Stalwart v1.3.x: booking pages, holds, verification, manage/cancel/reschedule, polls, votes, comments and sign-in discovery and token exchange (see [Visitor scheduling](#visitor-scheduling))
 
 One export per file, named after its subject (`emailGet`, not `getEmail`). Every operation is exported from the package root and is also importable by its bounded-context path, for example:
 
@@ -224,6 +225,58 @@ const user = await scimUserGet({ config, id: "user-id" })
 if (user.success) console.log(user.data)
 ```
 
+## Visitor scheduling
+
+The visitor-facing scheduling endpoints that a booking page, poll page or sign-in page calls are typed, anonymous operations. They never send the admin credentials (`token`, `username`, `password`). A signed-in visitor passes their own access token as `bearer`, obtained from `visitorSigninToken`.
+
+- **Booking pages** — `visitorBookingPage`, `visitorBookingSlots`, `visitorBookingHold`, `visitorBookingBook`, `visitorBookingVerify`, `visitorBookingResend`, `visitorBookingManage`, `visitorBookingReschedule`, `visitorBookingCancel`, `visitorBookingPrefs`, `visitorBookingExport`, `visitorBookingErase`; `visitorBookingBusy` (signed-in host only)
+- **Polls** — `visitorPollGet`, `visitorPollVote`, `visitorPollVerify`, `visitorPollResend`, `visitorPollComment`, `visitorPollRecover`, `visitorPollPrefs`; `visitorPollOrganizer` (signed-in organizer only)
+- **Sign-in** — `visitorSigninDiscover`, `visitorSigninToken`
+- **Proof-of-work** — `visitorPowChallenge`
+
+The client does not solve proof-of-work challenges. Request a challenge for the protected action, solve it locally (`SHA-256(challenge + ":" + nonce)` must start with `difficulty` zero bits), and pass `{ challenge, nonce }` as `pow` on the action (`hold`, `book`, `resend`, `vote`, `comment`, `recover`). Use the returned `hold` token for `visitorBookingBook` or `visitorBookingReschedule`.
+
+**Which token and which proof-of-work goes where** (checked against `crates/scheduling`):
+
+- **Reschedule:** `visitorBookingHold` with `manage` (the manage token) returns a reschedule hold. Pass it to `visitorBookingReschedule` with the manage `token`. The hold's own PoW is the `hold` action. The reschedule `pow` is the **`book`** action (request `visitorPowChallenge` with `action: "book"` and the page `path`), not `hold`. A reschedule hold is refused by `visitorBookingBook` (`notAvailable`), and a hold from `path` or `link` is refused by `visitorBookingReschedule`.
+- **Resend:** `visitorBookingResend` takes the **verify** token from the `visitorBookingBook` reply (`VerifyCode` or `VerifyResend`). The manage token is refused (`notAvailable`). `check: true` returns only the booking `status` and needs no PoW.
+- **Opt-out (`visitorBookingPrefs`):** `optOut: true` is `forbidden` (403) unless the booking is verified (check `actions.optOut` in the manage reply first). It is one-way (`optOut: false` does nothing) and adds the booker's email to the server-wide public opt-out list, not only to this booking. Poll prefs `unsubscribeAll` is honoured only from a mailed prefs link (`forbidden` on an edit link).
+- **Organizer (`visitorPollOrganizer`):** `bearer` is mandatory for every action, checked before the request. Only the poll's organizer may act, and only the creator may `delete`.
+
+**Errors.** A failed call returns `success: false` with the usual `errorMessage`, `errorData` (the raw JSON body) and `statusCode`. The parsed server body is on `visitorError`: `error`, `now`, and where the server sends them `attemptsLeft` (`wrongCode`), `challenge` (`captchaRequired`), `retryAfter` (`rateLimited`), `reason` and `status` (`closed`, `taken`), `audience` (`signInRequired`) and `fields` (`invalid`). Match on `visitorError?.error`, not on the message.
+
+```ts
+const verified = await visitorBookingVerify({ config, token, code: "000000" })
+if (!verified.success && verified.visitorError?.error === "wrongCode") {
+  console.log(`attempts left: ${verified.visitorError.attemptsLeft}`)
+}
+```
+
+```ts
+import { visitorBookingSlots } from "@adaptive-ds/stalwart-client"
+
+const slots = await visitorBookingSlots({
+  config,
+  path: "alice/intro",
+  from: 1_800_000_000,
+  to: 1_800_086_400,
+  duration: 1800,
+})
+if (slots.success) console.log(slots.data.slots)
+```
+
+From the shell, the visitor commands need only `STALWART_BASE_URL` (or `--baseUrl`). The command's own `--token` (an edit or verify link token) is a request field and is never read as the admin `STALWART_TOKEN`. Structured inputs are JSON flags:
+
+```sh
+stalwart-client visitor-booking slots --path alice/intro --from 1800000000 --to 1800086400 --duration 1800
+stalwart-client visitor-pow challenge --path alice/intro --action hold
+stalwart-client visitor-booking hold --path alice/intro --start 1800003600 --duration 1800 --powJson '{"challenge":"…","nonce":42}'
+stalwart-client visitor-poll vote --path alice/team-sync --name Bob --email bob@example.com --votesJson '{"o1":"yes"}'
+stalwart-client visitor-signin discover --email bob@example.com
+```
+
+CLI groups: `visitor-booking` (13 commands), `visitor-poll` (8), `visitor-signin` (2) and `visitor-pow` (1).
+
 ## CLI
 
 Install the package and run the `stalwart-client` executable:
@@ -290,7 +343,7 @@ if (!result.success) {
 - **Create payloads:** `accountId` is no longer part of the create object for `ArchivedEmail`, `ArchivedCalendarEvent`, `ArchivedContactCard`, `ArchivedFileNode`, `ArchivedSieveScript`, `MaskedEmail`, `PublicKey`, `SpamTrainingSample` and `OAuthGrant`. The client sends the owner as the JMAP account id (`accountId` option), so existing calls keep working; remove `accountId` from create JSON.
 - **Calendar defaults:** `maxAttendees` defaults to 100 (was 20). Calendars also gain `maxBookingPages` and `maxPolls` (storage quotas `maxBookingPages`, `maxPolls`, and tenant `maxVideoProviders`).
 - **New scheduling registry:** booking pages, bookings, booking profiles, booking slots (computed, get and query only), polls, poll responses, public opt-outs and video providers are typed under `scheduling` (`bookingGet`, `bookingPageSet`, `bookingProfileSet`, `pollQuery`, `videoProviderSet`, …; CLI `stalwart-client scheduling <object> get|query|set`). Domains gain `publicHostname` for the public booking and poll pages.
-- **Public scheduling HTTP API not wrapped yet:** the visitor-facing JSON endpoints `POST /api/booking/*`, `POST /api/poll/*`, `POST /api/signin/*` and `POST /api/pow` (proof-of-work challenges, holds, verification codes) are not part of this client release. Use them directly until they are added.
+- **Visitor scheduling API is wrapped:** the visitor-facing JSON endpoints `POST /api/booking/*`, `POST /api/poll/*`, `POST /api/signin/*` and `POST /api/pow` are typed operations in this client (see [Visitor scheduling](#visitor-scheduling)). They are anonymous and never send admin credentials.
 - **Permissions:** default roles from earlier versions lack the booking, poll and video permissions. Restart the server once with `STALWART_UPDATE_ROLE_PERMISSIONS=true` (then unset it), or those calls are refused.
 
 ## Upgrading to Stalwart v1.2.4

@@ -51,6 +51,10 @@ import { shareNotificationsCommands } from "../shareNotifications/cli/shareNotif
 import { sieveScriptsCommands } from "../sieveScripts/cli/sieveScriptsCommands.js"
 import { threadCommands } from "../threads/cli/threadCommands.js"
 import { vacationResponseCommands } from "../vacationResponses/cli/vacationResponseCommands.js"
+import { visitorBookingCommands } from "../visitorScheduling/booking/cli/visitorBookingCommands.js"
+import { visitorPollCommands } from "../visitorScheduling/poll/cli/visitorPollCommands.js"
+import { visitorPowCommands } from "../visitorScheduling/pow/cli/visitorPowCommands.js"
+import { visitorSigninCommands } from "../visitorScheduling/signin/cli/visitorSigninCommands.js"
 import { webSocketCommands } from "../webSocket/cli/webSocketCommands.js"
 import { wellKnownCommands } from "../wellKnown/cli/wellKnownCommands.js"
 import { versionCommand } from "./versionCommand.js"
@@ -113,6 +117,10 @@ const routes = buildRouteMap({
     "calendar-event": calendarEventsCommands,
     "calendar-event-notification": calendarEventNotificationsCommands,
     "participant-identity": participantIdentitiesCommands,
+    "visitor-booking": visitorBookingCommands,
+    "visitor-poll": visitorPollCommands,
+    "visitor-signin": visitorSigninCommands,
+    "visitor-pow": visitorPowCommands,
   },
   docs: {
     brief: "TypeScript client and CLI for the Stalwart mail server (JMAP + management API)",

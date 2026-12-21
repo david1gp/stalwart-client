@@ -36,6 +36,9 @@ const excludedExports = new Set([
   "registryObjectTypeSchema",
   // transport helper (like jmapHttpRequest), not an operation
   "scimRequest",
+  "visitorSchedulingRequest",
+  // response helper for visitorSchedulingRequest (adds `visitorError` to failed replies), not an operation
+  "visitorSchedulingErrorTyped",
   // constant catalogs (data, not operations)
   "actionTypes",
   "dkimSignatureAlgorithms",
