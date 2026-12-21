@@ -23,7 +23,7 @@
     }
   },
   "files": {
-    "includes": ["**", "!src/index.ts", "!src/registry/generated"]
+    "includes": ["**", "!src/index.ts"]
   },
   "linter": {
     "enabled": true,
