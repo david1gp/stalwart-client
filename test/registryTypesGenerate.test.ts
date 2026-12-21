@@ -9,11 +9,11 @@ const repoRoot = join(import.meta.dir, "..")
 const generatedDir = join(repoRoot, "src", "registry", "generated")
 
 // The idempotency test regenerates types from the Stalwart machine-readable
-// schema (AGPL, never vendored). It reads the pinned release commit (v1.2.4,
-// efe45e298) from /opensource/stalwart via git, not the working tree, which
+// schema (AGPL, never vendored). It reads the pinned release commit (v1.3.1,
+// 711a43325) from /opensource/stalwart via git, not the working tree, which
 // moves on with newer releases.
 const schemaRepo = "/opensource/stalwart"
-const schemaCommit = "efe45e298"
+const schemaCommit = "711a43325"
 const hasSchema = await schemaAvailable()
 const idempotencyTest = hasSchema ? test : test.skip
 
@@ -81,9 +81,9 @@ describe("registry types generation is idempotent, not stale", () => {
   )
 })
 
-describe("registry types cover all 132 management objects", () => {
-  test("registryObjectTypes has exactly 132 method objects", () => {
-    expect(Object.keys(registryObjectTypes)).toHaveLength(132)
+describe("registry types cover all 140 management objects", () => {
+  test("registryObjectTypes has exactly 140 method objects", () => {
+    expect(Object.keys(registryObjectTypes)).toHaveLength(140)
   })
 
   test("every object entry names a valid kind and method set", () => {
@@ -101,7 +101,7 @@ describe("registry types cover all 132 management objects", () => {
 
   test("views point at a known method object, never collide with one", () => {
     const objects = new Set(Object.keys(registryObjectTypes))
-    expect(Object.keys(registryViews)).toHaveLength(36)
+    expect(Object.keys(registryViews)).toHaveLength(42)
     for (const [view, entry] of Object.entries(registryViews)) {
       expect(objects.has(view)).toBe(false)
       expect(objects.has(entry.viewOf)).toBe(true)
@@ -110,9 +110,9 @@ describe("registry types cover all 132 management objects", () => {
 
   test("schema info records provenance without vendoring the schema", () => {
     expect(registrySchemaInfo.sha256).toMatch(/^[0-9a-f]{64}$/)
-    expect(registrySchemaInfo.source).toBe("/opensource/stalwart@efe45e298:resources/schema/schema.json.gz")
-    expect(registrySchemaInfo.objectCount).toBe(132)
-    expect(registrySchemaInfo.viewCount).toBe(36)
+    expect(registrySchemaInfo.source).toBe("/opensource/stalwart@711a43325:resources/schema/schema.json.gz")
+    expect(registrySchemaInfo.objectCount).toBe(140)
+    expect(registrySchemaInfo.viewCount).toBe(42)
   })
 })
 
