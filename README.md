@@ -2,9 +2,9 @@
 
 Run your Stalwart mail server from TypeScript: send mail, manage calendars and contacts, and automate every server setting — all type-safe, all from one package.
 
-Full JMAP coverage (mail, MDN disposition notifications, calendars, availability, address books, files, sharing, quotas, push, object metadata) plus the complete Stalwart management registry (132 object types), passkey login support, OAuth/OIDC, SCIM 2.0, and live telemetry. Every fallible call returns a `Result`, every input and response is Valibot-validated, and everything is also available as a JSON CLI.
+Full JMAP coverage (mail, MDN disposition notifications, calendars, availability, address books, files, sharing, quotas, push, object metadata) plus the complete Stalwart management registry (140 object types), passkey login support, OAuth/OIDC, SCIM 2.0, and live telemetry. Every fallible call returns a `Result`, every input and response is Valibot-validated, and everything is also available as a JSON CLI.
 
-Compatible with Stalwart v1.2.4. The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
+Compatible with Stalwart v1.3.1 (the deployed release; other versions are not targeted). The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
 
 [![npm](https://img.shields.io/npm/v/%40adaptive-ds%2Fstalwart-client)](https://www.npmjs.com/package/@adaptive-ds/stalwart-client)
 [![license](https://img.shields.io/npm/l/%40adaptive-ds%2Fstalwart-client)](./LICENSE)
@@ -283,6 +283,16 @@ if (!result.success) {
 
 `errorData` on failures is always a JSON-stringified server payload (never an object). Transport, HTTP, timeout, and validation failures are returned as errors, not thrown — `try/catch` is for your own bugs, not for API errors.
 
+## Upgrading to Stalwart v1.3.1
+
+- **RSVP API moved:** `calendarRsvpSubmit` posts to `POST /api/rsvp` (was `/api/calendar/rsvp`). The reply is untagged: an invitation (`start` and `end` are Unix seconds, `attendee`, `attendees`) or `{ recorded }`. A bad or expired token is an HTTP error whose body has `error` (`invalidLink`, `expired`, `notAvailable`), so match on `errorData`, not on `type: "error"`. `lang` is a new optional field. The RSVP page is `GET /rsvp`; old `/calendar/rsvp?i=` links redirect until they expire.
+- **Removed settings:** `trustedProvider` on OpenID Connect directories is gone. List the issuer's host name or address in the `tenantTrustedDestinations` system setting instead. `httpRsvpUrl` is removed as well.
+- **Create payloads:** `accountId` is no longer part of the create object for `ArchivedEmail`, `ArchivedCalendarEvent`, `ArchivedContactCard`, `ArchivedFileNode`, `ArchivedSieveScript`, `MaskedEmail`, `PublicKey`, `SpamTrainingSample` and `OAuthGrant`. The client sends the owner as the JMAP account id (`accountId` option), so existing calls keep working; remove `accountId` from create JSON.
+- **Calendar defaults:** `maxAttendees` defaults to 100 (was 20). Calendars also gain `maxBookingPages` and `maxPolls` (storage quotas `maxBookingPages`, `maxPolls`, and tenant `maxVideoProviders`).
+- **New scheduling registry:** booking pages, bookings, booking profiles, booking slots (computed, get and query only), polls, poll responses, public opt-outs and video providers are typed under `scheduling` (`bookingGet`, `bookingPageSet`, `bookingProfileSet`, `pollQuery`, `videoProviderSet`, …; CLI `stalwart-client scheduling <object> get|query|set`). Domains gain `publicHostname` for the public booking and poll pages.
+- **Public scheduling HTTP API not wrapped yet:** the visitor-facing JSON endpoints `POST /api/booking/*`, `POST /api/poll/*`, `POST /api/signin/*` and `POST /api/pow` (proof-of-work challenges, holds, verification codes) are not part of this client release. Use them directly until they are added.
+- **Permissions:** default roles from earlier versions lack the booking, poll and video permissions. Restart the server once with `STALWART_UPDATE_ROLE_PERMISSIONS=true` (then unset it), or those calls are refused.
+
 ## Upgrading to Stalwart v1.2.4
 
 - **Alerts:** `emailAlert` is renamed `channel` (default `{"@type":"Disabled"}`). Email alerts keep working as the `Email` channel, so rewrite `{"emailAlert":{"@type":"Enabled",…}}` as `{"channel":{"@type":"Email",…}}`. The `Sms`, `WhatsApp`, `Telegram`, `Matrix` and `Slack` channels name a `x:MessagingGateway` (`telemetry messaging-gateway set` creates one); `Webhook`, `Ntfy`, `Gotify` and `PagerDuty` need none. A gateway that an alert still uses cannot be destroyed (`objectIsLinked`).
@@ -313,10 +323,10 @@ bun run test:e2e        # throwaway local Stalwart (start ops/local-stalwart/sta
 bun run test:e2e:production  # explicitly targets live; tests mutate server data
 ```
 
-Regenerate the derived sources from the Stalwart schema at tag v1.2.4 (commit `efe45e298`):
+Regenerate the derived sources from the Stalwart schema at tag v1.3.1 (commit `711a43325`):
 
 ```sh
-bun scripts/registryTypesGenerate.ts --schema-repo /opensource/stalwart --schema-rev efe45e298 --out src/registry/generated
+bun scripts/registryTypesGenerate.ts --schema-repo /opensource/stalwart --schema-rev 711a43325 --out src/registry/generated
 bun scripts/registryInventoryGenerate.ts  # paste stdout into docs/api-inventory.md §3
 bun run index:generate  # after adding files; never edit src/index.ts by hand
 ```
