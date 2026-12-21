@@ -37,6 +37,7 @@ import { lookupCommands } from "../registry/lookups/cli/lookupCommands.js"
 import { mtaCommands } from "../registry/mta/cli/mtaCommands.js"
 import { reportSettingsCommands } from "../registry/reportSettings/cli/reportSettingsCommands.js"
 import { reportsCommands } from "../registry/reports/cli/reportsCommands.js"
+import { schedulingCommands } from "../registry/scheduling/cli/schedulingCommands.js"
 import { sieveCommands } from "../registry/sieve/cli/sieveCommands.js"
 import { spamCommands } from "../registry/spam/cli/spamCommands.js"
 import { storageCommands } from "../registry/storage/cli/storageCommands.js"
@@ -81,6 +82,7 @@ const routes = buildRouteMap({
     "report-settings": reportSettingsCommands,
     reports: reportsCommands,
     telemetry: telemetryCommands,
+    scheduling: schedulingCommands,
     storage: storageCommands,
     system: systemCommands,
     actions: actionsCommands,
