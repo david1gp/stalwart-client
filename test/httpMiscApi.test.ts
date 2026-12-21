@@ -392,7 +392,7 @@ describe("calendar RSVP page and API", () => {
   test("calendarRsvpPage returns the raw page bytes", async () => {
     const bytes = new TextEncoder().encode("<!DOCTYPE html><html></html>")
     mock = fetchMockCreate((request) => {
-      expect(new URL(request.url).pathname).toBe("/calendar/rsvp")
+      expect(new URL(request.url).pathname).toBe("/rsvp")
       return new Response(bytes, { status: 200 })
     })
     const r = await calendarRsvpPage({ config: config.data })
@@ -400,33 +400,47 @@ describe("calendar RSVP page and API", () => {
     if (r.success) expect(new TextDecoder().decode(r.data.slice(0, 15))).toContain("<")
   })
 
-  test("calendarRsvpSubmit returns the typed invalidLink error for a bad token", async () => {
+  test("calendarRsvpSubmit maps an invalidLink HTTP error to a ResultErr carrying the reason", async () => {
     mock = fetchMockCreate((request) => {
-      expect(new URL(request.url).pathname).toBe("/api/calendar/rsvp")
+      expect(new URL(request.url).pathname).toBe("/api/rsvp")
       const body = JSON.parse(String(request.body)) as Record<string, unknown>
       expect(body).toEqual({ token: "bogus" })
-      return fetchMockJson({
-        type: "error",
-        reason: "invalidLink",
-        title: "Failed to record your RSVP.",
-        message: "The RSVP request was invalid or malformed.",
-        language: "en-US",
-        dir: "ltr",
-      })
+      return fetchMockJson({ error: "notAvailable", now: 1 }, 404, "Not Found")
     })
     const r = await calendarRsvpSubmit({ config: config.data, token: "bogus" })
+    expect(r.success).toBe(false)
+    if (!r.success) expect(r.errorData ?? "").toContain("notAvailable")
+  })
+
+  test("calendarRsvpSubmit returns the invitation for a bare token", async () => {
+    mock = fetchMockCreate((request) => {
+      expect(JSON.parse(String(request.body))).toEqual({ token: "t", lang: "de-DE" })
+      return fetchMockJson({
+        now: 1,
+        kind: "Event",
+        summary: "Planning",
+        start: 1_800_000_000,
+        end: 1_800_003_600,
+        allDay: false,
+        attendee: { name: null, email: "bob@example.com", partstat: "NEEDS-ACTION" },
+        attendees: [{ name: "Alice", email: "alice@example.com", isOrganizer: true }],
+      })
+    })
+    const r = await calendarRsvpSubmit({ config: config.data, token: "t", lang: "de-DE" })
     expect(r.success).toBe(true)
-    if (r.success) {
-      expect(r.data.type).toBe("error")
-      if (r.data.type === "error") expect(r.data.reason).toBe("invalidLink")
+    if (r.success && "kind" in r.data) {
+      expect(r.data.summary).toBe("Planning")
+      expect(r.data.attendee.email).toBe("bob@example.com")
+    } else {
+      throw new Error("expected an invitation reply")
     }
   })
 
   test("calendarRsvpSubmit returns a recorded reply", async () => {
-    mock = fetchMockCreate(() => fetchMockJson({ type: "recorded", partstat: "ACCEPTED" }))
+    mock = fetchMockCreate(() => fetchMockJson({ now: 1, recorded: "ACCEPTED" }))
     const r = await calendarRsvpSubmit({ config: config.data, token: "t", partstat: "ACCEPTED" })
     expect(r.success).toBe(true)
-    if (r.success) expect(r.data).toEqual({ type: "recorded", partstat: "ACCEPTED" })
+    if (r.success) expect(r.data).toEqual({ now: 1, recorded: "ACCEPTED" })
   })
 
   test("calendarRsvpSubmit without a token is a ResultErr", async () => {

@@ -26,13 +26,22 @@ const pageCommand = buildCommand({
       output: cliScalarFlagParams.optionalString("Write the page bytes to a file (default: base64 JSON to stdout)"),
     },
   },
-  docs: { brief: "GET /calendar/rsvp — static RSVP web page (binary)" },
+  docs: { brief: "GET /rsvp — static RSVP web page (binary)" },
 })
 
 const submitCommand = buildCommand({
-  async func(this: CommandContext, flags: CliConfigFlags & { token: string; partstat?: string; comment?: string }) {
+  async func(
+    this: CommandContext,
+    flags: CliConfigFlags & { token: string; partstat?: string; comment?: string; lang?: string },
+  ) {
     await cliRunApi(this, flags, (config) =>
-      calendarRsvpSubmit({ config, token: flags.token, partstat: flags.partstat, comment: flags.comment }),
+      calendarRsvpSubmit({
+        config,
+        token: flags.token,
+        partstat: flags.partstat,
+        comment: flags.comment,
+        lang: flags.lang,
+      }),
     )
   },
   parameters: {
@@ -41,9 +50,10 @@ const submitCommand = buildCommand({
       token: cliScalarFlagParams.requiredString("RSVP token from the invitation link"),
       partstat: cliScalarFlagParams.optionalString("Reply: ACCEPTED, DECLINED, TENTATIVE, COMPLETED or IN-PROCESS"),
       comment: cliScalarFlagParams.optionalString("Optional comment recorded with the reply"),
+      lang: cliScalarFlagParams.optionalString("Language for the invitation text, e.g. de-DE"),
     },
   },
-  docs: { brief: "POST /api/calendar/rsvp — fetch an invitation or record a reply" },
+  docs: { brief: "POST /api/rsvp — fetch an invitation or record a reply" },
 })
 
 export const calendarRsvpCommands = buildRouteMap({

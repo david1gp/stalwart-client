@@ -226,13 +226,9 @@ describe("e2e http-misc: calendar rsvp", () => {
     "rsvp submit with a bogus token returns the typed invalidLink error",
     async () => {
       const rsvp = await calendarRsvpSubmit({ config, token: "e2e-bogus-token" })
-      if (!rsvp.success) {
-        console.info(`calendarRsvpSubmit unavailable (feature off?): ${rsvp.errorMessage}`)
-        expect(rsvp.errorData ?? "").toContain("404")
-        return
-      }
-      expect(rsvp.data.type).toBe("error")
-      if (rsvp.data.type === "error") expect(rsvp.data.reason).toBe("invalidLink")
+      // v1.3.0+: a bad token is an HTTP error with `error` in the body, not a 200 reply.
+      expect(rsvp.success).toBe(false)
+      if (!rsvp.success) expect(rsvp.errorData ?? "").toMatch(/invalidLink|notAvailable|404|400/)
     },
     { timeout: 30_000 },
   )

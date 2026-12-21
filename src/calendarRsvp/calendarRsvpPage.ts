@@ -4,13 +4,12 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { type CalendarRsvpPageOptions, calendarRsvpPageOptionsSchema } from "./calendarRsvpPageOptionsSchema.js"
 
 /**
- * `GET /calendar/rsvp` — the built-in RSVP web page (`crates/http/src/request.rs:683-692`).
- * The server sends it as `text/html` with `Content-Encoding: gzip` and `no-store`, so the
- * HTTP stack decodes it. Since Stalwart v1.2.4 there is no custom page override (the
- * `httpRsvpTemplate` setting was removed). The brand for an invitation's RSVP token is
- * returned by `GET /branding?rsvp=` (`publicBrandGet`). Only served while
- * `itip_http_rsvp_url` is set, otherwise the path falls through to 404. Returns the raw
- * page bytes. Anonymous.
+ * `GET /rsvp` — the built-in RSVP web page (`crates/http/src/request.rs`, Stalwart v1.3.0+).
+ * Invitation links carry the token in the fragment (`/rsvp#i=…`). The server sends the page as
+ * `text/html`, so the HTTP stack decodes any content encoding. There is no custom page override
+ * (the `httpRsvpTemplate` setting was removed). The brand for an invitation's RSVP token is
+ * returned by `GET /branding?rsvp=` (`publicBrandGet`). Returns the raw page bytes. Anonymous.
+ * `GET /calendar/rsvp?i=…` is only a 303 redirect for links sent before v1.3.0; use `/rsvp` instead.
  */
 export async function calendarRsvpPage(options: CalendarRsvpPageOptions): PromiseResult<Uint8Array> {
   const op = "calendarRsvpPage"
@@ -19,7 +18,7 @@ export async function calendarRsvpPage(options: CalendarRsvpPageOptions): Promis
   return jmapHttpRequest({
     config: parsed.output.config,
     method: "GET",
-    path: "/calendar/rsvp",
+    path: "/rsvp",
     responseType: "bytes",
     auth: false,
   })
