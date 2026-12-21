@@ -1,6 +1,6 @@
 # Local Stalwart test instance (for `@adaptive-ds/stalwart-client` E2E)
 
-Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.2.4`, community
+Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.3.1`, community
 build) on loopback, seeded non-interactively with a domain, an admin, and two
 test users. Other agents: source `ops/local-stalwart/.env.local` and talk raw
 JMAP to `http://127.0.0.1:18080`.
@@ -269,9 +269,9 @@ curl -s -u alice@example.test:<pw> $B/api/account
 #   but NOT sysDomain*/sysAccount* management (those calls → forbidden).
 curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" -u admin:… $B/api/schema
 # → 302 /api/schema/<sha256>; GET that (authenticated) → gzipped schema JSON
-#   (v1.2.4: 174 objects = 132 types + 36 views + 6 standard; Content-Encoding: gzip)
+#   (v1.3.1 schema: 140 types + 42 views; v1.2.4 observed 174 objects = 132 types + 36 views + 6 standard; Content-Encoding: gzip)
 #   (crates/http/src/api/mod.rs:117-140).
-# Permission counts above were observed on v1.2.3; re-check them on v1.2.4.
+# Permission counts above were observed on v1.2.3; re-check them on v1.3.1 (v1.3.0 adds sysBooking*, sysPoll*, sysPublicOptOut*, sysVideoProvider*).
 curl -s $B/healthz/live   # → {"detail":"OK","status":200,…} (no auth)
 curl -s $B/healthz/ready  # same shape; 503 while storage uninitialized
 ```
