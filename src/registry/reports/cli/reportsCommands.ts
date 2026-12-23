@@ -19,7 +19,7 @@ import { tlsExternalReportQuery } from "../tlsExternalReportQuery.js"
 import { tlsInternalReportGet } from "../tlsInternalReportGet.js"
 import { tlsInternalReportQuery } from "../tlsInternalReportQuery.js"
 
-// biome-ignore lint/suspicious/noExplicitAny: route builders share one shape across 6 report families.
+// route builders share one shape across 6 report families.
 type AnyOp = (options: any) => Promise<any>
 
 type GetFlags = CliConfigFlags & { ids?: string[]; properties?: string[] }

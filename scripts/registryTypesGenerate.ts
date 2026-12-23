@@ -481,12 +481,12 @@ for (const existing of await readdir(outDir)) {
 }
 await Promise.all(pending.map((f) => Bun.write(join(outDir, f.name), f.content)))
 
-const format = Bun.spawnSync(["bunx", "biome", "format", "--write", outDir], {
+const format = Bun.spawnSync([process.execPath, "fmt", "--no-script", outDir], {
   stdout: "inherit",
   stderr: "inherit",
 })
 if (format.exitCode !== 0) {
-  throw new Error("registryTypesGenerate: biome format failed")
+  throw new Error("registryTypesGenerate: bun fmt failed")
 }
 console.log(
   `registryTypesGenerate: wrote ${pending.length} files to ${outDir} (schema ${sha256.slice(0, 12)} from ${source})`,

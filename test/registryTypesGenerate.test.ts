@@ -38,7 +38,7 @@ describe("registry types generation is idempotent, not stale", () => {
   idempotencyTest(
     "generating into a temp dir equals the committed output",
     async () => {
-      // Inside the repo: biome refuses to format files outside the project root.
+      // Inside the repo, so that the output is formatted like the committed files.
       const tempDir = await mkdtemp(join(repoRoot, ".tmp-registry-generated-"))
       try {
         const proc = Bun.spawn(

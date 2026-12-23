@@ -11,7 +11,7 @@ top of the core. Read it fully before writing code. TL;DR:
 - Run `bun run index:generate` after adding files. Never edit `src/index.ts` or
   `src/cli/cliApp.ts` by hand beyond the one wiring line per context.
 
-Stack: `bun`, `typescript`, `biome`, `valibot` as `import * as a from "valibot"`,
+Stack: `bun`, `typescript`, `bun fmt`, `bun lint`, `valibot` as `import * as a from "valibot"`,
 `@adaptive-ds/result` via the `#result` bare specifier, `@stricli/core` for the CLI.
 See also `docs/sibling-pattern.md` in mailcow-client for the model this package copies.
 

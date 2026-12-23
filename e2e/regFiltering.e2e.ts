@@ -119,7 +119,7 @@ afterAll(async () => {
     ["SpamDnsblServer", () => spamDnsblServerSet({ config, destroy: created.dnsbl ? [created.dnsbl] : [] })],
   ]
   for (const [name, run] of jobs) {
-    // biome-ignore lint/suspicious/noExplicitAny: teardown guard
+    // teardown guard
     const id = (created as any)[keyOf(name)]
     if (id === undefined) continue
     const r = await run()

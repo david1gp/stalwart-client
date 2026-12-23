@@ -35,7 +35,7 @@ import { webHookGet } from "../webHookGet.js"
 import { webHookQuery } from "../webHookQuery.js"
 import { webHookSet } from "../webHookSet.js"
 
-// biome-ignore lint/suspicious/noExplicitAny: route builders share one shape across 10 telemetry families.
+// route builders share one shape across 10 telemetry families.
 type AnyOp = (options: any) => Promise<any>
 
 type GetFlags = CliConfigFlags & { ids?: string[]; properties?: string[] }
