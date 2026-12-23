@@ -170,8 +170,7 @@ const setCommand = buildCommand({
         update: jsonRecord(op, "updateJson", flags.updateJson) as Record<string, Record<string, unknown>> | undefined,
         destroy: flags.destroy,
         onSuccessUpdateEmail: jsonRecord(op, "onSuccessUpdateEmailJson", flags.onSuccessUpdateEmailJson) as
-          | Record<string, Record<string, unknown>>
-          | undefined,
+          Record<string, Record<string, unknown>> | undefined,
         onSuccessDestroyEmail: flags.onSuccessDestroyEmail,
       }),
     )

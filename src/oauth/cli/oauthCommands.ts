@@ -108,9 +108,7 @@ const tokenCommand = buildCommand({
       oauthToken({
         config,
         grantType: flags.grantType as
-          | "authorization_code"
-          | "urn:ietf:params:oauth:grant-type:device_code"
-          | "refresh_token",
+          "authorization_code" | "urn:ietf:params:oauth:grant-type:device_code" | "refresh_token",
         code: flags.code,
         deviceCode: flags.deviceCode,
         refreshToken: flags.refreshToken,

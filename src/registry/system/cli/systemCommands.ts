@@ -276,12 +276,7 @@ const blockedIpAddCommand = buildCommand({
         ...(flags.reason !== undefined
           ? {
               reason: flags.reason as
-                | "authFailure"
-                | "loitering"
-                | "manual"
-                | "other"
-                | "portScanning"
-                | "rcptToFailure",
+                "authFailure" | "loitering" | "manual" | "other" | "portScanning" | "rcptToFailure",
             }
           : {}),
       }),
