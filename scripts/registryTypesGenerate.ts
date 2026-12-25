@@ -18,6 +18,7 @@ import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { gunzipSync } from "node:zlib"
+import { stalwartRevisionEnsure } from "./stalwartRevisionEnsure.js"
 
 type SchemaPropertyType = {
   type: string
@@ -73,7 +74,12 @@ async function schemaLoad(): Promise<{ bytes: Uint8Array; source: string }> {
     // Pinned Stalwart release: read the schema from a git revision, not the working tree.
     const repo = expandHome(argValue("--schema-repo") ?? "~/opensource/stalwart")
     const revision = `${schemaRev}:resources/schema/schema.json.gz`
-    const proc = Bun.spawnSync(["git", "-C", repo, "show", revision], { stdout: "pipe", stderr: "pipe" })
+    const ensured = stalwartRevisionEnsure(repo, schemaRev)
+    if (!ensured.success) throw new Error(`registryTypesGenerate: ${ensured.errorMessage}`)
+    const proc = Bun.spawnSync(["git", "-C", repo, "show", `${ensured.data}:resources/schema/schema.json.gz`], {
+      stdout: "pipe",
+      stderr: "pipe",
+    })
     if (proc.exitCode !== 0) {
       throw new Error(`registryTypesGenerate: cannot read ${revision} from ${repo}: ${proc.stderr.toString().trim()}`)
     }

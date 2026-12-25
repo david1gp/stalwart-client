@@ -3,8 +3,8 @@
  * section of `docs/api-inventory.md`.
  *
  * Reads `resources/schema/schema.json.gz` from the pinned Stalwart commit in the root
- * mirror `/opensource/stalwart` (tag v1.3.1, commit `711a43325`, via `git show`) with
- * `Bun.gunzipSync` and prints
+ * mirror `/opensource/stalwart` (tag v1.3.1, commit `711a43325`, via `git show`; the shallow mirror
+ * gets that commit fetched if it is missing) with `Bun.gunzipSync` and prints
  * markdown to stdout. Paste the output into `docs/api-inventory.md` §3.
  *
  * Per-object data comes from the schema file (`objects` entry: `type`,
@@ -19,8 +19,14 @@
  * (140 types + 42 views + 6 standard JMAP objects).
  */
 
+import { stalwartRevisionEnsure } from "./stalwartRevisionEnsure.js"
+import { stalwartSchemaRevision } from "./stalwartSchemaRevision.js"
+
 const SCHEMA_REPO = "/opensource/stalwart"
-const SCHEMA_REV = "711a43325"
+const SCHEMA_REV = stalwartSchemaRevision
+
+const ensured = stalwartRevisionEnsure(SCHEMA_REPO, SCHEMA_REV)
+if (!ensured.success) throw new Error(`${ensured.op}: ${ensured.errorMessage}`)
 
 const schemaProc = Bun.spawnSync(["git", "-C", SCHEMA_REPO, "show", `${SCHEMA_REV}:resources/schema/schema.json.gz`], {
   stdout: "pipe",

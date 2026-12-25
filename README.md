@@ -381,6 +381,7 @@ Regenerate the derived sources from the Stalwart schema at tag v1.3.1 (commit `7
 ```sh
 bun scripts/registryTypesGenerate.ts --schema-repo /opensource/stalwart --schema-rev 711a43325 --out src/registry/generated
 bun scripts/registryInventoryGenerate.ts  # paste stdout into docs/api-inventory.md §3
+# /opensource/stalwart is shallow and tagless: a missing commit is fetched by itself (other revisions: full 40-character hash)
 bun run index:generate  # after adding files; never edit src/index.ts by hand
 ```
 
