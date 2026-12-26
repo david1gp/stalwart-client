@@ -4,7 +4,7 @@ Run your Stalwart mail server from TypeScript: send mail, manage calendars and c
 
 Full JMAP coverage (mail, MDN disposition notifications, calendars, availability, address books, files, sharing, quotas, push, object metadata) plus the complete Stalwart management registry (140 object types), passkey login support, OAuth/OIDC, SCIM 2.0, and live telemetry. Every fallible call returns a `Result`, every input and response is Valibot-validated, and everything is also available as a JSON CLI.
 
-Compatible with Stalwart v1.3.1 (the deployed release; other versions are not targeted). The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
+Compatible with Stalwart v1.3.2 (the deployed release; other versions are not targeted). The registry types are generated from the server's machine-readable schema (never vendored); see [Development and testing](#development-and-testing) for the exact regeneration commands.
 
 [![npm](https://img.shields.io/npm/v/%40adaptive-ds%2Fstalwart-client)](https://www.npmjs.com/package/@adaptive-ds/stalwart-client)
 [![license](https://img.shields.io/npm/l/%40adaptive-ds%2Fstalwart-client)](./LICENSE)
@@ -88,7 +88,7 @@ if (!configured.success) throw new Error(configured.errorMessage)
 - **Mail (JMAP)** — mailboxes, threads, emails (get/query/set/copy/import/parse/send), MDN disposition notifications (send/parse), search snippets, identities, submissions, vacation responses
 - **Groupware (JMAP)** — principals and availability, calendars, calendar events and notifications, participant identities, Sieve scripts, blobs, quotas, push subscriptions, address books, contact cards, file nodes, share notifications
 - **Transports** — JMAP over HTTP, EventSource (SSE), and WebSocket, plus blob upload/download
-- **Server management (registry)** — all 132 generated Stalwart management object types (domains, DKIM, certificates, MTA, spam, Sieve, lookups, reports, telemetry, alerts and messaging gateways, storage, cluster, tasks, branding, groupware settings, OAuth grants, index queues, passkeys, mail rules, encryption, Exchange settings) plus 36 views, with typed get/set/query and a generic escape hatch for the rest
+- **Server management (registry)** — all 140 generated Stalwart management object types (domains, DKIM, certificates, MTA, spam, Sieve, lookups, reports, telemetry, alerts and messaging gateways, storage, cluster, tasks, branding, groupware settings, OAuth grants, index queues, passkeys, mail rules, encryption, Exchange settings) plus 42 views, with typed get/set/query and a generic escape hatch for the rest
 - **OAuth/OIDC** — discovery, device and authorization-code flows, PKCE helpers, token issuance and introspection, UserInfo, client registration, passkey login challenge transport (the WebAuthn ceremony itself happens in your browser or platform authenticator — the client only moves challenges and assertions)
 - **SCIM 2.0** — users, groups, bulk, search, and service discovery
 - **HTTP helpers** — `.well-known` discovery, Outlook autodiscover, contact forms, calendar RSVP pages, public branding (`GET /branding`), health and Prometheus metrics
@@ -336,6 +336,13 @@ if (!result.success) {
 
 `errorData` on failures is always a JSON-stringified server payload (never an object). Transport, HTTP, timeout, and validation failures are returned as errors, not thrown — `try/catch` is for your own bugs, not for API errors.
 
+## Upgrading to Stalwart v1.3.2
+
+No API changes: there are no new endpoints, methods, types or fields. Only the registry schema differs:
+
+- **Exchange:** the `x:Exchange.maxRequestSize` default is 67108864 bytes (was 52428800). Explicitly set values are kept.
+- **Email:** the `x:Email.maxHeaderSize` description notes the 1 MiB cap.
+
 ## Upgrading to Stalwart v1.3.1
 
 - **RSVP API moved:** `calendarRsvpSubmit` posts to `POST /api/rsvp` (was `/api/calendar/rsvp`). The reply is untagged: an invitation (`start` and `end` are Unix seconds, `attendee`, `attendees`) or `{ recorded }`. A bad or expired token is an HTTP error whose body has `error` (`invalidLink`, `expired`, `notAvailable`), so match on `errorData`, not on `type: "error"`. `lang` is a new optional field. The RSVP page is `GET /rsvp`; old `/calendar/rsvp?i=` links redirect until they expire.
@@ -376,10 +383,10 @@ bun run test:e2e        # throwaway local Stalwart (start ops/local-stalwart/sta
 bun run test:e2e:production  # explicitly targets live; tests mutate server data
 ```
 
-Regenerate the derived sources from the Stalwart schema at tag v1.3.1 (commit `711a43325`):
+Regenerate the derived sources from the Stalwart schema at tag v1.3.2 (commit `afc56f6ed`):
 
 ```sh
-bun scripts/registryTypesGenerate.ts --schema-repo /opensource/stalwart --schema-rev 711a43325 --out src/registry/generated
+bun scripts/registryTypesGenerate.ts --schema-repo /opensource/stalwart --schema-rev afc56f6ed --out src/registry/generated
 bun scripts/registryInventoryGenerate.ts  # paste stdout into docs/api-inventory.md §3
 # /opensource/stalwart is shallow and tagless: a missing commit is fetched by itself (other revisions: full 40-character hash)
 bun run index:generate  # after adding files; never edit src/index.ts by hand
