@@ -1,6 +1,6 @@
 # Local Stalwart test instance (for `@adaptive-ds/stalwart-client` E2E)
 
-Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.3.1`, community
+Throwaway single-node Stalwart (`docker.io/stalwartlabs/stalwart:v1.3.2`, community
 build) on loopback, seeded non-interactively with a domain, an admin, and two
 test users. Other agents: source `ops/local-stalwart/.env.local` and talk raw
 JMAP to `http://127.0.0.1:18080`.
