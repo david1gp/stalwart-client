@@ -9,11 +9,11 @@ const repoRoot = join(import.meta.dir, "..")
 const generatedDir = join(repoRoot, "src", "registry", "generated")
 
 // The idempotency test regenerates types from the Stalwart machine-readable
-// schema (AGPL, never vendored). It reads the pinned release commit (v1.3.1,
-// 711a43325) from /opensource/stalwart via git, not the working tree, which
+// schema (AGPL, never vendored). It reads the pinned release commit (v1.3.2,
+// afc56f6ed) from /opensource/stalwart via git, not the working tree, which
 // moves on with newer releases.
 const schemaRepo = "/opensource/stalwart"
-const schemaCommit = "711a43325"
+const schemaCommit = "afc56f6ed"
 const hasSchema = await schemaAvailable()
 const idempotencyTest = hasSchema ? test : test.skip
 
@@ -110,7 +110,7 @@ describe("registry types cover all 140 management objects", () => {
 
   test("schema info records provenance without vendoring the schema", () => {
     expect(registrySchemaInfo.sha256).toMatch(/^[0-9a-f]{64}$/)
-    expect(registrySchemaInfo.source).toBe("/opensource/stalwart@711a43325:resources/schema/schema.json.gz")
+    expect(registrySchemaInfo.source).toBe("/opensource/stalwart@afc56f6ed:resources/schema/schema.json.gz")
     expect(registrySchemaInfo.objectCount).toBe(140)
     expect(registrySchemaInfo.viewCount).toBe(42)
   })
