@@ -9,7 +9,6 @@ import { type EmailGetOptions, emailGetOptionsSchema } from "./emailGetOptionsSc
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Email/get` — fetch emails by id (omit `ids` to fetch all). Body parts need `bodyProperties` + a fetch flag. */
 export async function emailGet(options: EmailGetOptions): PromiseResult<JmapGetResponse<Email>> {
   const op = "emailGet"
   const parsed = a.safeParse(emailGetOptionsSchema, options)

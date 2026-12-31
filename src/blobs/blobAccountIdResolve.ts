@@ -3,7 +3,6 @@ import type { StalwartClientConfig } from "../client/stalwartClientConfigSchema.
 import { jmapAccountIdForCapability } from "../jmap/jmapAccountIdForCapability.js"
 import type { JmapSession } from "../jmap/jmapSession.js"
 
-/** Resolve the accountId for `Blob/*` calls (primary account for `urn:ietf:params:jmap:blob`). */
 export function blobAccountIdResolve(options: {
   config: StalwartClientConfig
   accountId?: string

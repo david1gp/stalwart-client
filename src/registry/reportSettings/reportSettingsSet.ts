@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ReportSettingsSetOptions, reportSettingsSetOptionsSchema } from "./reportSettingsSetOptionsSchema.js"
 
-/**
- * `x:ReportSettings/set` — Configures inbound report analysis and outbound report settings.
- */
 export async function reportSettingsSet(
   options: ReportSettingsSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

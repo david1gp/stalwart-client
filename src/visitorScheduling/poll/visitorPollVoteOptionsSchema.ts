@@ -4,13 +4,6 @@ import { visitorSchedulingBearerSchema } from "../visitorSchedulingBearerSchema.
 import { visitorSchedulingPowSolutionSchema } from "../visitorSchedulingPowSolutionSchema.js"
 import { visitorPollAnswerSchema, visitorPollPathSchema, visitorPollTokenSchema } from "./visitorPollSchemas.js"
 
-/**
- * Options for `visitorPollVote` (`VoteRequest`). Cast or change a response for the poll at `path`.
- * `token` edits an existing response; `responseId` names another response to edit when the poll allows it.
- * `votes` maps option key to answer for `times` polls; `availability` is the encoded grid for `grid` polls.
- * `decline` answers no to every option. `pow` solves the `vote` challenge when issued. `bearer` is read to identify
- * a signed-in voter.
- */
 export const visitorPollVoteOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   path: visitorPollPathSchema,

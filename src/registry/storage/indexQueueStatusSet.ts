@@ -8,11 +8,6 @@ import {
   indexQueueStatusSetOptionsSchema,
 } from "./indexQueueStatusSetOptionsSchema.js"
 
-/**
- * `x:IndexQueueStatus/set` — update and/or destroy index queue entries
- * (queue management: retry, rebuild, drop). Any non-empty
- * `notUpdated`/`notDestroyed` entry makes the whole call a ResultErr.
- */
 export async function indexQueueStatusSet(
   options: IndexQueueStatusSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

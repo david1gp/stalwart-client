@@ -8,9 +8,6 @@ import {
   tlsReportSettingsSetOptionsSchema,
 } from "./tlsReportSettingsSetOptionsSchema.js"
 
-/**
- * `x:TlsReportSettings/set` — Configures TLS aggregate report generation.
- */
 export async function tlsReportSettingsSet(
   options: TlsReportSettingsSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

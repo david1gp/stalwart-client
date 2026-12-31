@@ -8,12 +8,6 @@ const healthBodySchema = a.object({
   status: a.number(),
 })
 
-/**
- * `GET /healthz/ready` — anonymous readiness probe
- * (`crates/http/src/request.rs:587-596`). 200 once the store is initialized,
- * 503 while it is not — the 503 maps to `{ok: false, status: 503}` rather
- * than a `ResultErr`.
- */
 export async function healthReady(options: HealthReadyOptions): PromiseResult<HealthStatus> {
   const op = "healthReady"
   const parsed = a.safeParse(healthReadyOptionsSchema, options)
@@ -29,9 +23,7 @@ export async function healthReady(options: HealthReadyOptions): PromiseResult<He
       try {
         const body = a.safeParse(healthBodySchema, JSON.parse(raw.errorData))
         if (body.success) return createResult({ ok: false, status: body.output.status })
-      } catch {
-        // not a problem-JSON body: fall through to the transport error
-      }
+      } catch {}
     }
     return raw
   }

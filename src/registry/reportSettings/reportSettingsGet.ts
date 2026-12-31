@@ -5,9 +5,6 @@ import type { RegistryReportSettings } from "../generated/RegistryReportSettings
 import { registryGet } from "../registryGet.js"
 import { type ReportSettingsGetOptions, reportSettingsGetOptionsSchema } from "./reportSettingsGetOptionsSchema.js"
 
-/**
- * `x:ReportSettings/get` — Configures inbound report analysis and outbound report settings.
- */
 export async function reportSettingsGet(
   options: ReportSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryReportSettings>> {

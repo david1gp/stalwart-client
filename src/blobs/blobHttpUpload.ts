@@ -4,12 +4,6 @@ import { type JmapUploadResult, jmapUpload } from "../jmap/jmapUpload.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
 import { type BlobHttpUploadOptions, blobHttpUploadOptionsSchema } from "./blobHttpUploadOptionsSchema.js"
 
-/**
- * Raw blob upload via the session `uploadUrl` template
- * (`POST /jmap/upload/{accountId}/`, `request.rs:179`). Returns
- * `{accountId, blobId, type, size}`. Prefer this over `blobUpload` for large
- * payloads; the method form sends data inline in the JMAP call.
- */
 export async function blobHttpUpload(options: BlobHttpUploadOptions): PromiseResult<JmapUploadResult> {
   const op = "blobHttpUpload"
   const parsed = a.safeParse(blobHttpUploadOptionsSchema, options)

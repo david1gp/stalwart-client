@@ -5,10 +5,6 @@ import type { RegistryFileStorage } from "../generated/RegistryFileStorage.js"
 import { registryGet } from "../registryGet.js"
 import { type FileStorageGetOptions, fileStorageGetOptionsSchema } from "./fileStorageGetOptionsSchema.js"
 
-/**
- * `x:FileStorage/get` — fetch the file storage limits singleton (`maxSize`,
- * `maxFiles`, `maxFolders`).
- */
 export async function fileStorageGet(
   options: FileStorageGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryFileStorage>> {

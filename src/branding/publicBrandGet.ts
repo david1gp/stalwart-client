@@ -52,13 +52,6 @@ const publicBrandSchema = a.object({
   poweredBy: a.optional(a.string()),
 })
 
-/**
- * `GET /branding` — the public brand for a host or an RSVP token
- * (`crates/http/src/branding.rs`, route `crates/http/src/request.rs:780`). Anonymous,
- * rate-limited like other anonymous requests, and cacheable (`ETag`,
- * `Cache-Control: public, max-age=300`). Community builds return the display name,
- * footer, links and powered-by line; enterprise adds images and style.
- */
 export async function publicBrandGet(options: PublicBrandGetOptions): PromiseResult<PublicBrand> {
   const op = "publicBrandGet"
   const parsed = a.safeParse(publicBrandGetOptionsSchema, options)

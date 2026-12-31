@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type BootstrapSetOptions, bootstrapSetOptionsSchema } from "./bootstrapSetOptionsSchema.js"
 
-/**
- * `x:Bootstrap/set` — write the first-run setup singleton. Only accessible
- * while the store is uninitialized; every other registry method fails in
- * bootstrap mode (`crates/jmap/src/registry/query.rs:56-60`, `set.rs:103`).
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function bootstrapSet(options: BootstrapSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "bootstrapSet"
   const parsed = a.safeParse(bootstrapSetOptionsSchema, options)

@@ -9,15 +9,6 @@ import { type EmailCopyOptions, emailCopyOptionsSchema } from "./emailCopyOption
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/**
- * `Email/copy` — copy emails between accounts (same-account copies are
- * rejected server-side: `crates/jmap/src/email/copy.rs:65`).
- *
- * Stalwart deviation: the request takes `create` (`{<creationId>: {id, ...}}`),
- * not the RFC 8621 `creationIds` array
- * (`crates/jmap-proto/src/method/copy.rs:96`). A non-empty `notCreated` map
- * becomes a ResultErr carrying the full CopyResponse as errorData.
- */
 export async function emailCopy(options: EmailCopyOptions): PromiseResult<JmapCopyResponse<Email>> {
   const op = "emailCopy"
   const parsed = a.safeParse(emailCopyOptionsSchema, options)

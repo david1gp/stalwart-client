@@ -9,10 +9,6 @@ import {
   shareNotificationQueryChangesOptionsSchema,
 } from "./shareNotificationQueryChangesOptionsSchema.js"
 
-/**
- * `ShareNotification/queryChanges` — poll query-result changes since
- * `sinceQueryState` (usually the `queryState` from a `ShareNotification/query`).
- */
 export async function shareNotificationQueryChanges(
   options: ShareNotificationQueryChangesOptions,
 ): PromiseResult<JmapQueryChangesResponse> {

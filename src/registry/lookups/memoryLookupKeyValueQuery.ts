@@ -7,9 +7,6 @@ import {
   memoryLookupKeyValueQueryOptionsSchema,
 } from "./memoryLookupKeyValueQueryOptionsSchema.js"
 
-/**
- * `x:MemoryLookupKeyValue/query` — Defines an in-memory lookup key-value pair.
- */
 export async function memoryLookupKeyValueQuery(
   options: MemoryLookupKeyValueQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

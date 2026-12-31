@@ -5,10 +5,6 @@ import type { RegistryClusterRole } from "../generated/RegistryClusterRole.js"
 import { registryGet } from "../registryGet.js"
 import { type ClusterRoleGetOptions, clusterRoleGetOptionsSchema } from "./clusterRoleGetOptionsSchema.js"
 
-/**
- * `x:ClusterRole/get` — fetch cluster node role definitions by id
- * (enabled tasks and listeners per role).
- */
 export async function clusterRoleGet(
   options: ClusterRoleGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryClusterRole & { id: string }>> {

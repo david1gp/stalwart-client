@@ -6,7 +6,6 @@ import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
 import { type QuotaQueryOptions, quotaQueryOptionsSchema } from "./quotaQueryOptionsSchema.js"
 
-/** `Quota/query` — list quota ids. */
 export async function quotaQuery(options: QuotaQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "quotaQuery"
   const parsed = a.safeParse(quotaQueryOptionsSchema, options)

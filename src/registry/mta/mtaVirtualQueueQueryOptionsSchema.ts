@@ -2,7 +2,6 @@ import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 import { registryFilterSchema } from "../registryFilterSchema.js"
 
-/** Options for `mtaVirtualQueueQuery` (`x:<Type>/query`). Singletons have no `/query`. */
 export const mtaVirtualQueueQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   filter: a.optional(registryFilterSchema),

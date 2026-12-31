@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/** `ShareNotification/query` arguments (filter: `after`, `before`, `objectType`, `objectAccountId`). */
 export const shareNotificationQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

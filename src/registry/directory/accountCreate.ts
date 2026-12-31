@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AccountCreateOptions, accountCreateOptionsSchema } from "./accountCreateOptionsSchema.js"
 
-/**
- * `x:Account/set` create — create one directory Account entry.
- * The payload follows `RegistryAccountCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function accountCreate(options: AccountCreateOptions): PromiseResult<RegistryCreated> {
   const op = "accountCreate"
   const parsed = a.safeParse(accountCreateOptionsSchema, options)

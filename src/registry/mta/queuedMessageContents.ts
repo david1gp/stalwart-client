@@ -7,14 +7,6 @@ import {
 } from "./queuedMessageContentsOptionsSchema.js"
 import { queuedMessageGet } from "./queuedMessageGet.js"
 
-/**
- * Fetch the raw content of a queued `x:QueuedMessage` — the
- * `x:QueuedMessage/MessageContents` view. Views are schema-only groupings with
- * no separate wire methods (see `resources/schema/schema.json.gz`: the view
- * object is just `{type: "view", objectName: "x:QueuedMessage"}`), so this is
- * an `x:QueuedMessage/get` for the `blobId` followed by a session
- * `downloadUrl` fetch, decoded as UTF-8 text.
- */
 export async function queuedMessageContents(options: QueuedMessageContentsOptions): PromiseResult<string> {
   const op = "queuedMessageContents"
   const parsed = a.safeParse(queuedMessageContentsOptionsSchema, options)

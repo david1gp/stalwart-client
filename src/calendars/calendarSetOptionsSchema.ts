@@ -3,11 +3,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 
 const calendarPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `Calendar/set` arguments. `CalendarSetArguments`
- * (`crates/jmap-proto/src/object/calendar.rs:267-292`) adds
- * `onDestroyRemoveEvents` and `onSuccessSetIsDefault`.
- */
 export const calendarSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

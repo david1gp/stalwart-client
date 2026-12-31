@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/** `ParticipantIdentity/changes` arguments. */
 export const participantIdentityChangesOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

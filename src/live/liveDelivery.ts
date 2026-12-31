@@ -5,14 +5,6 @@ import { sseEventsParse } from "../jmap/sseEventsParse.js"
 import type { LiveDeliveryStage } from "./LiveDeliveryStage.js"
 import { type LiveDeliveryOptions, liveDeliveryOptionsSchema } from "./liveDeliveryOptionsSchema.js"
 
-/**
- * Stream outbound-delivery diagnostics for a domain or email address
- * (`GET /api/live/delivery/{target}`, authenticated, read-only).
- *
- * Collects the SSE frames into typed stages (`DeliveryStage` in
- * `crates/http/src/api/diagnose.rs`; each frame is `data: [<stage>]`) until
- * the final `{type: "completed"}` frame or `maxEvents`.
- */
 export async function liveDelivery(options: LiveDeliveryOptions): PromiseResult<LiveDeliveryStage[]> {
   const op = "liveDelivery"
   const parsed = a.safeParse(liveDeliveryOptionsSchema, options)
@@ -56,9 +48,7 @@ export async function liveDelivery(options: LiveDeliveryOptions): PromiseResult<
   } finally {
     try {
       await stream.data.cancel()
-    } catch {
-      // The stream already ended; nothing to cancel.
-    }
+    } catch {}
   }
   return createResult(stages)
 }

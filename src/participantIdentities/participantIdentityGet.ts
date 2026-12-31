@@ -10,7 +10,6 @@ import {
   participantIdentityGetOptionsSchema,
 } from "./participantIdentityGetOptionsSchema.js"
 
-/** `ParticipantIdentity/get` — fetch scheduling identities by id. */
 export async function participantIdentityGet(
   options: ParticipantIdentityGetOptions,
 ): PromiseResult<JmapGetResponse<ParticipantIdentity>> {

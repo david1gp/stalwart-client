@@ -9,10 +9,6 @@ import { type EmailSetOptions, emailSetOptionsSchema } from "./emailSetOptionsSc
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/**
- * `Email/set` — create, update and/or destroy emails. Any `not*` entry makes
- * the whole call a ResultErr via `jmapSetErrorCheck`.
- */
 export async function emailSet(options: EmailSetOptions): PromiseResult<JmapSetResponse<Email>> {
   const op = "emailSet"
   const parsed = a.safeParse(emailSetOptionsSchema, options)

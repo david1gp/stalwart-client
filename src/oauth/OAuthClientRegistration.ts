@@ -1,10 +1,3 @@
-/**
- * OAuth dynamic client registration response (`POST /auth/register`, HTTP 201).
- *
- * Field set from `ClientRegistrationResponse` in
- * `crates/common/src/auth/oauth/registration.rs`: the issued identifiers plus
- * an echo of the registration request.
- */
 export interface OAuthClientRegistration {
   client_id: string
   client_secret?: string

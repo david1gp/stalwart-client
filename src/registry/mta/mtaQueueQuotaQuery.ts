@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type MtaQueueQuotaQueryOptions, mtaQueueQuotaQueryOptionsSchema } from "./mtaQueueQuotaQueryOptionsSchema.js"
 
-/**
- * `x:MtaQueueQuota/query` — list quota rule for message queues ids with an optional filter/sort/page.
- */
 export async function mtaQueueQuotaQuery(options: MtaQueueQuotaQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mtaQueueQuotaQuery"
   const parsed = a.safeParse(mtaQueueQuotaQueryOptionsSchema, options)

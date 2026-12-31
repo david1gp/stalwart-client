@@ -8,9 +8,6 @@ import {
   sieveSystemInterpreterGetOptionsSchema,
 } from "./sieveSystemInterpreterGetOptionsSchema.js"
 
-/**
- * `x:SieveSystemInterpreter/get` — Configures the system-level Sieve script interpreter settings and limits.
- */
 export async function sieveSystemInterpreterGet(
   options: SieveSystemInterpreterGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySieveSystemInterpreter>> {

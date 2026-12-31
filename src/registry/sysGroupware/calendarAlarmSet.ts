@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type CalendarAlarmSetOptions, calendarAlarmSetOptionsSchema } from "./calendarAlarmSetOptionsSchema.js"
 
-/**
- * `x:CalendarAlarm/set` — patch the calendar alarm email settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function calendarAlarmSet(
   options: CalendarAlarmSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

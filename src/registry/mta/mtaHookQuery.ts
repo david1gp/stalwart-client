@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type MtaHookQueryOptions, mtaHookQueryOptionsSchema } from "./mtaHookQueryOptionsSchema.js"
 
-/**
- * `x:MtaHook/query` — list MTA hook endpoint for message processing ids with an optional filter/sort/page.
- */
 export async function mtaHookQuery(options: MtaHookQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mtaHookQuery"
   const parsed = a.safeParse(mtaHookQueryOptionsSchema, options)

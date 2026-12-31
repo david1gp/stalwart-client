@@ -1,14 +1,3 @@
-/**
- * SCIM `User` resource (RFC 7643 §4.1; `crates/scim-proto/src/schema/user.rs`).
- *
- * Stalwart stores Users as registry `Account` objects: `userName` maps to the
- * account email address, `active: false` disables the account, and `groups`
- * is read-only server output. The enterprise `User` extension
- * (`urn:ietf:params:scim:schemas:extension:enterprise:2.0:User`) and other
- * tolerated attributes (`password nickName profileUrl title userType
- * phoneNumbers ims photos addresses entitlements roles x509Certificates`)
- * pass through the index signature untouched.
- */
 import type { ScimMeta } from "./ScimMeta.js"
 export type ScimUserName = {
   formatted?: string

@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `mtaOutboundThrottleGet` (`x:MtaOutboundThrottle/get`). */
 export const mtaOutboundThrottleGetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   ids: a.optional(a.array(a.string())),

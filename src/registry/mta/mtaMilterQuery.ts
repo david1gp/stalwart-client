@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type MtaMilterQueryOptions, mtaMilterQueryOptionsSchema } from "./mtaMilterQueryOptionsSchema.js"
 
-/**
- * `x:MtaMilter/query` — list Milter filter endpoint for message processing ids with an optional filter/sort/page.
- */
 export async function mtaMilterQuery(options: MtaMilterQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mtaMilterQuery"
   const parsed = a.safeParse(mtaMilterQueryOptionsSchema, options)

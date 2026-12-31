@@ -3,12 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
 import { type DomainCreateOptions, domainCreateOptionsSchema } from "./domainCreateOptionsSchema.js"
 
-/**
- * Create an `x:Domain` with the given name (plus optional extra
- * `RegistryDomainCreate` fields in `domain`). Returns the created id.
- * The server fills defaults for the management sub-objects and
- * auto-provisions `x:DkimSignature` objects for the domain.
- */
 export async function domainCreate(options: DomainCreateOptions): PromiseResult<{ id: string }> {
   const op = "domainCreate"
   const parsed = a.safeParse(domainCreateOptionsSchema, options)

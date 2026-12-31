@@ -5,12 +5,6 @@ import type { RegistryLog } from "../generated/RegistryLog.js"
 import { registryGet } from "../registryGet.js"
 import { type LogGetOptions, logGetOptionsSchema } from "./logGetOptionsSchema.js"
 
-/**
- * `x:Log/get` — fetch server log entries by id (opaque file-offset ids).
- * Log entries expose `timestamp`, `level`, `event` and `details`; the server
- * reads them from the configured log files on demand
- * (`crates/jmap/src/registry/mapping/log.rs:36-80`).
- */
 export async function logGet(options: LogGetOptions): PromiseResult<JmapGetResponse<RegistryLog>> {
   const op = "logGet"
   const parsed = a.safeParse(logGetOptionsSchema, options)

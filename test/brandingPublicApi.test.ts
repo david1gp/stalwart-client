@@ -9,7 +9,6 @@ import { fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 const config = stalwartClientConfig({ baseUrl: "https://mail.example.com", token: "API_x" })
 if (!config.success) throw new Error("fixture config invalid")
 
-/** Community `PublicBrand` as `crates/common/src/brand/public.rs` serializes it without enterprise features. */
 const communityBrand = {
   displayName: "Acme Mail",
   footerText: "Acme GmbH, HRB 1234",
@@ -22,7 +21,6 @@ const communityBrand = {
   poweredBy: "Powered by Stalwart",
 }
 
-/** Enterprise `PublicBrand` with images (server paths) and a style. */
 const enterpriseBrand = {
   displayName: "Acme Mail",
   logo: "/branding/image/s/logo/00000000000000ab",

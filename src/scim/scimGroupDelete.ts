@@ -3,10 +3,6 @@ import { createResultError, type PromiseResult } from "#result"
 import { type ScimGroupDeleteOptions, scimGroupDeleteOptionsSchema } from "./scimGroupDeleteOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
-/**
- * `DELETE /scim/v2/Groups/{id}` — delete a group (answers `204 No Content`;
- * `crates/scim/src/groups/set.rs:203`).
- */
 export async function scimGroupDelete(options: ScimGroupDeleteOptions): PromiseResult<undefined> {
   const op = "scimGroupDelete"
   const parsed = a.safeParse(scimGroupDeleteOptionsSchema, options)

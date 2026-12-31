@@ -8,7 +8,6 @@ import { type IdentityChangesOptions, identityChangesOptionsSchema } from "./ide
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/** `Identity/changes` — created/updated/destroyed identity ids since `sinceState`. */
 export async function identityChanges(options: IdentityChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "identityChanges"
   const parsed = a.safeParse(identityChangesOptionsSchema, options)

@@ -4,7 +4,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 export const searchSnippetGetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),
-  /** Email ids to snippet (required server-side: `crates/jmap/src/email/snippet.rs:107`). */
   emailIds: a.optional(a.array(a.string())),
   filter: a.optional(a.record(a.string(), a.unknown())),
   sort: a.optional(a.array(a.record(a.string(), a.unknown()))),

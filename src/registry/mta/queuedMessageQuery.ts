@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type QueuedMessageQueryOptions, queuedMessageQueryOptionsSchema } from "./queuedMessageQueryOptionsSchema.js"
 
-/**
- * `x:QueuedMessage/query` — list queued email message pending delivery ids with an optional filter/sort/page.
- */
 export async function queuedMessageQuery(options: QueuedMessageQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "queuedMessageQuery"
   const parsed = a.safeParse(queuedMessageQueryOptionsSchema, options)

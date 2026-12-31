@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `mtaOutboundStrategySet` (`x:<Type>/set`). At least one of `create`, `update` or `destroy` is required. */
 export const mtaOutboundStrategySetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), a.record(a.string(), a.unknown()))),

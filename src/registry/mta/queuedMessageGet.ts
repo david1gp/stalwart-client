@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type QueuedMessageGetOptions, queuedMessageGetOptionsSchema } from "./queuedMessageGetOptionsSchema.js"
 
-/**
- * `x:QueuedMessage/get` — fetch queued email message pending delivery by id (all of them when `ids` is omitted).
- */
 export async function queuedMessageGet(
   options: QueuedMessageGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["QueuedMessage"]>> {

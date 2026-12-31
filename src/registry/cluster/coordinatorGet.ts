@@ -5,10 +5,6 @@ import type { RegistryCoordinator } from "../generated/RegistryCoordinator.js"
 import { registryGet } from "../registryGet.js"
 import { type CoordinatorGetOptions, coordinatorGetOptionsSchema } from "./coordinatorGetOptionsSchema.js"
 
-/**
- * `x:Coordinator/get` — read the cluster coordinator singleton
- * (`Disabled` on single-node installs; Kafka/Nats/Zenoh/Redis otherwise).
- */
 export async function coordinatorGet(
   options: CoordinatorGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryCoordinator & { id: string }>> {

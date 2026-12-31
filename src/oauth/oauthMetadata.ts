@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthServerMetadata } from "./OAuthServerMetadata.js"
 import { type OauthMetadataOptions, oauthMetadataOptionsSchema } from "./oauthMetadataOptionsSchema.js"
 
-/** Fetch the OAuth authorization server metadata (anonymous, safe). */
 export async function oauthMetadata(options: OauthMetadataOptions): PromiseResult<OAuthServerMetadata> {
   const op = "oauthMetadata"
   const parsed = a.safeParse(oauthMetadataOptionsSchema, options)

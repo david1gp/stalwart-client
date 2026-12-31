@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type RoleDestroyOptions, roleDestroyOptionsSchema } from "./roleDestroyOptionsSchema.js"
 
-/**
- * `x:Role/set` destroy — destroy one directory Role entry by id.
- */
 export async function roleDestroy(options: RoleDestroyOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "roleDestroy"
   const parsed = a.safeParse(roleDestroyOptionsSchema, options)

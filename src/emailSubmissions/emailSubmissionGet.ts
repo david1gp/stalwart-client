@@ -9,7 +9,6 @@ import { type EmailSubmissionGetOptions, emailSubmissionGetOptionsSchema } from 
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/** `EmailSubmission/get` — fetch submissions by id (omit `ids` to fetch all). */
 export async function emailSubmissionGet(
   options: EmailSubmissionGetOptions,
 ): PromiseResult<JmapGetResponse<EmailSubmission>> {

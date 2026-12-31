@@ -11,7 +11,6 @@ import {
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Mailbox/queryChanges` — added/removed mailbox ids since `sinceQueryState`. */
 export async function mailboxQueryChanges(
   options: MailboxQueryChangesOptions,
 ): PromiseResult<JmapQueryChangesResponse> {

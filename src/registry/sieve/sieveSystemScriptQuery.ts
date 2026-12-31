@@ -7,9 +7,6 @@ import {
   sieveSystemScriptQueryOptionsSchema,
 } from "./sieveSystemScriptQueryOptionsSchema.js"
 
-/**
- * `x:SieveSystemScript/query` — Defines a system Sieve script executed by the server. Contents are compiled on set; failures surface as invalidProperties on contents. Source: crates/jmap/src/registry/mapping/sieve.rs.
- */
 export async function sieveSystemScriptQuery(options: SieveSystemScriptQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "sieveSystemScriptQuery"
   const parsed = a.safeParse(sieveSystemScriptQueryOptionsSchema, options)

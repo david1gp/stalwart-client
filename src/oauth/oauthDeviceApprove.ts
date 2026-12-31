@@ -4,13 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { ManagementLoginResponse } from "../management/ManagementLoginResponse.js"
 import { type OauthDeviceApproveOptions, oauthDeviceApproveOptionsSchema } from "./oauthDeviceApproveOptionsSchema.js"
 
-/**
- * Approve a pending device authorization (`POST /api/auth`, anonymous).
- *
- * Posts the `authDevice` login request (`LoginRequest::AuthDevice` in
- * `crates/http/src/auth/oauth/auth.rs`): on valid credentials the device code
- * flips to `Authorized` and the response is `{type: "verified"}`.
- */
 export async function oauthDeviceApprove(options: OauthDeviceApproveOptions): PromiseResult<ManagementLoginResponse> {
   const op = "oauthDeviceApprove"
   const parsed = a.safeParse(oauthDeviceApproveOptionsSchema, options)

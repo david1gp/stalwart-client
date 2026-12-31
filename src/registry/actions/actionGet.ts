@@ -5,10 +5,6 @@ import type { RegistryAction } from "../generated/RegistryAction.js"
 import { registryGet } from "../registryGet.js"
 import { type ActionGetOptions, actionGetOptionsSchema } from "./actionGetOptionsSchema.js"
 
-/**
- * `x:Action/get` — fetch server management action records by id
- * (e.g. a finished `TroubleshootDmarc` result).
- */
 export async function actionGet(
   options: ActionGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAction & { id: string }>> {

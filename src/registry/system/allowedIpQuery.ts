@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type AllowedIpQueryOptions, allowedIpQueryOptionsSchema } from "./allowedIpQueryOptionsSchema.js"
 
-/**
- * `x:AllowedIp/query` — list allowed IP entry ids with an optional
- * flat AND filter (e.g. `{ address: "192.0.2.1" }`).
- */
 export async function allowedIpQuery(options: AllowedIpQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "allowedIpQuery"
   const parsed = a.safeParse(allowedIpQueryOptionsSchema, options)

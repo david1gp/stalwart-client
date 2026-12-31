@@ -6,7 +6,6 @@ import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
 import { type FileNodeQueryOptions, fileNodeQueryOptionsSchema } from "./fileNodeQueryOptionsSchema.js"
 
-/** `FileNode/query` — list file node ids. */
 export async function fileNodeQuery(options: FileNodeQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "fileNodeQuery"
   const parsed = a.safeParse(fileNodeQueryOptionsSchema, options)

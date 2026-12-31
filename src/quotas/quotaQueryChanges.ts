@@ -6,12 +6,6 @@ import type { JmapQueryChangesResponse } from "../jmap/jmapQueryChangesResponse.
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
 import { type QuotaQueryChangesOptions, quotaQueryChangesOptionsSchema } from "./quotaQueryChangesOptionsSchema.js"
 
-/**
- * `Quota/queryChanges` — poll query-result changes. Note: the community
- * server rejects this method with `cannotCalculateChanges`
- * (`crates/jmap/src/changes/query.rs:265-267`); the call surfaces that as a
- * ResultErr.
- */
 export async function quotaQueryChanges(options: QuotaQueryChangesOptions): PromiseResult<JmapQueryChangesResponse> {
   const op = "quotaQueryChanges"
   const parsed = a.safeParse(quotaQueryChangesOptionsSchema, options)

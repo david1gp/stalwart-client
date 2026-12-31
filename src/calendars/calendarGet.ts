@@ -7,7 +7,6 @@ import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
 import type { Calendar } from "./Calendar.js"
 import { type CalendarGetOptions, calendarGetOptionsSchema } from "./calendarGetOptionsSchema.js"
 
-/** `Calendar/get` — fetch calendars by id. */
 export async function calendarGet(options: CalendarGetOptions): PromiseResult<JmapGetResponse<Calendar>> {
   const op = "calendarGet"
   const parsed = a.safeParse(calendarGetOptionsSchema, options)

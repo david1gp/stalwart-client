@@ -4,17 +4,6 @@ import { registrySet } from "../registrySet.js"
 import { type ActionRunOptions, actionRunOptionsSchema } from "./actionRunOptionsSchema.js"
 import { actionTypes } from "./actionTypes.js"
 
-/**
- * Run a server management action (`x:Action/set` create-only) and return
- * the created action id. Unknown `@type` values are rejected client-side
- * without a request.
- *
- * Diagnostic actions (`TroubleshootDmarc`, `ClassifySpam`) carry no id:
- * the server answers with the diagnostic result instead
- * (`crates/jmap/src/registry/mapping/action.rs:152-205`). Prefer
- * `actionTroubleshootDmarc`/`actionClassifySpam` for those; calling
- * `actionRun` with them returns a ResultErr since no id exists.
- */
 export async function actionRun(options: ActionRunOptions): PromiseResult<string> {
   const op = "actionRun"
   const parsed = a.safeParse(actionRunOptionsSchema, options)

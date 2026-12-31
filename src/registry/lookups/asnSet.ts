@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AsnSetOptions, asnSetOptionsSchema } from "./asnSetOptionsSchema.js"
 
-/**
- * `x:Asn/set` — Configures ASN and geolocation data sources for IP address lookups.
- */
 export async function asnSet(options: AsnSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "asnSet"
   const parsed = a.safeParse(asnSetOptionsSchema, options)

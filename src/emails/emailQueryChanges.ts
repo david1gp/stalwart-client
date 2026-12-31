@@ -8,7 +8,6 @@ import { type EmailQueryChangesOptions, emailQueryChangesOptionsSchema } from ".
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Email/queryChanges` — added/removed email ids since `sinceQueryState`. */
 export async function emailQueryChanges(options: EmailQueryChangesOptions): PromiseResult<JmapQueryChangesResponse> {
   const op = "emailQueryChanges"
   const parsed = a.safeParse(emailQueryChangesOptionsSchema, options)

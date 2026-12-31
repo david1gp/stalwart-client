@@ -10,7 +10,6 @@ import {
   calendarEventNotificationGetOptionsSchema,
 } from "./calendarEventNotificationGetOptionsSchema.js"
 
-/** `CalendarEventNotification/get` — fetch notifications by id. */
 export async function calendarEventNotificationGet(
   options: CalendarEventNotificationGetOptions,
 ): PromiseResult<JmapGetResponse<CalendarEventNotification>> {

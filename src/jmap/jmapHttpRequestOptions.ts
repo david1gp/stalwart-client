@@ -13,9 +13,7 @@ export type JmapHttpRequestOptions = {
   path: string
   query?: Record<string, string | number | boolean | readonly string[] | undefined | null>
   body?: JmapHttpRequestBody
-  /** Send the Authorization header (default true). Set false for anonymous endpoints. */
   auth?: boolean
-  /** "json" (default) | "text" | "bytes" | "void" | "stream" (SSE / live feeds) | "redirect" (3xx observed, not followed) */
   responseType?: JmapHttpResponseType
   headers?: Record<string, string>
 }

@@ -3,18 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { type OauthRevokeOptions, oauthRevokeOptionsSchema } from "./oauthRevokeOptionsSchema.js"
 
-/**
- * Revoke an access or refresh token (`POST /auth/revoke`, anonymous;
- * Stalwart v1).
- *
- * Posts the `token` plus client authentication as a form
- * (`handle_token_revocation` in `crates/http/src/auth/oauth/token.rs`):
- * revoking deletes the whole OAuth grant, signing the application out.
- * Unknown tokens and grants from other clients still answer 200 (RFC 7009),
- * so success only means the request was accepted. Error responses
- * (HTTP 400 `{error: "invalid_client" | "invalid_request"}`) surface as a
- * `ResultErr` whose `errorData` holds the server JSON.
- */
 export async function oauthRevoke(options: OauthRevokeOptions): PromiseResult<{ revoked: true }> {
   const op = "oauthRevoke"
   const parsed = a.safeParse(oauthRevokeOptionsSchema, options)

@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaStageAuthGetOptions, mtaStageAuthGetOptionsSchema } from "./mtaStageAuthGetOptionsSchema.js"
 
-/**
- * `x:MtaStageAuth/get` — fetch SMTP authentication requirements and error handling by id (all of them when `ids` is omitted).
- */
 export async function mtaStageAuthGet(
   options: MtaStageAuthGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaStageAuth"]>> {

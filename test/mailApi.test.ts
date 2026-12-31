@@ -47,7 +47,6 @@ if (!configNoAccount.success) throw new Error("fixture config invalid")
 
 type SentCall = { using: string[]; methodCalls: [string, Record<string, unknown>, string][] }
 
-/** Route mocked method calls by method name; always serves the session fixture. */
 function mailMockCreate(routes: Record<string, Record<string, unknown>>, upload?: Record<string, unknown>) {
   const sent: SentCall[] = []
   const requests: string[] = []

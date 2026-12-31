@@ -10,7 +10,6 @@ import { visitorPollVerify } from "../src/visitorScheduling/poll/visitorPollVeri
 import { visitorPollVote } from "../src/visitorScheduling/poll/visitorPollVote.js"
 import { type FetchMockRequest, fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 
-/** The admin token must never leak into anonymous visitor calls; it is set here to prove that. */
 const config = stalwartClientConfig({ baseUrl: "https://mail.example.com", token: "API_admin_must_not_leak" })
 if (!config.success) throw new Error("fixture config invalid")
 
@@ -72,7 +71,6 @@ const voteReply = {
   verify: { token: "v1", expires: now + 600, email: "bob@example.com", heldUntil: 0 },
 }
 
-/** Replies keyed by the request path. Each mocked POST records its parsed JSON body. */
 const replies: Record<string, unknown> = {
   "/api/poll/get": pollPage,
   "/api/poll/vote": voteReply,
@@ -100,7 +98,6 @@ afterEach(() => {
   mock = undefined
 })
 
-/** Install a mock that answers the path from `replies`; `overrides` replaces the reply for one path. */
 function apiMockCreate(overrides: Record<string, { status: number; body: unknown }> = {}) {
   mock = fetchMockCreate((request: FetchMockRequest) => {
     const path = new URL(request.url).pathname

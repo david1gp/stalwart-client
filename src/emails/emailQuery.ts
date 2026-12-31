@@ -8,10 +8,6 @@ import { type EmailQueryOptions, emailQueryOptionsSchema } from "./emailQueryOpt
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/**
- * `Email/query` — list email ids (`collapseThreads` is the Stalwart/RFC 8621
- * extra, `crates/jmap-proto/src/object/email.rs:409`).
- */
 export async function emailQuery(options: EmailQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "emailQuery"
   const parsed = a.safeParse(emailQueryOptionsSchema, options)

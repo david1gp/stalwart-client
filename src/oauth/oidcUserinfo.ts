@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OidcUserinfoClaims } from "./OidcUserinfoClaims.js"
 import { type OidcUserinfoOptions, oidcUserinfoOptionsSchema } from "./oidcUserinfoOptionsSchema.js"
 
-/** Fetch the OIDC userinfo claims for the configured token's account. */
 export async function oidcUserinfo(options: OidcUserinfoOptions): PromiseResult<OidcUserinfoClaims> {
   const op = "oidcUserinfo"
   const parsed = a.safeParse(oidcUserinfoOptionsSchema, options)

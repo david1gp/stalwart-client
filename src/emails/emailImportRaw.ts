@@ -11,7 +11,6 @@ import { type EmailImportRawOptions, emailImportRawOptionsSchema } from "./email
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** Upload RFC 5322 bytes, then `Email/import` the resulting blob in one step. */
 export async function emailImportRaw(options: EmailImportRawOptions): PromiseResult<JmapSetResponse<Email>> {
   const op = "emailImportRaw"
   const parsed = a.safeParse(emailImportRawOptionsSchema, options)

@@ -11,7 +11,6 @@ import {
   participantIdentitySetOptionsSchema,
 } from "./participantIdentitySetOptionsSchema.js"
 
-/** `ParticipantIdentity/set` — create, update and/or destroy scheduling identities. */
 export async function participantIdentitySet(
   options: ParticipantIdentitySetOptions,
 ): PromiseResult<JmapSetResponse<ParticipantIdentity>> {

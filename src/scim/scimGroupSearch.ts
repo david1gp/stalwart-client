@@ -5,12 +5,6 @@ import type { ScimListResponse } from "./ScimListResponse.js"
 import { type ScimGroupSearchOptions, scimGroupSearchOptionsSchema } from "./scimGroupSearchOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
-/**
- * `POST /scim/v2/Groups/.search` — query groups with a `SearchRequest` body
- * (RFC 7644 §3.5.2; `crates/scim/src/request.rs:116`). Unlike the `GET`
- * collection route this carries the filter in the body, so long filter
- * expressions stay out of the URL.
- */
 export async function scimGroupSearch(options: ScimGroupSearchOptions): PromiseResult<ScimListResponse<ScimGroup>> {
   const op = "scimGroupSearch"
   const parsed = a.safeParse(scimGroupSearchOptionsSchema, options)

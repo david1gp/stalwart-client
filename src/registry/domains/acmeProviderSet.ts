@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AcmeProviderSetOptions, acmeProviderSetOptionsSchema } from "./acmeProviderSetOptionsSchema.js"
 
-/**
- * `x:AcmeProvider/set` — create, update and/or destroy ACME provider for automatic TLS certificate management.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function acmeProviderSet(
   options: AcmeProviderSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

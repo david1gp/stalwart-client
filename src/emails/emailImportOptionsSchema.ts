@@ -5,7 +5,6 @@ export const emailImportOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),
   ifInState: a.optional(a.string()),
-  /** One entry per imported message: `{<creationId>: {blobId, mailboxIds, keywords?, receivedAt?}}`. */
   emails: a.record(
     a.string(),
     a.object({

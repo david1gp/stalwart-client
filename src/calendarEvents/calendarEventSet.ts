@@ -8,7 +8,6 @@ import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import type { CalendarEvent } from "./CalendarEvent.js"
 import { type CalendarEventSetOptions, calendarEventSetOptionsSchema } from "./calendarEventSetOptionsSchema.js"
 
-/** `CalendarEvent/set` — create, update and/or destroy events. */
 export async function calendarEventSet(
   options: CalendarEventSetOptions,
 ): PromiseResult<JmapSetResponse<CalendarEvent>> {

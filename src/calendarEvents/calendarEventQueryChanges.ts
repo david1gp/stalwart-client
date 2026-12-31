@@ -9,7 +9,6 @@ import {
   calendarEventQueryChangesOptionsSchema,
 } from "./calendarEventQueryChangesOptionsSchema.js"
 
-/** `CalendarEvent/queryChanges` — changes to a previous `CalendarEvent/query` result. */
 export async function calendarEventQueryChanges(
   options: CalendarEventQueryChangesOptions,
 ): PromiseResult<JmapQueryChangesResponse> {

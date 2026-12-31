@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type ClusterNodeQueryOptions, clusterNodeQueryOptionsSchema } from "./clusterNodeQueryOptionsSchema.js"
 
-/**
- * `x:ClusterNode/query` — list cluster node ids with an optional
- * flat AND filter (`crates/jmap/src/registry/query.rs:131`).
- */
 export async function clusterNodeQuery(options: ClusterNodeQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "clusterNodeQuery"
   const parsed = a.safeParse(clusterNodeQueryOptionsSchema, options)

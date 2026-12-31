@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SpamClassifierSetOptions, spamClassifierSetOptionsSchema } from "./spamClassifierSetOptionsSchema.js"
 
-/**
- * `x:SpamClassifier/set` — Configures the spam classifier model, training parameters, and auto-learning settings.
- */
 export async function spamClassifierSet(
   options: SpamClassifierSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

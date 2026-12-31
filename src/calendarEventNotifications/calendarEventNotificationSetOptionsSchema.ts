@@ -3,11 +3,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 
 const calendarEventNotificationPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `CalendarEventNotification/set` arguments. Stalwart's
- * `CalendarEventNotification::SetArguments` is `()` — in practice only
- * `destroy` (acknowledging notifications) is meaningful.
- */
 export const calendarEventNotificationSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

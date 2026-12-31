@@ -5,9 +5,6 @@ import type { RegistryBlockedIp } from "../generated/RegistryBlockedIp.js"
 import { registryGet } from "../registryGet.js"
 import { type BlockedIpGetOptions, blockedIpGetOptionsSchema } from "./blockedIpGetOptionsSchema.js"
 
-/**
- * `x:BlockedIp/get` — fetch blocked IP addresses or network ranges by id.
- */
 export async function blockedIpGet(
   options: BlockedIpGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryBlockedIp & { id: string }>> {

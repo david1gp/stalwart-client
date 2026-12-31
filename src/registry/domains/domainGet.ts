@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type DomainGetOptions, domainGetOptionsSchema } from "./domainGetOptionsSchema.js"
 
-/**
- * `x:Domain/get` — fetch email domain and its DNS, DKIM, and TLS certificate settings by id (all of them when `ids` is omitted).
- */
 export async function domainGet(
   options: DomainGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["Domain"]>> {

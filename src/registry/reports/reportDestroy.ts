@@ -5,13 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ReportDestroyOptions, reportDestroyOptionsSchema } from "./reportDestroyOptionsSchema.js"
 
-/**
- * Destroy stored reports (`x:<ReportType>/set` with `destroy`).
- * Create always fails ("Reports cannot be created") and only internal
- * reports accept an update (a future `deliverAt`, see `reportReschedule`);
- * destroy works for every report type
- * (`crates/jmap/src/registry/mapping/report.rs:36-37,113-160`).
- */
 export async function reportDestroy(options: ReportDestroyOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "reportDestroy"
   const parsed = a.safeParse(reportDestroyOptionsSchema, options)

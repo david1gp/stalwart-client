@@ -7,9 +7,6 @@ import {
   memoryLookupKeyQueryOptionsSchema,
 } from "./memoryLookupKeyQueryOptionsSchema.js"
 
-/**
- * `x:MemoryLookupKey/query` — Defines an in-memory lookup key for fast data access.
- */
 export async function memoryLookupKeyQuery(options: MemoryLookupKeyQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "memoryLookupKeyQuery"
   const parsed = a.safeParse(memoryLookupKeyQueryOptionsSchema, options)

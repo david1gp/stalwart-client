@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type TenantQueryOptions, tenantQueryOptionsSchema } from "./tenantQueryOptionsSchema.js"
 
-/**
- * `x:Tenant/query` — list directory Tenant ids with an optional filter/sort/page.
- */
 export async function tenantQuery(options: TenantQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "tenantQuery"
   const parsed = a.safeParse(tenantQueryOptionsSchema, options)

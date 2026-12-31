@@ -7,12 +7,6 @@ import {
   visitorPowChallengeOptionsSchema,
 } from "./visitorPowChallengeOptionsSchema.js"
 
-/**
- * `POST /api/pow` — issue a proof-of-work challenge for a protected action (`crates/scheduling/src/api/guard.rs`).
- * Solve it (`SHA-256(challenge + ":" + nonce)` with `difficulty` leading zero bits) and send the solution as `pow`
- * on the action. Anonymous. `invalid` (400, `action`) for an unknown action; `notAvailable` (404) when the target
- * cannot be resolved.
- */
 export async function visitorPowChallenge(
   options: VisitorPowChallengeOptions,
 ): VisitorSchedulingPromiseResult<VisitorPowChallengeResponse> {

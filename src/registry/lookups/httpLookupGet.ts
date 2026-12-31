@@ -5,9 +5,6 @@ import type { RegistryHttpLookup } from "../generated/RegistryHttpLookup.js"
 import { registryGet } from "../registryGet.js"
 import { type HttpLookupGetOptions, httpLookupGetOptionsSchema } from "./httpLookupGetOptionsSchema.js"
 
-/**
- * `x:HttpLookup/get` — Defines an HTTP-based lookup list.
- */
 export async function httpLookupGet(options: HttpLookupGetOptions): PromiseResult<JmapGetResponse<RegistryHttpLookup>> {
   const op = "httpLookupGet"
   const parsed = a.safeParse(httpLookupGetOptionsSchema, options)

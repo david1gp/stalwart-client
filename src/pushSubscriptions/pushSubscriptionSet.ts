@@ -10,12 +10,6 @@ import {
   pushSubscriptionSetOptionsSchema,
 } from "./pushSubscriptionSetOptionsSchema.js"
 
-/**
- * `PushSubscription/set` — create, update and/or destroy push subscriptions.
- * The server verifies `url` on create: non-global IPs are rejected with
- * "Push subscription URLs must not point to a local or reserved IP address."
- * (`crates/jmap/src/push/set.rs:450-452`).
- */
 export async function pushSubscriptionSet(
   options: PushSubscriptionSetOptions,
 ): PromiseResult<JmapSetResponse<PushSubscription>> {

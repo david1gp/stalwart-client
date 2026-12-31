@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { AutodiscoverAccountProtocol, AutodiscoverResponse } from "./AutodiscoverResponse.js"
 import { type AutodiscoverXmlOptions, autodiscoverXmlOptionsSchema } from "./autodiscoverXmlOptionsSchema.js"
 
-/** Parsed autodiscover account settings plus the raw XML response. */
 export interface AutodiscoverXml {
   response: AutodiscoverResponse
   raw: string
@@ -35,12 +34,6 @@ function autodiscoverXmlParse(raw: string): AutodiscoverResponse {
   }
 }
 
-/**
- * `POST /autodiscover/autodiscover.xml` — Outlook autodiscover
- * (`crates/http/src/request.rs:533`; `Autodiscover`/`AutoDiscover` spellings
- * match too). Non-Outlook schemas get the provider-unavailable error document.
- * Returns the typed parsed account settings and the raw XML. Anonymous.
- */
 export async function autodiscoverXml(options: AutodiscoverXmlOptions): PromiseResult<AutodiscoverXml> {
   const op = "autodiscoverXml"
   const parsed = a.safeParse(autodiscoverXmlOptionsSchema, options)

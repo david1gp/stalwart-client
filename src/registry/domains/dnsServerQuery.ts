@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type DnsServerQueryOptions, dnsServerQueryOptionsSchema } from "./dnsServerQueryOptionsSchema.js"
 
-/**
- * `x:DnsServer/query` — list DNS server for automatic record management ids with an optional filter/sort/page.
- */
 export async function dnsServerQuery(options: DnsServerQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "dnsServerQuery"
   const parsed = a.safeParse(dnsServerQueryOptionsSchema, options)

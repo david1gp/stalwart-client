@@ -5,12 +5,6 @@ import type { ScimSchema } from "./ScimSchema.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimSchemasOptions, scimSchemasOptionsSchema } from "./scimSchemasOptionsSchema.js"
 
-/**
- * `GET /scim/v2/Schemas[/{uri}]` — describe the `User` and `Group` schemas
- * (`crates/scim/src/discovery.rs:66`). Without `id` answers a two-entry
- * `ListResponse`; with `id` (a full schema URN such as
- * `urn:ietf:params:scim:schemas:core:2.0:User`) answers the single schema.
- */
 export async function scimSchemas(
   options: ScimSchemasOptions,
 ): PromiseResult<ScimListResponse<ScimSchema> | ScimSchema> {

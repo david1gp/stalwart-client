@@ -3,7 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 export const bootstrapSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
-  /** Patch applied to the singleton (`update: {"singleton": patch}`). Only usable in bootstrap mode. */
   patch: a.record(a.string(), a.unknown()),
   accountId: a.optional(a.string()),
 })

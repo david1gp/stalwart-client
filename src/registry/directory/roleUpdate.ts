@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type RoleUpdateOptions, roleUpdateOptionsSchema } from "./roleUpdateOptionsSchema.js"
 
-/**
- * `x:Role/set` update — update one directory Role entry by id.
- */
 export async function roleUpdate(options: RoleUpdateOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "roleUpdate"
   const parsed = a.safeParse(roleUpdateOptionsSchema, options)

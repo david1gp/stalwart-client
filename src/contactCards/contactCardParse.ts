@@ -6,7 +6,6 @@ import type { ContactCard } from "./ContactCard.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import { type ContactCardParseOptions, contactCardParseOptionsSchema } from "./contactCardParseOptionsSchema.js"
 
-/** `ContactCard/parse` response (`ParseResponse`, `crates/jmap-proto/src/method/parse.rs`). Each blob id maps to its list of parsed cards. */
 export type ContactCardParseResult = {
   accountId: string | number
   parsed?: Record<string, ContactCard[]>
@@ -14,11 +13,6 @@ export type ContactCardParseResult = {
   notFound?: readonly string[]
 }
 
-/**
- * `ContactCard/parse` — parse vCard blobs into JSContact cards
- * (`crates/jmap/src/contact/parse.rs`). Unparseable blobs land in
- * `notParsable`, missing ones in `notFound`.
- */
 export async function contactCardParse(options: ContactCardParseOptions): PromiseResult<ContactCardParseResult> {
   const op = "contactCardParse"
   const parsed = a.safeParse(contactCardParseOptionsSchema, options)

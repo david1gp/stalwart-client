@@ -5,9 +5,6 @@ import type { RegistryApplication } from "../generated/RegistryApplication.js"
 import { registryGet } from "../registryGet.js"
 import { type ApplicationGetOptions, applicationGetOptionsSchema } from "./applicationGetOptionsSchema.js"
 
-/**
- * `x:Application/get` — fetch web applications served by the server by id.
- */
 export async function applicationGet(
   options: ApplicationGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryApplication & { id: string }>> {

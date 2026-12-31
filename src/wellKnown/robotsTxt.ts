@@ -3,10 +3,6 @@ import { createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { type RobotsTxtOptions, robotsTxtOptionsSchema } from "./robotsTxtOptionsSchema.js"
 
-/**
- * `GET /robots.txt` — the static crawler policy (`User-agent: * / Disallow: /`,
- * `crates/http/src/request.rs:568`). Returns the raw text.
- */
 export async function robotsTxt(options: RobotsTxtOptions): PromiseResult<string> {
   const op = "robotsTxt"
   const parsed = a.safeParse(robotsTxtOptionsSchema, options)

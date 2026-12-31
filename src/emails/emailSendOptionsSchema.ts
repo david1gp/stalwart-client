@@ -4,7 +4,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 export const emailSendOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),
-  /** Identity id to send from (default: first `Identity/get` result — ids are unstable, so always resolve). */
   identityId: a.optional(a.string()),
   from: a.string(),
   to: a.array(a.string()),

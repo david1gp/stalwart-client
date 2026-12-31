@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ClusterRoleSetOptions, clusterRoleSetOptionsSchema } from "./clusterRoleSetOptionsSchema.js"
 
-/**
- * `x:ClusterRole/set` — create, update and/or destroy cluster node roles.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr
- * via `jmapSetErrorCheck`.
- */
 export async function clusterRoleSet(options: ClusterRoleSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "clusterRoleSet"
   const parsed = a.safeParse(clusterRoleSetOptionsSchema, options)

@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DirectoryDestroyOptions, directoryDestroyOptionsSchema } from "./directoryDestroyOptionsSchema.js"
 
-/**
- * `x:Directory/set` destroy — destroy one directory Directory entry by id.
- */
 export async function directoryDestroy(
   options: DirectoryDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

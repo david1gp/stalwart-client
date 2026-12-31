@@ -5,7 +5,6 @@ import { jmapRequest } from "../jmap/jmapRequest.js"
 import type { JmapRequestOptions } from "../jmap/jmapRequestOptions.js"
 import { stalwartCapabilityResolver } from "./stalwartCapabilityResolver.js"
 
-/** Raw batched JMAP request with the Stalwart resolver pre-wired (for result-reference chains). */
 export async function stalwartRequest(
   options: Omit<JmapRequestOptions, "config" | "capabilityResolvers"> & {
     config: JmapClientConfig

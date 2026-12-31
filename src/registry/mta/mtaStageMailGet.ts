@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaStageMailGetOptions, mtaStageMailGetOptionsSchema } from "./mtaStageMailGetOptionsSchema.js"
 
-/**
- * `x:MtaStageMail/get` — fetch MAIL FROM stage processing and sender validation by id (all of them when `ids` is omitted).
- */
 export async function mtaStageMailGet(
   options: MtaStageMailGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaStageMail"]>> {

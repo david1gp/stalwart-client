@@ -5,13 +5,11 @@ import { visitorSigninDiscover } from "../src/visitorScheduling/signin/visitorSi
 import { visitorSigninToken } from "../src/visitorScheduling/signin/visitorSigninToken.js"
 import { type FetchMockRequest, fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 
-/** The admin token must never leak into anonymous visitor calls; it is set here to prove that. */
 const config = stalwartClientConfig({ baseUrl: "https://mail.example.com", token: "API_admin_must_not_leak" })
 if (!config.success) throw new Error("fixture config invalid")
 
 const now = 1_800_000_000
 
-/** A valid RFC 7636 verifier: 43 unreserved characters. */
 const verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
 
 const replies: Record<string, unknown> = {

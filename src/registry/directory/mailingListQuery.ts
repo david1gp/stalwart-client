@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type MailingListQueryOptions, mailingListQueryOptionsSchema } from "./mailingListQueryOptionsSchema.js"
 
-/**
- * `x:MailingList/query` — list directory MailingList ids with an optional filter/sort/page.
- */
 export async function mailingListQuery(options: MailingListQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mailingListQuery"
   const parsed = a.safeParse(mailingListQueryOptionsSchema, options)

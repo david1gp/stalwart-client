@@ -1,17 +1,4 @@
 #!/usr/bin/env bun
-/**
- * Generate TypeScript types for Stalwart's management ("registry") objects.
- *
- * Reads the machine-readable Stalwart schema (gzipped JSON) from `--schema`
- * (default `~/opensource/stalwart/resources/schema/schema.json.gz`), from a git
- * revision with `--schema-rev <commit> [--schema-repo <dir>]`, or from a
- * live server with `--url <baseUrl>` (`GET /api/schema` redirect, Basic auth
- * from `STALWART_USERNAME`/`STALWART_PASSWORD`), and writes one-export-per-file
- * TypeScript modules under `--out` (default `src/registry/generated`).
- *
- * Never copies the schema file itself into the repo: only derived TypeScript
- * plus a `registrySchemaInfo.ts` record (sha256 + source) are written.
- */
 
 import { createHash } from "node:crypto"
 import { homedir } from "node:os"
@@ -71,7 +58,6 @@ function expandHome(path: string): string {
 async function schemaLoad(): Promise<{ bytes: Uint8Array; source: string }> {
   const schemaRev = argValue("--schema-rev")
   if (schemaRev !== null) {
-    // Pinned Stalwart release: read the schema from a git revision, not the working tree.
     const repo = expandHome(argValue("--schema-repo") ?? "~/opensource/stalwart")
     const revision = `${schemaRev}:resources/schema/schema.json.gz`
     const ensured = stalwartRevisionEnsure(repo, schemaRev)
@@ -143,8 +129,6 @@ const schemasKeys = Object.keys(schema.schemas)
   .sort()
 const enumNames = Object.keys(schema.enums).sort()
 
-// Method objects: the x: entries with kind object/singleton. Views are not
-// method objects; they are recorded separately in registryViews.ts.
 const objectNames = Object.keys(schema.objects)
   .filter((key) => key.startsWith("x:"))
   .filter((key) => schema.objects[key]?.type === "object" || schema.objects[key]?.type === "singleton")
@@ -155,9 +139,6 @@ const viewNames = Object.keys(schema.objects)
   .filter((key) => schema.objects[key]?.type === "view")
   .sort()
 
-// Every `object`/`objectList`/`map`-value/`set`-class reference inside x:
-// fields must resolve to a generated type. Unknown targets would break
-// codegen, so fail loudly instead of emitting `any`.
 const generatedTypes = new Set<string>()
 for (const key of fieldsKeys) {
   generatedTypes.add(registryTypeName(key))
@@ -173,7 +154,6 @@ for (const name of enumNames) {
   generatedTypes.add(registryEnumName(name))
 }
 
-// Detect export-name collisions before writing anything.
 const seen = new Map<string, string>()
 function claim(exportName: string, origin: string): void {
   const prev = seen.get(exportName)
@@ -243,18 +223,6 @@ function mapValueTs(fromFile: string, value: SchemaPropertyType): string {
   throw new Error(`registryTypesGenerate: unsupported map value ${JSON.stringify(value)} in ${fromFile}`)
 }
 
-// Maps every distinct schema `type.type`/`format` deliberately:
-// - boolean -> boolean.
-// - every number format (duration in milliseconds, integer, unsignedInteger,
-//   size in bytes, float) -> number.
-// - every string format (string, emailAddress, uri, secret, secretText,
-//   ipAddress, ipNetwork, text, html, color) plus objectId (id string),
-//   blobId and utcDateTime (ISO-8601 string) -> string.
-// - enum -> RegistryEnum<Name> literal union.
-// - object -> referenced Registry type (single interface or @type union).
-// - objectList -> index-keyed JSON object on the wire ({"0": {...}}).
-// - set -> JSON object of `true` flags on the wire ({"value": true}).
-// - map -> JSON object keyed by keyClass.
 function propertyTs(fromFile: string, prop: SchemaProperty): string {
   const t = prop.type
   let base: string
@@ -307,7 +275,6 @@ function importLines(fromFile: string): string {
   return names.map((name) => `import type { ${name} } from "./${name}.js";`).join("\n")
 }
 
-// Entity + create-input interfaces for every x: fields entry.
 for (const key of fieldsKeys) {
   const fields = schema.fields[key]
   if (fields === undefined) {
@@ -332,7 +299,6 @@ for (const key of fieldsKeys) {
     const marker = hasDefault || prop.type.nullable === true ? "?" : ""
     const def =
       hasDefault && fields.defaults !== undefined ? `\n@default ${JSON.stringify(fields.defaults[propName])}` : ""
-    // Escape after combining: default JSON can itself contain `*/`.
     const doc = jsdocEscape(`${prop.description}${def}`).replaceAll("\n", "\n   * ")
     createLines.push(`  /** ${doc} */\n  ${propName}${marker}: ${ts};`)
   }
@@ -347,11 +313,6 @@ for (const key of fieldsKeys) {
   })
 }
 
-// Discriminated unions for every x: multiple schema. On the wire the variant
-// `@type` and the variant schema fields combine into one flat object
-// (serde internally-tagged `#[serde(tag = "@type")]`), e.g.
-// `{"@type": "User", ...user fields}`. Variants without a schemaName carry
-// only the discriminator.
 function unionMembers(key: string, kind: "entity" | "create"): { text: string; refs: string[] } {
   const entry = schema.schemas[key]
   if (entry === undefined || entry.type !== "multiple") {
@@ -392,8 +353,6 @@ for (const key of schemasKeys) {
   })
 }
 
-// String-literal unions for every enum. The RegistryEnum prefix keeps enum
-// names collision-free against Registry<Schema> entity names.
 for (const name of enumNames) {
   const values = schema.enums[name] ?? []
   const union = [...values]
@@ -407,7 +366,6 @@ for (const name of enumNames) {
   })
 }
 
-// Metadata: object types, per-object details, views, maps, schema info.
 const objectTypeUnion = objectNames.map((n) => JSON.stringify(n)).join(" | ")
 pending.push({
   name: "RegistryObjectType.ts",
@@ -440,8 +398,6 @@ pending.push({
   content: `${header}\n/** Filtered views over a parent method object (e.g. Account/User over Account). */\nexport const registryViews = {\n${viewLines.join("\n")}\n} as const;\n`,
 })
 
-// RegistryObjectMap: entity type per method object. Every get response carries
-// an `id` alongside the schema properties (singletons use id "singleton").
 const mapLines = objectNames.map((name) => {
   const entry = schema.schemas[`x:${name}`]
   const base =
@@ -475,8 +431,6 @@ pending.push({
   content: `${header}\n/** Provenance of the generated registry types. The schema file itself is AGPL and never copied into this repo. */\nexport const registrySchemaInfo = {\n  sha256: ${JSON.stringify(sha256)},\n  source: ${JSON.stringify(source)},\n  objectCount: ${objectNames.length},\n  viewCount: ${viewNames.length},\n} as const;\n`,
 })
 
-// Write, prune stale files, then format. Stale-file pruning keeps the output
-// directory exactly equal to a fresh generation (idempotency check).
 const { rm, mkdir, readdir } = await import("node:fs/promises")
 await mkdir(outDir, { recursive: true })
 const wanted = new Set(pending.map((f) => f.name))

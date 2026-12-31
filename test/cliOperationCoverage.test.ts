@@ -31,15 +31,11 @@ const excludedExports = new Set([
   "jmapSetErrorCheck",
   "jmapUpload",
   "jmapUrlTemplateFill",
-  // registry internals: helpers, not operations
   "registryMethodName",
   "registryObjectTypeSchema",
-  // transport helper (like jmapHttpRequest), not an operation
   "scimRequest",
   "visitorSchedulingRequest",
-  // response helper for visitorSchedulingRequest (adds `visitorError` to failed replies), not an operation
   "visitorSchedulingErrorTyped",
-  // constant catalogs (data, not operations)
   "actionTypes",
   "dkimSignatureAlgorithms",
   "sseEventsCollect",
@@ -49,7 +45,6 @@ const excludedExports = new Set([
 function isOperationExport(name: string): boolean {
   if (excludedExports.has(name)) return false
   if (name.endsWith("Schema")) return false
-  // accountId resolution helpers are library internals, not operations
   if (name.endsWith("AccountIdResolve") || name.startsWith("jmapAccountIdFor")) return false
   if (name.endsWith("Options")) return false
   if (name.endsWith("Result")) return false
@@ -96,7 +91,6 @@ function publicOperations(indexSource: string): readonly string[] {
   const exportPattern = /^export \{ ([A-Za-z0-9_]+) \} from "([^"]+)"/gm
   for (const match of indexSource.matchAll(exportPattern)) {
     const operation = match[1]
-    // Generated registry metadata (registryObjectTypes, registryViews, …) is data, not an operation.
     if (match[2]?.startsWith("./registry/generated/")) continue
     if (operation !== undefined && isOperationExport(operation)) operations.push(operation)
   }
@@ -111,8 +105,6 @@ describe("CLI operation coverage", () => {
     ])
     const commandSource = commandSources.map(({ source }) => source).join("\n")
     const operations = publicOperations(indexSource)
-    // An op counts as wired when a Commands module calls it (`op(`) or hands it to a
-    // route builder by reference (`getRoute("…", op)` / `[op, …]`).
     const missingOperations = operations.filter(
       (operation) => !new RegExp(`\\b${operation}\\s*\\(|[,(\\[]\\s*${operation}\\s*[,)\\]]`).test(commandSource),
     )

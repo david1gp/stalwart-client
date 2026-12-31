@@ -8,14 +8,6 @@ import {
   visitorBookingRescheduleOptionsSchema,
 } from "./visitorBookingRescheduleOptionsSchema.js"
 
-/**
- * `POST /api/booking/reschedule` — move a booking to the slot held by `hold` (`crates/scheduling/src/booking/change.rs`).
- * Replies with the managed booking (`ManageResponse`). Anonymous; authorised by `token` (manage) and the reschedule
- * `hold`. `pow` is the **`book`** proof-of-work (`PowAction::Book`), not the `hold` one. Subject to the page's `changes`
- * policy (`allowReschedule`, `changeCutoff`). `taken` (409) when the held slot is no longer free; `expired` (410) when
- * the hold has lapsed; `invalid` (400, field `reason`) when the reason is too long; `notAvailable` (404) for a hold that
- * is not a reschedule hold of this booking.
- */
 export async function visitorBookingReschedule(
   options: VisitorBookingRescheduleOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingManageResponse> {

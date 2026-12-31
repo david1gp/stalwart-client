@@ -7,7 +7,6 @@ import {
   oauthProtectedResourceOptionsSchema,
 } from "./oauthProtectedResourceOptionsSchema.js"
 
-/** Fetch the OAuth protected resource metadata (anonymous, safe). */
 export async function oauthProtectedResource(
   options: OauthProtectedResourceOptions,
 ): PromiseResult<OAuthResourceMetadata> {

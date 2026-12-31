@@ -5,9 +5,6 @@ import type { RegistryAccountSettings } from "../generated/RegistryAccountSettin
 import { registryGet } from "../registryGet.js"
 import { type AccountSettingsGetOptions, accountSettingsGetOptionsSchema } from "./accountSettingsGetOptionsSchema.js"
 
-/**
- * `x:AccountSettings/get` — fetch the singleton AccountSettings object.
- */
 export async function accountSettingsGet(
   options: AccountSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAccountSettings & { id: string }>> {

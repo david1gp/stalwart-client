@@ -1,9 +1,3 @@
-/**
- * OpenID Connect discovery document (`GET /.well-known/openid-configuration`,
- * also returned by `GET /api/discover/{email}` for local domains).
- *
- * Field set from `OpenIdMetadata` in `crates/http/src/auth/oauth/openid.rs`.
- */
 export interface OidcDiscoveryDocument {
   issuer: string
   authorization_endpoint: string

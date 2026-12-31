@@ -8,11 +8,6 @@ import {
   visitorBookingSlotsOptionsSchema,
 } from "./visitorBookingSlotsOptionsSchema.js"
 
-/**
- * `POST /api/booking/slots` — the bookable start times of a page between `from` and `to` (Unix seconds) for a
- * `duration` in seconds (`crates/scheduling/src/booking/slots.rs`). `resource` selects a bookable resource index.
- * Anonymous; `bearer` is optional. Rate-limited.
- */
 export async function visitorBookingSlots(
   options: VisitorBookingSlotsOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingSlotsResponse> {

@@ -8,9 +8,6 @@ import {
   mtaOutboundThrottleGetOptionsSchema,
 } from "./mtaOutboundThrottleGetOptionsSchema.js"
 
-/**
- * `x:MtaOutboundThrottle/get` — fetch outbound rate limit rule for message delivery by id (all of them when `ids` is omitted).
- */
 export async function mtaOutboundThrottleGet(
   options: MtaOutboundThrottleGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaOutboundThrottle"]>> {

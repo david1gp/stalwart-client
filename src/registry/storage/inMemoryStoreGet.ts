@@ -5,11 +5,6 @@ import type { RegistryInMemoryStore } from "../generated/RegistryInMemoryStore.j
 import { registryGet } from "../registryGet.js"
 import { type InMemoryStoreGetOptions, inMemoryStoreGetOptionsSchema } from "./inMemoryStoreGetOptionsSchema.js"
 
-/**
- * `x:InMemoryStore/get` — fetch the in-memory cache/lookup store singleton
- * (`Default`, `Sharded`, `Redis`, `RedisCluster` or `RedisSentinel`).
- * Read-only in practice: repointing the store breaks the server.
- */
 export async function inMemoryStoreGet(
   options: InMemoryStoreGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryInMemoryStore>> {

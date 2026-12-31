@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type BlockedIpQueryOptions, blockedIpQueryOptionsSchema } from "./blockedIpQueryOptionsSchema.js"
 
-/**
- * `x:BlockedIp/query` — list blocked IP entry ids with an optional
- * flat AND filter (e.g. `{ address: "198.51.100.7" }`).
- */
 export async function blockedIpQuery(options: BlockedIpQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "blockedIpQuery"
   const parsed = a.safeParse(blockedIpQueryOptionsSchema, options)

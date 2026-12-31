@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type MtaRouteQueryOptions, mtaRouteQueryOptionsSchema } from "./mtaRouteQueryOptionsSchema.js"
 
-/**
- * `x:MtaRoute/query` — list routing rule for outbound message delivery ids with an optional filter/sort/page.
- */
 export async function mtaRouteQuery(options: MtaRouteQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mtaRouteQuery"
   const parsed = a.safeParse(mtaRouteQueryOptionsSchema, options)

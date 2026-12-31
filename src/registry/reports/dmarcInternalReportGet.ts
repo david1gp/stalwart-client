@@ -8,12 +8,6 @@ import {
   dmarcInternalReportGetOptionsSchema,
 } from "./dmarcInternalReportGetOptionsSchema.js"
 
-/**
- * `x:DmarcInternalReport/get` — fetch outbound DMARC aggregate reports pending delivery.
- * Internal reports cannot be created ("Reports cannot be created"); update only
- * accepts a future `deliverAt` to reschedule delivery
- * (`crates/jmap/src/registry/mapping/report.rs:36-37,42-102`).
- */
 export async function dmarcInternalReportGet(
   options: DmarcInternalReportGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryDmarcInternalReport>> {

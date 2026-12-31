@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OidcDiscoveryDocument } from "./OidcDiscoveryDocument.js"
 import { type OidcMetadataOptions, oidcMetadataOptionsSchema } from "./oidcMetadataOptionsSchema.js"
 
-/** Fetch the OpenID Connect discovery document (anonymous, safe). */
 export async function oidcMetadata(options: OidcMetadataOptions): PromiseResult<OidcDiscoveryDocument> {
   const op = "oidcMetadata"
   const parsed = a.safeParse(oidcMetadataOptionsSchema, options)

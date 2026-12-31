@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type TracingStoreSetOptions, tracingStoreSetOptionsSchema } from "./tracingStoreSetOptionsSchema.js"
 
-/**
- * `x:TracingStore/set` — update the tracing storage backend singleton
- * (under the `"singleton"` id). Dangerous: repointing the store breaks the
- * server — mock-tested only, never run against a live instance.
- */
 export async function tracingStoreSet(
   options: TracingStoreSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

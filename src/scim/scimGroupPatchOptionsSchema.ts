@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/** `PATCH /scim/v2/Groups/{id}` arguments — RFC 7644 §3.5.2 operations. */
 export const scimGroupPatchOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   id: a.pipe(a.string(), a.minLength(1)),

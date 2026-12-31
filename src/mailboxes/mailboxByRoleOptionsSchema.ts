@@ -4,7 +4,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 export const mailboxByRoleOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),
-  /** Special-use role, e.g. `inbox`, `sent`, `drafts`, `trash` or `junk`. */
   role: a.string(),
 })
 

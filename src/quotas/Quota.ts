@@ -1,7 +1,3 @@
-/**
- * A `Quota` object (RFC 8620 §7; properties in
- * `crates/jmap-proto/src/object/quota.rs`).
- */
 export type Quota = {
   id: string
   resourceType?: string

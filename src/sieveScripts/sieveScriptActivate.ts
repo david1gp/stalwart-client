@@ -10,10 +10,6 @@ import {
   sieveScriptActivateOptionsSchema,
 } from "./sieveScriptActivateOptionsSchema.js"
 
-/**
- * Activate a Sieve script via `SieveScript/set` with `onSuccessActivateScript`
- * and no other changes (`crates/jmap/src/sieve/set.rs:353-388`).
- */
 export async function sieveScriptActivate(
   options: SieveScriptActivateOptions,
 ): PromiseResult<JmapSetResponse<SieveScript>> {

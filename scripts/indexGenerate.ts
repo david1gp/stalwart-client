@@ -1,14 +1,3 @@
-/**
- * `scripts/indexGenerate.ts` — regenerate `src/index.ts`.
- *
- * Scans src TS files (excluding src/cli, cli folders, src/cli.ts,
- * src/index.ts) and emits one export line per exported symbol,
- * `export type { X } from "./path.js"` line per exported symbol, grouped by
- * directory and sorted deterministically.
- *
- * Parallel agents MUST run `bun run index:generate` after adding files —
- * never edit `src/index.ts` by hand.
- */
 import { readdir } from "node:fs/promises"
 import { join, relative } from "node:path"
 

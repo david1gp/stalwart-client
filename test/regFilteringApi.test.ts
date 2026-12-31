@@ -74,7 +74,6 @@ import { jmapTestSessionCreate } from "./jmapTestSession.js"
 const config = stalwartClientConfig({ baseUrl: "https://mail.example.com", username: "admin", password: "pw" })
 if (!config.success) throw new Error("fixture config invalid")
 
-/** Mock one JMAP method response and record every request body. */
 function mockMethod(method: string, payload: Record<string, unknown>) {
   const sent: { using: string[]; methodCalls: [string, Record<string, unknown>, string][] }[] = []
   const mock = fetchMockCreate((request) => {
@@ -1220,7 +1219,6 @@ describe("reg-filtering spam training sample special mapping", () => {
       limit: 10,
     })
     expect(r.success).toBe(true)
-    // isSpam is dropped: the server answers unsupportedFilter for anything but accountId
     expect(m.sent[0]?.methodCalls[0]).toEqual([
       "x:SpamTrainingSample/query",
       { filter: { accountId: "a1" }, limit: 10 },

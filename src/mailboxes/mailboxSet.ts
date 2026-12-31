@@ -9,12 +9,6 @@ import { type MailboxSetOptions, mailboxSetOptionsSchema } from "./mailboxSetOpt
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/**
- * `Mailbox/set` — create, update and/or destroy mailboxes.
- * `onDestroyRemoveEmails` is the Stalwart extra
- * (`crates/jmap-proto/src/object/mailbox.rs:191`). Any `not*` entry makes the
- * whole call a ResultErr via `jmapSetErrorCheck`.
- */
 export async function mailboxSet(options: MailboxSetOptions): PromiseResult<JmapSetResponse<Mailbox>> {
   const op = "mailboxSet"
   const parsed = a.safeParse(mailboxSetOptionsSchema, options)

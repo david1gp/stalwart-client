@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SieveUserScriptSetOptions, sieveUserScriptSetOptionsSchema } from "./sieveUserScriptSetOptionsSchema.js"
 
-/**
- * `x:SieveUserScript/set` — Defines a global Sieve script available for user imports. Contents are compiled on set; failures surface as invalidProperties on contents. Source: crates/jmap/src/registry/mapping/sieve.rs.
- */
 export async function sieveUserScriptSet(
   options: SieveUserScriptSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -3,10 +3,6 @@ import { createResultError, type PromiseResult } from "#result"
 import { actionRun } from "./actionRun.js"
 import { type ActionUpdateAppsOptions, actionUpdateAppsOptionsSchema } from "./actionUpdateAppsOptionsSchema.js"
 
-/**
- * Run the `UpdateApps` management action. Downloads application updates
- * from the internet; never run in tests.
- */
 export async function actionUpdateApps(options: ActionUpdateAppsOptions): PromiseResult<string> {
   const op = "actionUpdateApps"
   const parsed = a.safeParse(actionUpdateAppsOptionsSchema, options)

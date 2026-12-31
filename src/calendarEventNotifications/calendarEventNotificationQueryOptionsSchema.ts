@@ -1,11 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * `CalendarEventNotification/query` arguments. Filter keys
- * (`after`/`before`/`type`/`calendarEventIds`) and the `created` comparator
- * per `crates/jmap-proto/src/object/calendar_event_notification.rs:231-245`.
- */
 export const calendarEventNotificationQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

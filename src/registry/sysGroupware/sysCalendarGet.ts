@@ -5,11 +5,6 @@ import type { RegistryCalendar } from "../generated/RegistryCalendar.js"
 import { registryGet } from "../registryGet.js"
 import { type SysCalendarGetOptions, sysCalendarGetOptionsSchema } from "./sysCalendarGetOptionsSchema.js"
 
-/**
- * `x:Calendar/get` — read the calendar server settings singleton
- * (iCalendar limits, default names). Prefixed with `sys` because
- * `calendarGet` is the standard JMAP `Calendar/get` op.
- */
 export async function sysCalendarGet(
   options: SysCalendarGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryCalendar & { id: string }>> {

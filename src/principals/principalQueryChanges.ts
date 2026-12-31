@@ -9,7 +9,6 @@ import {
   principalQueryChangesOptionsSchema,
 } from "./principalQueryChangesOptionsSchema.js"
 
-/** `Principal/queryChanges` — changes to a previous `Principal/query` result. */
 export async function principalQueryChanges(
   options: PrincipalQueryChangesOptions,
 ): PromiseResult<JmapQueryChangesResponse> {

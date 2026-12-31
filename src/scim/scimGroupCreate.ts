@@ -4,14 +4,6 @@ import type { ScimGroup } from "./ScimGroup.js"
 import { type ScimGroupCreateOptions, scimGroupCreateOptionsSchema } from "./scimGroupCreateOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
-/**
- * `POST /scim/v2/Groups` — create a group (answers `201` with the new
- * resource; `crates/scim/src/groups/set.rs:54`).
- *
- * Needs `SysAccountCreate` on the token and the `allowScimProvisioning` flag
- * on the target domain (`crates/scim/src/groups/set.rs:248`), otherwise the
- * server answers a `403` SCIM error.
- */
 export async function scimGroupCreate(options: ScimGroupCreateOptions): PromiseResult<ScimGroup> {
   const op = "scimGroupCreate"
   const parsed = a.safeParse(scimGroupCreateOptionsSchema, options)

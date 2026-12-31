@@ -10,7 +10,6 @@ import {
   shareNotificationGetOptionsSchema,
 } from "./shareNotificationGetOptionsSchema.js"
 
-/** `ShareNotification/get` — fetch share notifications by id. */
 export async function shareNotificationGet(
   options: ShareNotificationGetOptions,
 ): PromiseResult<JmapGetResponse<ShareNotification>> {

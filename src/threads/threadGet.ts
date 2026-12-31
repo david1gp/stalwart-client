@@ -9,7 +9,6 @@ import { type ThreadGetOptions, threadGetOptionsSchema } from "./threadGetOption
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Thread/get` — fetch threads by id (omit `ids` to fetch all). */
 export async function threadGet(options: ThreadGetOptions): PromiseResult<JmapGetResponse<Thread>> {
   const op = "threadGet"
   const parsed = a.safeParse(threadGetOptionsSchema, options)

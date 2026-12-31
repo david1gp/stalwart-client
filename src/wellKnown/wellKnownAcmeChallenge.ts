@@ -6,17 +6,11 @@ import {
   wellKnownAcmeChallengeOptionsSchema,
 } from "./wellKnownAcmeChallengeOptionsSchema.js"
 
-/** ACME HTTP-01 challenge proof: the token plus the server's key-authorization text. */
 export interface WellKnownAcmeChallenge {
   token: string
   proof: string
 }
 
-/**
- * `GET /.well-known/acme-challenge/{token}` — the ACME HTTP-01 challenge proof
- * (`crates/http/src/request.rs:325`; the arm only exists when ACME HTTP
- * providers are configured, otherwise the path 404s). Anonymous.
- */
 export async function wellKnownAcmeChallenge(
   options: WellKnownAcmeChallengeOptions,
 ): PromiseResult<WellKnownAcmeChallenge> {

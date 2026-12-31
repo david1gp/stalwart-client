@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ArchivedItemSetOptions, archivedItemSetOptionsSchema } from "./archivedItemSetOptionsSchema.js"
 
-/**
- * `x:ArchivedItem/set` — request restore with `status: "requestRestore"`,
- * change retention with `archivedUntil`, or destroy items. Enterprise-only.
- * Create always fails; any non-empty `notUpdated`/`notDestroyed` entry makes
- * the whole call a ResultErr carrying the full SetResponse in `errorData`.
- */
 export async function archivedItemSet(
   options: ArchivedItemSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

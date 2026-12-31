@@ -5,11 +5,6 @@ import type { RegistryMetrics } from "../generated/RegistryMetrics.js"
 import { registryGet } from "../registryGet.js"
 import { type MetricsGetOptions, metricsGetOptionsSchema } from "./metricsGetOptionsSchema.js"
 
-/**
- * `x:Metrics/get` — fetch the metrics collection singleton
- * (OpenTelemetry + Prometheus export config). The `x:Metrics/CollectorOtel`
- * and `x:Metrics/CollectorPrometheus` views ride on this object.
- */
 export async function metricsGet(options: MetricsGetOptions): PromiseResult<JmapGetResponse<RegistryMetrics>> {
   const op = "metricsGet"
   const parsed = a.safeParse(metricsGetOptionsSchema, options)

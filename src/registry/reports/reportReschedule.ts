@@ -5,13 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ReportRescheduleOptions, reportRescheduleOptionsSchema } from "./reportRescheduleOptionsSchema.js"
 
-/**
- * Reschedule an outbound (internal) report by setting a future `deliverAt`.
- * The only update internal reports accept: any other patched property fails
- * with `invalidProperties`, a past timestamp fails with `invalidPatch`, and a
- * missing `deliverAt` fails as well
- * (`crates/jmap/src/registry/mapping/report.rs:42-102`).
- */
 export async function reportReschedule(
   options: ReportRescheduleOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

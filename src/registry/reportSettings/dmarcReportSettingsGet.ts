@@ -8,9 +8,6 @@ import {
   dmarcReportSettingsGetOptionsSchema,
 } from "./dmarcReportSettingsGetOptionsSchema.js"
 
-/**
- * `x:DmarcReportSettings/get` — Configures DMARC aggregate and failure report generation.
- */
 export async function dmarcReportSettingsGet(
   options: DmarcReportSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryDmarcReportSettings>> {

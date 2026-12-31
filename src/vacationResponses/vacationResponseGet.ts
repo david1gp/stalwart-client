@@ -12,7 +12,6 @@ import {
 
 const capability = "urn:ietf:params:jmap:vacationresponse"
 
-/** `VacationResponse/get` — fetch vacation responses (usually the singleton `vacationResponse/0`). */
 export async function vacationResponseGet(
   options: VacationResponseGetOptions,
 ): PromiseResult<JmapGetResponse<VacationResponse>> {

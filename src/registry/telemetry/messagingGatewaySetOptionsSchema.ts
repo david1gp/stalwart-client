@@ -3,10 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 const setPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `x:MessagingGateway/set` options. `create` entries use `RegistryMessagingGatewayCreate`;
- * `update` is a JMAP PatchObject per id.
- */
 export const messagingGatewaySetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), setPatchSchema)),

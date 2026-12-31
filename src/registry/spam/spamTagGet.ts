@@ -5,9 +5,6 @@ import type { RegistrySpamTag } from "../generated/RegistrySpamTag.js"
 import { registryGet } from "../registryGet.js"
 import { type SpamTagGetOptions, spamTagGetOptionsSchema } from "./spamTagGetOptionsSchema.js"
 
-/**
- * `x:SpamTag/get` — Defines a score or action assigned to a spam classification tag.
- */
 export async function spamTagGet(options: SpamTagGetOptions): PromiseResult<JmapGetResponse<RegistrySpamTag>> {
   const op = "spamTagGet"
   const parsed = a.safeParse(spamTagGetOptionsSchema, options)

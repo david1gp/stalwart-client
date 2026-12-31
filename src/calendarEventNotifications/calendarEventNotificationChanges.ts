@@ -9,7 +9,6 @@ import {
   calendarEventNotificationChangesOptionsSchema,
 } from "./calendarEventNotificationChangesOptionsSchema.js"
 
-/** `CalendarEventNotification/changes` — created/updated/destroyed notification ids since a state. */
 export async function calendarEventNotificationChanges(
   options: CalendarEventNotificationChangesOptions,
 ): PromiseResult<JmapChangesResponse> {

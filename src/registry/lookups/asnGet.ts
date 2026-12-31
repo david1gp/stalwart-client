@@ -5,9 +5,6 @@ import type { RegistryAsn } from "../generated/RegistryAsn.js"
 import { registryGet } from "../registryGet.js"
 import { type AsnGetOptions, asnGetOptionsSchema } from "./asnGetOptionsSchema.js"
 
-/**
- * `x:Asn/get` — Configures ASN and geolocation data sources for IP address lookups.
- */
 export async function asnGet(options: AsnGetOptions): PromiseResult<JmapGetResponse<RegistryAsn>> {
   const op = "asnGet"
   const parsed = a.safeParse(asnGetOptionsSchema, options)

@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type TaskSetOptions, taskSetOptionsSchema } from "./taskSetOptionsSchema.js"
 
-/**
- * `x:Task/set` — create, update and/or destroy background tasks
- * (`crates/jmap/src/registry/mapping/task.rs`). Any
- * `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr
- * via `jmapSetErrorCheck`.
- */
 export async function taskSet(options: TaskSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "taskSet"
   const parsed = a.safeParse(taskSetOptionsSchema, options)

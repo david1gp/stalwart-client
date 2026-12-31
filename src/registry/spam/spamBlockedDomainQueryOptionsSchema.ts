@@ -2,11 +2,6 @@ import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 import { registryFilterSchema } from "../registryFilterSchema.js"
 
-/**
- * Options for `spamBlockedDomainQuery` — a `MemoryLookupKey` query pre-filtered to the
- * `blocked-domains` namespace (`resources/schema/schema.json.gz` `x:MemoryLookupKey/SpamBlockedDomain`
- * `filtersStatic`). Extra `filter` fields are merged; `namespace` is forced to `blocked-domains`.
- */
 export const spamBlockedDomainQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   filter: a.optional(registryFilterSchema),

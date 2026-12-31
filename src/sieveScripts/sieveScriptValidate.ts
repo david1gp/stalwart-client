@@ -7,20 +7,11 @@ import {
   sieveScriptValidateOptionsSchema,
 } from "./sieveScriptValidateOptionsSchema.js"
 
-/** `SieveScript/validate` response: `error` is null when the script compiles. */
 export type SieveScriptValidateResult = {
   accountId: string | number
   error?: { type: string; description?: string } | null
 }
 
-/**
- * `SieveScript/validate` — compile-check a script stored in `blobId`
- * without changing state (`crates/jmap/src/sieve/validate.rs:24-46`). Success
- * carries the envelope; inspect `error` (null means valid). A non-null error
- * is a set error: `invalidSieve` with the compiler message in `description`,
- * or `blobNotFound` for a missing/invalid `blobId`
- * (`crates/jmap-proto/src/error/set.rs:86,110`).
- */
 export async function sieveScriptValidate(
   options: SieveScriptValidateOptions,
 ): PromiseResult<SieveScriptValidateResult> {

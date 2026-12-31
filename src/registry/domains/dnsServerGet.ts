@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type DnsServerGetOptions, dnsServerGetOptionsSchema } from "./dnsServerGetOptionsSchema.js"
 
-/**
- * `x:DnsServer/get` — fetch DNS server for automatic record management by id (all of them when `ids` is omitted).
- */
 export async function dnsServerGet(
   options: DnsServerGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["DnsServer"]>> {

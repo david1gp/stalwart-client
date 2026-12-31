@@ -8,10 +8,6 @@ import type { ContactCard } from "./ContactCard.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import { type ContactCardSetOptions, contactCardSetOptionsSchema } from "./contactCardSetOptionsSchema.js"
 
-/**
- * `ContactCard/set` — create, update and/or destroy JSContact cards (RFC 9553;
- * stored as vCard, `crates/jmap/src/contact/set.rs:175-176`).
- */
 export async function contactCardSet(options: ContactCardSetOptions): PromiseResult<JmapSetResponse<ContactCard>> {
   const op = "contactCardSet"
   const parsed = a.safeParse(contactCardSetOptionsSchema, options)

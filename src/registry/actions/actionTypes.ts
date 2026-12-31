@@ -1,4 +1,3 @@
-/** Every `x:Action` `@type` the server accepts (`crates/jmap/src/registry/mapping/action.rs`). */
 export const actionTypes = [
   "ReloadSettings",
   "ReloadTlsCertificates",

@@ -9,7 +9,6 @@ import {
   participantIdentityChangesOptionsSchema,
 } from "./participantIdentityChangesOptionsSchema.js"
 
-/** `ParticipantIdentity/changes` — created/updated/destroyed identity ids since a state. */
 export async function participantIdentityChanges(
   options: ParticipantIdentityChangesOptions,
 ): PromiseResult<JmapChangesResponse> {

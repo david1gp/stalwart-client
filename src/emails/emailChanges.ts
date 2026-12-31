@@ -8,7 +8,6 @@ import { type EmailChangesOptions, emailChangesOptionsSchema } from "./emailChan
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Email/changes` — created/updated/destroyed email ids since `sinceState`. */
 export async function emailChanges(options: EmailChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "emailChanges"
   const parsed = a.safeParse(emailChangesOptionsSchema, options)

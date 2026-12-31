@@ -5,9 +5,6 @@ import type { RegistryAccountPassword } from "../generated/RegistryAccountPasswo
 import { registryGet } from "../registryGet.js"
 import { type AccountPasswordGetOptions, accountPasswordGetOptionsSchema } from "./accountPasswordGetOptionsSchema.js"
 
-/**
- * `x:AccountPassword/get` — fetch the singleton AccountPassword object.
- */
 export async function accountPasswordGet(
   options: AccountPasswordGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAccountPassword & { id: string }>> {

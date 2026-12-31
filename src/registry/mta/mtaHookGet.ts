@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaHookGetOptions, mtaHookGetOptionsSchema } from "./mtaHookGetOptionsSchema.js"
 
-/**
- * `x:MtaHook/get` — fetch MTA hook endpoint for message processing by id (all of them when `ids` is omitted).
- */
 export async function mtaHookGet(
   options: MtaHookGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaHook"]>> {

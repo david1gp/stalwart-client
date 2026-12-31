@@ -6,7 +6,6 @@ import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { type PrincipalChangesOptions, principalChangesOptionsSchema } from "./principalChangesOptionsSchema.js"
 
-/** `Principal/changes` — created/updated/destroyed principal ids since a state. */
 export async function principalChanges(options: PrincipalChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "principalChanges"
   const parsed = a.safeParse(principalChangesOptionsSchema, options)

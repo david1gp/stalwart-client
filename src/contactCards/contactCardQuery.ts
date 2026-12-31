@@ -6,7 +6,6 @@ import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import { type ContactCardQueryOptions, contactCardQueryOptionsSchema } from "./contactCardQueryOptionsSchema.js"
 
-/** `ContactCard/query` — list contact card ids. */
 export async function contactCardQuery(options: ContactCardQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "contactCardQuery"
   const parsed = a.safeParse(contactCardQueryOptionsSchema, options)

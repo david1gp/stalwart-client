@@ -3,13 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { domainGet } from "./domainGet.js"
 import { type DomainZoneFileOptions, domainZoneFileOptionsSchema } from "./domainZoneFileOptionsSchema.js"
 
-/**
- * Read the `dnsZoneFile` property of an `x:Domain` — the `x:Domain/DomainZone`
- * view. Views are schema-only groupings with no separate wire methods (see
- * `resources/schema/schema.json.gz`: the view object is just
- * `{type: "view", objectName: "x:Domain"}`), so this is an `x:Domain/get`
- * with `properties: ["dnsZoneFile"]`.
- */
 export async function domainZoneFile(options: DomainZoneFileOptions): PromiseResult<string> {
   const op = "domainZoneFile"
   const parsed = a.safeParse(domainZoneFileOptionsSchema, options)

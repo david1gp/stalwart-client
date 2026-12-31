@@ -7,7 +7,6 @@ import {
   wellKnownUserAgentConfigOptionsSchema,
 } from "./wellKnownUserAgentConfigOptionsSchema.js"
 
-/** Parsed PACC document plus the raw JSON text. */
 export interface WellKnownUserAgentConfig {
   config: UserAgentConfig
   raw: string
@@ -19,11 +18,6 @@ const userAgentConfigSchema = a.object({
   info: a.optional(a.record(a.string(), a.unknown())),
 })
 
-/**
- * `GET /.well-known/user-agent-configuration.json` — the per-`Host` provider
- * auto-configuration document (PACC draft, `crates/http/src/request.rs:350`).
- * Returns the typed parsed document and the raw text.
- */
 export async function wellKnownUserAgentConfig(
   options: WellKnownUserAgentConfigOptions,
 ): PromiseResult<WellKnownUserAgentConfig> {

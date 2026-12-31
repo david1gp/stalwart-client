@@ -8,9 +8,6 @@ import {
   memoryLookupKeyValueGetOptionsSchema,
 } from "./memoryLookupKeyValueGetOptionsSchema.js"
 
-/**
- * `x:MemoryLookupKeyValue/get` — Defines an in-memory lookup key-value pair.
- */
 export async function memoryLookupKeyValueGet(
   options: MemoryLookupKeyValueGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMemoryLookupKeyValue>> {

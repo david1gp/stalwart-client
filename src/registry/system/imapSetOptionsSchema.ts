@@ -3,7 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 export const imapSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
-  /** Patch applied to the singleton (`update: {"singleton": patch}`). Durations are ms numbers, not strings. */
   patch: a.record(a.string(), a.unknown()),
   accountId: a.optional(a.string()),
 })

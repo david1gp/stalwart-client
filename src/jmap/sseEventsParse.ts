@@ -1,11 +1,5 @@
 import type { SseEvent } from "./sseEvent.js"
 
-/**
- * Parse a `text/event-stream` body into an async iterable of events.
- * Handles `event:` / `data:` / `id:` fields, multi-line data, comments (`:`),
- * and `\r\n` / `\n` line endings. Used by JMAP EventSource and the
- * `/api/live/*` telemetry streams.
- */
 export async function* sseEventsParse(stream: ReadableStream<Uint8Array>): AsyncIterable<SseEvent> {
   const reader = stream.getReader()
   const decoder = new TextDecoder()

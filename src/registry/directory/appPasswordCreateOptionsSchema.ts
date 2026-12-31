@@ -3,7 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 export const appPasswordCreateOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
-  /** Owning account id. Omit for the authenticated user's own account (server fills in the caller). */
   accountId: a.optional(a.string()),
   description: a.optional(a.string()),
   expiresAt: a.optional(a.nullable(a.string())),

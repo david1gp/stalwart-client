@@ -8,10 +8,6 @@ import {
   indexQueueStatusGetOptionsSchema,
 } from "./indexQueueStatusGetOptionsSchema.js"
 
-/**
- * `x:IndexQueueStatus/get` — fetch search index queue states by id
- * (per-index, per-partition queued updates/deletions and status).
- */
 export async function indexQueueStatusGet(
   options: IndexQueueStatusGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryIndexQueueStatus>> {

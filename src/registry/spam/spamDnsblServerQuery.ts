@@ -7,9 +7,6 @@ import {
   spamDnsblServerQueryOptionsSchema,
 } from "./spamDnsblServerQueryOptionsSchema.js"
 
-/**
- * `x:SpamDnsblServer/query` — Defines a DNSBL server used for spam filtering lookups.
- */
 export async function spamDnsblServerQuery(options: SpamDnsblServerQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "spamDnsblServerQuery"
   const parsed = a.safeParse(spamDnsblServerQueryOptionsSchema, options)

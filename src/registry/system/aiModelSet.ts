@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AiModelSetOptions, aiModelSetOptionsSchema } from "./aiModelSetOptionsSchema.js"
 
-/**
- * `x:AiModel/set` — create, update and/or destroy AI model endpoints.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr
- * via `jmapSetErrorCheck`.
- */
 export async function aiModelSet(options: AiModelSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "aiModelSet"
   const parsed = a.safeParse(aiModelSetOptionsSchema, options)

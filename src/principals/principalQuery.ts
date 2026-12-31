@@ -6,7 +6,6 @@ import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { type PrincipalQueryOptions, principalQueryOptionsSchema } from "./principalQueryOptionsSchema.js"
 
-/** `Principal/query` — list principal ids matching a filter. */
 export async function principalQuery(options: PrincipalQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "principalQuery"
   const parsed = a.safeParse(principalQueryOptionsSchema, options)

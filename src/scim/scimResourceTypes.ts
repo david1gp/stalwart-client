@@ -5,12 +5,6 @@ import type { ScimResourceType } from "./ScimResourceType.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimResourceTypesOptions, scimResourceTypesOptionsSchema } from "./scimResourceTypesOptionsSchema.js"
 
-/**
- * `GET /scim/v2/ResourceTypes[/{name}]` — describe the `User` and `Group`
- * resource types (`crates/scim/src/discovery.rs:40`). Without `name` answers
- * a two-entry `ListResponse`; with `name` (`User` or `Group`) answers the
- * single definition.
- */
 export async function scimResourceTypes(
   options: ScimResourceTypesOptions,
 ): PromiseResult<ScimListResponse<ScimResourceType> | ScimResourceType> {

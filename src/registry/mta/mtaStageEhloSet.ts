@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaStageEhloSetOptions, mtaStageEhloSetOptionsSchema } from "./mtaStageEhloSetOptionsSchema.js"
 
-/**
- * `x:MtaStageEhlo/set` — create, update and/or destroy EHLO command requirements and validation.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaStageEhloSet(
   options: MtaStageEhloSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -9,7 +9,6 @@ import { type MailboxGetOptions, mailboxGetOptionsSchema } from "./mailboxGetOpt
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Mailbox/get` — fetch mailboxes by id (omit `ids` to fetch all). */
 export async function mailboxGet(options: MailboxGetOptions): PromiseResult<JmapGetResponse<Mailbox>> {
   const op = "mailboxGet"
   const parsed = a.safeParse(mailboxGetOptionsSchema, options)

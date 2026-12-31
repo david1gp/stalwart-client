@@ -6,10 +6,6 @@ import {
 } from "./actionPauseMtaQueueOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
 
-/**
- * Run the `PauseMtaQueue` management action. Pauses queue processing;
- * never run in tests (it stalls delivery for every other agent).
- */
 export async function actionPauseMtaQueue(options: ActionPauseMtaQueueOptions): PromiseResult<string> {
   const op = "actionPauseMtaQueue"
   const parsed = a.safeParse(actionPauseMtaQueueOptionsSchema, options)

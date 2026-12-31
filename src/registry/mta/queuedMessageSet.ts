@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type QueuedMessageSetOptions, queuedMessageSetOptionsSchema } from "./queuedMessageSetOptionsSchema.js"
 
-/**
- * `x:QueuedMessage/set` — create, update and/or destroy queued email message pending delivery.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function queuedMessageSet(
   options: QueuedMessageSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

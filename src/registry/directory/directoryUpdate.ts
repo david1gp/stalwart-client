@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DirectoryUpdateOptions, directoryUpdateOptionsSchema } from "./directoryUpdateOptionsSchema.js"
 
-/**
- * `x:Directory/set` update — update one directory Directory entry by id.
- */
 export async function directoryUpdate(
   options: DirectoryUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

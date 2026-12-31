@@ -8,7 +8,6 @@ import { type ThreadChangesOptions, threadChangesOptionsSchema } from "./threadC
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Thread/changes` — created/updated/destroyed thread ids since `sinceState`. */
 export async function threadChanges(options: ThreadChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "threadChanges"
   const parsed = a.safeParse(threadChangesOptionsSchema, options)

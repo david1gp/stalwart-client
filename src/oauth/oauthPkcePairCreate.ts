@@ -6,13 +6,6 @@ import {
   oauthPkcePairCreateOptionsSchema,
 } from "./oauthPkcePairCreateOptionsSchema.js"
 
-/**
- * Generate a PKCE verifier/challenge pair (RFC 7636, `S256`).
- *
- * Pure local helper via WebCrypto: the verifier uses the server-accepted
- * alphabet and the challenge is `BASE64URL(SHA-256(verifier))` without
- * padding (`verify_pkce` in `crates/http/src/auth/oauth/token.rs`).
- */
 export async function oauthPkcePairCreate(options?: OauthPkcePairCreateOptions): PromiseResult<OAuthPkcePair> {
   const op = "oauthPkcePairCreate"
   const parsed = a.safeParse(oauthPkcePairCreateOptionsSchema, options ?? {})

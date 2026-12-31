@@ -10,10 +10,6 @@ import { type EmailSubmissionSetOptions, emailSubmissionSetOptionsSchema } from 
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/**
- * `EmailSubmission/set` — submit emails for sending (`crates/jmap-proto/src/object/email_submission.rs:260`).
- * Any `not*` entry makes the whole call a ResultErr via `jmapSetErrorCheck`.
- */
 export async function emailSubmissionSet(
   options: EmailSubmissionSetOptions,
 ): PromiseResult<JmapSetResponse<EmailSubmission>> {

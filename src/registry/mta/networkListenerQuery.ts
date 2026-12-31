@@ -7,9 +7,6 @@ import {
   networkListenerQueryOptionsSchema,
 } from "./networkListenerQueryOptionsSchema.js"
 
-/**
- * `x:NetworkListener/query` — list network listener for accepting incoming connections ids with an optional filter/sort/page.
- */
 export async function networkListenerQuery(options: NetworkListenerQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "networkListenerQuery"
   const parsed = a.safeParse(networkListenerQueryOptionsSchema, options)

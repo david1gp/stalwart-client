@@ -29,7 +29,6 @@ import { searchSet } from "../searchSet.js"
 import { searchStoreGet } from "../searchStoreGet.js"
 import { searchStoreSet } from "../searchStoreSet.js"
 
-// route builders share one shape across 9 storage families.
 type AnyOp = (options: any) => Promise<any>
 
 type GetFlags = CliConfigFlags & { ids?: string[]; properties?: string[] }

@@ -4,7 +4,6 @@ import type { Mailbox } from "./Mailbox.js"
 import { type MailboxByRoleOptions, mailboxByRoleOptionsSchema } from "./mailboxByRoleOptionsSchema.js"
 import { mailboxGet } from "./mailboxGet.js"
 
-/** Find a mailbox id by special-use role (e.g. `inbox`, `sent`, `drafts`). Returns a ResultErr when none matches. */
 export async function mailboxByRole(options: MailboxByRoleOptions): PromiseResult<string> {
   const op = "mailboxByRole"
   const parsed = a.safeParse(mailboxByRoleOptionsSchema, options)

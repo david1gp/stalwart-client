@@ -1,6 +1,5 @@
 import type { JmapSession } from "../src/jmap/jmapSession.js"
 
-/** Minimal valid JMAP session fixture for mocked-fetch tests. */
 export function jmapTestSessionCreate(): JmapSession {
   return {
     capabilities: {

@@ -4,15 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthTokenGranted } from "./OAuthTokenGranted.js"
 import { type OauthTokenOptions, oauthTokenOptionsSchema } from "./oauthTokenOptionsSchema.js"
 
-/**
- * Exchange a grant for tokens (`POST /auth/token`, anonymous).
- *
- * Covers `authorization_code` (+PKCE `S256` `code_verifier`), the device-code
- * grant and `refresh_token` (`handle_token_request` in
- * `crates/http/src/auth/oauth/token.rs`). Error grants (HTTP 400
- * `{error: "authorization_pending" | …}`) surface as a `ResultErr` whose
- * `errorData` holds the server JSON.
- */
 export async function oauthToken(options: OauthTokenOptions): PromiseResult<OAuthTokenGranted> {
   const op = "oauthToken"
   const parsed = a.safeParse(oauthTokenOptionsSchema, options)
@@ -31,7 +22,6 @@ export async function oauthToken(options: OauthTokenOptions): PromiseResult<OAut
   } = parsed.output
   const clientAuth = parsed.output.clientAuth ?? "none"
   const fields: Record<string, string> = { grant_type: grantType }
-  // Refresh grants may narrow the scope; the server rejects scopes outside the grant.
   if (scope !== undefined) fields.scope = scope
   if (grantType === "authorization_code") {
     if (code !== undefined) fields.code = code

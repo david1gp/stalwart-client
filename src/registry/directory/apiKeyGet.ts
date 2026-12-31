@@ -5,9 +5,6 @@ import type { RegistryApiKey } from "../generated/RegistryApiKey.js"
 import { registryGet } from "../registryGet.js"
 import { type ApiKeyGetOptions, apiKeyGetOptionsSchema } from "./apiKeyGetOptionsSchema.js"
 
-/**
- * `x:ApiKey/get` — fetch directory ApiKey entries by id.
- */
 export async function apiKeyGet(
   options: ApiKeyGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryApiKey & { id: string }>> {

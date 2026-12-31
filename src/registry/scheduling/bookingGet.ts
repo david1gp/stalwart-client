@@ -5,10 +5,6 @@ import type { RegistryBooking } from "../generated/RegistryBooking.js"
 import { registryGet } from "../registryGet.js"
 import { type BookingGetOptions, bookingGetOptionsSchema } from "./bookingGetOptionsSchema.js"
 
-/**
- * `x:Booking/get` — fetch by id (or all). A booking made on a booking page: an appointment or a group seat.
- * Requires `sysBookingGet`.
- */
 export async function bookingGet(
   options: BookingGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryBooking & { id: string }>> {

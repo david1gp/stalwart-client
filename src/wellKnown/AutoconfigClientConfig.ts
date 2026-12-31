@@ -1,4 +1,3 @@
-/** One `<incomingServer>` / `<outgoingServer>` entry of a Thunderbird autoconfig document. */
 export interface AutoconfigServer {
   type: string
   hostname: string
@@ -8,7 +7,6 @@ export interface AutoconfigServer {
   authentication: string
 }
 
-/** One `<addressBook>` / `<calendar>` / `<fileShare>` entry of an autoconfig document. */
 export interface AutoconfigService {
   type: string
   username: string
@@ -16,11 +14,6 @@ export interface AutoconfigService {
   serverUrl: string
 }
 
-/**
- * Parsed Thunderbird `clientConfig` document, served by three endpoints from the
- * same handler (`Server::handle_autoconfig_request`,
- * `crates/common/src/network/autoconfig/legacy_autoconfig.rs:13`).
- */
 export interface AutoconfigClientConfig {
   domain: string
   displayName: string

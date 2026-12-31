@@ -5,14 +5,6 @@ import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimUserQueryOptions, scimUserQueryOptionsSchema } from "./scimUserQueryOptionsSchema.js"
 
-/**
- * `GET /scim/v2/Users` — list users (RFC 7644 §3.4.2;
- * `crates/scim/src/request.rs:103`, `crates/scim/src/query/mod.rs`).
- *
- * Needs `Bearer` auth (a Stalwart API key with `ScimAccess`); HTTP Basic is
- * rejected by the server. On community servers every SCIM route answers `403`
- * SCIM JSON (`crates/scim/src/auth.rs`), which surfaces as a `ResultErr`.
- */
 export async function scimUserQuery(options: ScimUserQueryOptions): PromiseResult<ScimListResponse<ScimUser>> {
   const op = "scimUserQuery"
   const parsed = a.safeParse(scimUserQueryOptionsSchema, options)

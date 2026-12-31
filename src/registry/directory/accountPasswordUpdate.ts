@@ -9,10 +9,6 @@ import {
   accountPasswordUpdateOptionsSchema,
 } from "./accountPasswordUpdateOptionsSchema.js"
 
-/**
- * `x:AccountPassword/set` — update the singleton AccountPassword object.
- * Singletons update id `"singleton"`; durations are millisecond numbers.
- */
 export async function accountPasswordUpdate(
   options: AccountPasswordUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

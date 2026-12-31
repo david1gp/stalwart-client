@@ -9,7 +9,6 @@ import {
   calendarEventChangesOptionsSchema,
 } from "./calendarEventChangesOptionsSchema.js"
 
-/** `CalendarEvent/changes` — created/updated/destroyed event ids since a state. */
 export async function calendarEventChanges(options: CalendarEventChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "calendarEventChanges"
   const parsed = a.safeParse(calendarEventChangesOptionsSchema, options)

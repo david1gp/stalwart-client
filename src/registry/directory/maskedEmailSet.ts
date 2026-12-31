@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MaskedEmailSetOptions, maskedEmailSetOptionsSchema } from "./maskedEmailSetOptionsSchema.js"
 
-/**
- * `x:MaskedEmail/set` — create, update and/or destroy directory MaskedEmail entries.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry makes the call a ResultErr.
- */
 export async function maskedEmailSet(options: MaskedEmailSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "maskedEmailSet"
   const parsed = a.safeParse(maskedEmailSetOptionsSchema, options)

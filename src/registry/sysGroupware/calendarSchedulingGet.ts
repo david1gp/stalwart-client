@@ -8,10 +8,6 @@ import {
   calendarSchedulingGetOptionsSchema,
 } from "./calendarSchedulingGetOptionsSchema.js"
 
-/**
- * `x:CalendarScheduling/get` — read the calendar scheduling singleton
- * (iTIP messaging, HTTP RSVP settings).
- */
 export async function calendarSchedulingGet(
   options: CalendarSchedulingGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryCalendarScheduling & { id: string }>> {

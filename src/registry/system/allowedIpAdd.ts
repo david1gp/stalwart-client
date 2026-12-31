@@ -3,11 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
 import { type AllowedIpAddOptions, allowedIpAddOptionsSchema } from "./allowedIpAddOptionsSchema.js"
 
-/**
- * Allow an IP address or network range (`x:AllowedIp/set` create-only).
- * The server fills in `createdAt`; returns the created entry id.
- * Never allow 127.0.0.1, ::1 or the deployment's public IP.
- */
 export async function allowedIpAdd(options: AllowedIpAddOptions): PromiseResult<string> {
   const op = "allowedIpAdd"
   const parsed = a.safeParse(allowedIpAddOptionsSchema, options)

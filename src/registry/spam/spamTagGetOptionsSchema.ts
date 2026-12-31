@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `spamTagGet`. */
 export const spamTagGetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   ids: a.optional(a.array(a.string())),

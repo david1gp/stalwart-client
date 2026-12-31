@@ -8,12 +8,6 @@ import {
   visitorBookingResendOptionsSchema,
 } from "./visitorBookingResendOptionsSchema.js"
 
-/**
- * `POST /api/booking/resend` — send the verification code or link again (`crates/scheduling/src/booking/book.rs`).
- * `token` must be the verify token (not the manage token). `status` is present in the reply only when `check` is true.
- * Anonymous; `pow` solves the `resend` challenge when issued. Rate-limited: `rateLimited` (429) carries `retryAfter`
- * on `visitorError`.
- */
 export async function visitorBookingResend(
   options: VisitorBookingResendOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingResendResponse> {

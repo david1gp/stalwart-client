@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/** `ContactCard/copy` arguments (`CopyRequest`, `crates/jmap-proto/src/method/copy.rs`). */
 export const contactCardCopyOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

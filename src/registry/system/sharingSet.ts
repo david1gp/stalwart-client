@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SharingSetOptions, sharingSetOptionsSchema } from "./sharingSetOptionsSchema.js"
 
-/**
- * `x:Sharing/set` — patch the sharing settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function sharingSet(options: SharingSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "sharingSet"
   const parsed = a.safeParse(sharingSetOptionsSchema, options)

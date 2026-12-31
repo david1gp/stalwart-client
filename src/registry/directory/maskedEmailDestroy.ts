@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MaskedEmailDestroyOptions, maskedEmailDestroyOptionsSchema } from "./maskedEmailDestroyOptionsSchema.js"
 
-/**
- * `x:MaskedEmail/set` destroy — destroy one directory MaskedEmail entry by id.
- */
 export async function maskedEmailDestroy(
   options: MaskedEmailDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

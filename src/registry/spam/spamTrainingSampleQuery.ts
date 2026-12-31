@@ -7,9 +7,6 @@ import {
   spamTrainingSampleQueryOptionsSchema,
 } from "./spamTrainingSampleQueryOptionsSchema.js"
 
-/**
- * `x:SpamTrainingSample/query` — List spam classifier training samples. Only the `accountId` filter and `id` sorting are supported by the server. Source: crates/jmap/src/registry/mapping/spam_sample.rs.
- */
 export async function spamTrainingSampleQuery(
   options: SpamTrainingSampleQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

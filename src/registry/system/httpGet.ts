@@ -5,10 +5,6 @@ import type { RegistryHttp } from "../generated/RegistryHttp.js"
 import { registryGet } from "../registryGet.js"
 import { type HttpGetOptions, httpGetOptionsSchema } from "./httpGetOptionsSchema.js"
 
-/**
- * `x:Http/get` — read the HTTP server settings singleton
- * (rate limiting, CORS, security headers).
- */
 export async function httpGet(options: HttpGetOptions): PromiseResult<JmapGetResponse<RegistryHttp & { id: string }>> {
   const op = "httpGet"
   const parsed = a.safeParse(httpGetOptionsSchema, options)

@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaVirtualQueueGetOptions, mtaVirtualQueueGetOptionsSchema } from "./mtaVirtualQueueGetOptionsSchema.js"
 
-/**
- * `x:MtaVirtualQueue/get` — fetch virtual queue for organizing outbound message delivery by id (all of them when `ids` is omitted).
- */
 export async function mtaVirtualQueueGet(
   options: MtaVirtualQueueGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaVirtualQueue"]>> {

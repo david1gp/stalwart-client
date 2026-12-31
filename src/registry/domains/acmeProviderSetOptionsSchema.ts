@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `acmeProviderSet` (`x:<Type>/set`). At least one of `create`, `update` or `destroy` is required. */
 export const acmeProviderSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), a.record(a.string(), a.unknown()))),

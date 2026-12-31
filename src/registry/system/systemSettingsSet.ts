@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SystemSettingsSetOptions, systemSettingsSetOptionsSchema } from "./systemSettingsSetOptionsSchema.js"
 
-/**
- * `x:SystemSettings/set` — patch the core server settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function systemSettingsSet(
   options: SystemSettingsSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

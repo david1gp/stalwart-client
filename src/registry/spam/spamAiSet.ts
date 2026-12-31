@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SpamAiSetOptions, spamAiSetOptionsSchema } from "./spamAiSetOptionsSchema.js"
 
-/**
- * `x:SpamAi/set` — Configures the AI spam classifier (enterprise schema; Enable needs an AiModel id).
- */
 export async function spamAiSet(options: SpamAiSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "spamAiSet"
   const parsed = a.safeParse(spamAiSetOptionsSchema, options)

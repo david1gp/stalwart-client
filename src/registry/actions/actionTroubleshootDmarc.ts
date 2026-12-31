@@ -7,16 +7,6 @@ import {
   actionTroubleshootDmarcOptionsSchema,
 } from "./actionTroubleshootDmarcOptionsSchema.js"
 
-/**
- * Run the `TroubleshootDmarc` management action (DMARC verification
- * diagnostics for a message envelope). Safe to run against a local domain.
- *
- * Unlike state-changing actions, the server answers with the diagnostic
- * result object in `created` instead of an id
- * (`crates/jmap/src/registry/mapping/action.rs:152-171`), so this returns
- * that result (typed `RegistryDmarcTroubleshoot` plus the JMAP `id`-less
- * envelope) rather than an action id.
- */
 export async function actionTroubleshootDmarc(
   options: ActionTroubleshootDmarcOptions,
 ): PromiseResult<RegistryDmarcTroubleshoot & { id?: string }> {

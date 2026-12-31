@@ -7,13 +7,6 @@ import {
   oauthDeviceAuthorizeOptionsSchema,
 } from "./oauthDeviceAuthorizeOptionsSchema.js"
 
-/**
- * Start the OAuth device flow (`POST /auth/device`, anonymous).
- *
- * Sends `client_id` (plus optional `scope`/`nonce`) as a form body and returns
- * the `device_code` to poll plus the `user_code` for the user to approve
- * (`crates/http/src/auth/oauth/auth.rs`, `handle_device_auth`).
- */
 export async function oauthDeviceAuthorize(
   options: OauthDeviceAuthorizeOptions,
 ): PromiseResult<OAuthDeviceAuthorization> {

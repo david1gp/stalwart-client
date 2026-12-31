@@ -5,9 +5,6 @@ import type { RegistrySpamDnsblServer } from "../generated/RegistrySpamDnsblServ
 import { registryGet } from "../registryGet.js"
 import { type SpamDnsblServerGetOptions, spamDnsblServerGetOptionsSchema } from "./spamDnsblServerGetOptionsSchema.js"
 
-/**
- * `x:SpamDnsblServer/get` — Defines a DNSBL server used for spam filtering lookups.
- */
 export async function spamDnsblServerGet(
   options: SpamDnsblServerGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpamDnsblServer>> {

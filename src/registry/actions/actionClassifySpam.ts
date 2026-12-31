@@ -4,15 +4,6 @@ import type { RegistrySpamClassify } from "../generated/RegistrySpamClassify.js"
 import { registrySet } from "../registrySet.js"
 import { type ActionClassifySpamOptions, actionClassifySpamOptionsSchema } from "./actionClassifySpamOptionsSchema.js"
 
-/**
- * Run the `ClassifySpam` management action (spam-filter classification
- * for a raw message).
- *
- * Like `TroubleshootDmarc`, the server answers with the classification
- * result object in `created` instead of an id
- * (`crates/jmap/src/registry/mapping/action.rs:183-205`), so this returns
- * that result rather than an action id.
- */
 export async function actionClassifySpam(
   options: ActionClassifySpamOptions,
 ): PromiseResult<RegistrySpamClassify & { id?: string }> {

@@ -1,14 +1,8 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/**
- * `x:Task/TaskFailed` filtered view: the `status` filter is fixed to
- * `"Failed"` server-side (`Property::Status` + `TaskStatusType::Failed`,
- * `crates/jmap/src/registry/mapping/task.rs:429-438`).
- */
 export const taskFailedQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
-  /** Optional extra constraints merged with the fixed `status: "Failed"` filter. */
   due: a.optional(a.string()),
   dueIsGreaterThan: a.optional(a.string()),
   dueIsGreaterThanOrEqual: a.optional(a.string()),

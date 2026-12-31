@@ -35,8 +35,6 @@ export async function jmapHttpRequest(options: JmapHttpRequestOptions): PromiseR
   let headers: Record<string, string>
   let bodyInit: string | Uint8Array | undefined
   try {
-    // `path` may be a full URL (e.g. apiUrl resolved onto the config origin)
-    // or an origin-relative path; only append the query to relative paths.
     url = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(path) ? path : jmapHttpRequestUrl(config.baseUrl, path, query)
     headers = {
       Accept: responseType === "stream" ? "text/event-stream" : "application/json",
@@ -148,7 +146,6 @@ export async function jmapHttpRequest(options: JmapHttpRequestOptions): PromiseR
         return createResult(text)
       }
 
-      // json
       if (text === "") return createResult(undefined)
       try {
         return createResult(JSON.parse(text) as unknown)

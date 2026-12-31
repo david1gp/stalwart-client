@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type CoordinatorSetOptions, coordinatorSetOptionsSchema } from "./coordinatorSetOptionsSchema.js"
 
-/**
- * `x:Coordinator/set` — patch the cluster coordinator singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function coordinatorSet(options: CoordinatorSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "coordinatorSet"
   const parsed = a.safeParse(coordinatorSetOptionsSchema, options)

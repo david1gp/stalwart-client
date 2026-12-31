@@ -9,10 +9,6 @@ import {
   accountSettingsUpdateOptionsSchema,
 } from "./accountSettingsUpdateOptionsSchema.js"
 
-/**
- * `x:AccountSettings/set` — update the singleton AccountSettings object.
- * Singletons update id `"singleton"`; durations are millisecond numbers.
- */
 export async function accountSettingsUpdate(
   options: AccountSettingsUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

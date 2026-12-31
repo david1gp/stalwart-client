@@ -3,11 +3,6 @@ import type { StalwartClientConfig } from "../client/stalwartClientConfigSchema.
 import { jmapAccountIdForCapability } from "../jmap/jmapAccountIdForCapability.js"
 import type { JmapSession } from "../jmap/jmapSession.js"
 
-/**
- * Resolve the accountId for mail-context JMAP calls (defaults to the primary
- * account for `urn:ietf:params:jmap:mail`; pass `capability` for submission or
- * vacationresponse). Thin wrapper over the core `jmapAccountIdForCapability`.
- */
 export function mailAccountIdResolve(options: {
   config: StalwartClientConfig
   accountId?: string

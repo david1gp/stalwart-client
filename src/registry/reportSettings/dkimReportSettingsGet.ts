@@ -8,9 +8,6 @@ import {
   dkimReportSettingsGetOptionsSchema,
 } from "./dkimReportSettingsGetOptionsSchema.js"
 
-/**
- * `x:DkimReportSettings/get` — Configures DKIM authentication failure report generation.
- */
 export async function dkimReportSettingsGet(
   options: DkimReportSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryDkimReportSettings>> {

@@ -1,12 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * `POST /auth/register` with a JSON body (RFC 7591).
- * Set `anonymous: true` to register without credentials (only when the server
- * enables `allow_anonymous_client_registration`, otherwise authenticated with
- * the `OAuthClientRegistration` permission).
- */
 export const oauthClientRegisterOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   redirectUris: a.pipe(a.array(a.string()), a.minLength(1)),

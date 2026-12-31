@@ -8,11 +8,6 @@ import {
 } from "./queuedMessageCancelOptionsSchema.js"
 import { queuedMessageSet } from "./queuedMessageSet.js"
 
-/**
- * Cancel a queued `x:QueuedMessage` via `/set` destroy, which removes the
- * message from the queue
- * (`crates/jmap/src/registry/mapping/queued_message.rs`, destroy path).
- */
 export async function queuedMessageCancel(
   options: QueuedMessageCancelOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

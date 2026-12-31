@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SecuritySetOptions, securitySetOptionsSchema } from "./securitySetOptionsSchema.js"
 
-/**
- * `x:Security/set` — patch the automatic IP banning rules singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function securitySet(options: SecuritySetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "securitySet"
   const parsed = a.safeParse(securitySetOptionsSchema, options)

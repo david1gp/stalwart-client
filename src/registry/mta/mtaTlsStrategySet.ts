@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaTlsStrategySetOptions, mtaTlsStrategySetOptionsSchema } from "./mtaTlsStrategySetOptionsSchema.js"
 
-/**
- * `x:MtaTlsStrategy/set` — create, update and/or destroy TLS security strategy for outbound connections.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaTlsStrategySet(
   options: MtaTlsStrategySetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

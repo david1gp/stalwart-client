@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AccountUpdateOptions, accountUpdateOptionsSchema } from "./accountUpdateOptionsSchema.js"
 
-/**
- * `x:Account/set` update — update one directory Account entry by id.
- */
 export async function accountUpdate(options: AccountUpdateOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "accountUpdate"
   const parsed = a.safeParse(accountUpdateOptionsSchema, options)

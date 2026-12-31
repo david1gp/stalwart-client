@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type JmapSetOptions, jmapSetOptionsSchema } from "./jmapSetOptionsSchema.js"
 
-/**
- * `x:Jmap/set` — patch the JMAP protocol limits singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function jmapSet(options: JmapSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "jmapSet"
   const parsed = a.safeParse(jmapSetOptionsSchema, options)

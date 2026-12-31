@@ -5,9 +5,6 @@ import type { RegistryTenant } from "../generated/RegistryTenant.js"
 import { registryGet } from "../registryGet.js"
 import { type TenantGetOptions, tenantGetOptionsSchema } from "./tenantGetOptionsSchema.js"
 
-/**
- * `x:Tenant/get` — fetch directory Tenant entries by id.
- */
 export async function tenantGet(
   options: TenantGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryTenant & { id: string }>> {

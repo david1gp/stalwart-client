@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { ManagementAccountInfo as ManagementAccountInfoResult } from "./ManagementAccountInfo.js"
 import { type ManagementAccountOptions, managementAccountOptionsSchema } from "./managementAccountOptionsSchema.js"
 
-/** Fetch the authenticated account's permissions, edition and locale. */
 export async function managementAccount(options: ManagementAccountOptions): PromiseResult<ManagementAccountInfoResult> {
   const op = "managementAccount"
   const parsed = a.safeParse(managementAccountOptionsSchema, options)

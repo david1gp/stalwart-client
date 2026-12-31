@@ -2,11 +2,6 @@ import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 import { registryFilterSchema } from "../registryFilterSchema.js"
 
-/**
- * Options for `spamUrlRedirectorQuery` — a `MemoryLookupKey` query pre-filtered to the
- * `url-redirectors` namespace (`resources/schema/schema.json.gz` `x:MemoryLookupKey/SpamUrlRedirector`
- * `filtersStatic`). Extra `filter` fields are merged; `namespace` is forced to `url-redirectors`.
- */
 export const spamUrlRedirectorQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   filter: a.optional(registryFilterSchema),

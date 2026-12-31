@@ -7,13 +7,6 @@ import {
   dmarcInternalReportQueryOptionsSchema,
 } from "./dmarcInternalReportQueryOptionsSchema.js"
 
-/**
- * `x:DmarcInternalReport/query` — list outbound DMARC aggregate reports pending delivery.
- * Supported filter (`crates/jmap/src/registry/mapping/report.rs:240-278`):
- * `domain` (equality plus `IsGreaterThan`, `IsGreaterThanOrEqual`,
- * `IsLessThan` and `IsLessThanOrEqual` variants, matched over a
- * domain+timestamp composite key).
- */
 export async function dmarcInternalReportQuery(
   options: DmarcInternalReportQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

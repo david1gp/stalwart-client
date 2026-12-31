@@ -4,10 +4,6 @@ import { visitorSchedulingBearerSchema } from "../visitorSchedulingBearerSchema.
 import { visitorSchedulingPowSolutionSchema } from "../visitorSchedulingPowSolutionSchema.js"
 import { visitorPollPathSchema, visitorPollTokenSchema } from "./visitorPollSchemas.js"
 
-/**
- * Options for `visitorPollComment` (`CommentRequest`). Post `text` on the poll at `path`. `token` ties the comment to
- * the caller's response. `pow` solves the `comment` challenge when issued. `bearer` identifies a signed-in author.
- */
 export const visitorPollCommentOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   path: visitorPollPathSchema,

@@ -1,4 +1,3 @@
-/** Standard JMAP `Query` arguments. */
 export type JmapQueryArguments = {
   accountId?: string | number
   filter?: unknown

@@ -5,9 +5,6 @@ import type { RegistrySpamSettings } from "../generated/RegistrySpamSettings.js"
 import { registryGet } from "../registryGet.js"
 import { type SpamSettingsGetOptions, spamSettingsGetOptionsSchema } from "./spamSettingsGetOptionsSchema.js"
 
-/**
- * `x:SpamSettings/get` — Configures global spam filter thresholds, greylisting, and trust settings.
- */
 export async function spamSettingsGet(
   options: SpamSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpamSettings>> {

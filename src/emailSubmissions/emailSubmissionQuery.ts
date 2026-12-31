@@ -11,7 +11,6 @@ import {
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/** `EmailSubmission/query` — list submission ids. */
 export async function emailSubmissionQuery(options: EmailSubmissionQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "emailSubmissionQuery"
   const parsed = a.safeParse(emailSubmissionQueryOptionsSchema, options)

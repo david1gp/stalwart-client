@@ -7,15 +7,6 @@ import {
   managementClientInfoOptionsSchema,
 } from "./managementClientInfoOptionsSchema.js"
 
-/**
- * Describe the OAuth client behind an authorization request
- * (`GET /api/auth/client`, anonymous; Stalwart v1).
- *
- * Powers the login/consent screen: pass the authorization `query` (or
- * `user_code=…` for a device flow) and render the returned client record.
- * Unknown clients and expired device codes answer the error variant instead
- * of failing the call.
- */
 export async function managementClientInfo(
   options: ManagementClientInfoOptions,
 ): PromiseResult<ManagementClientInfoResponse> {

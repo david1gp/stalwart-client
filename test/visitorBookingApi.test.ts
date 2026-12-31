@@ -15,7 +15,6 @@ import { visitorBookingSlots } from "../src/visitorScheduling/booking/visitorBoo
 import { visitorBookingVerify } from "../src/visitorScheduling/booking/visitorBookingVerify.js"
 import { type FetchMockRequest, fetchMockCreate, fetchMockJson } from "./fetchMock.js"
 
-/** The admin token must never leak into anonymous visitor calls; it is set here to prove that. */
 const config = stalwartClientConfig({ baseUrl: "https://mail.example.com", token: "API_admin_must_not_leak" })
 if (!config.success) throw new Error("fixture config invalid")
 
@@ -64,7 +63,6 @@ const manageReply = {
   },
 }
 
-/** Replies keyed by the request path. Each mocked POST records its parsed JSON body. */
 const replies: Record<string, unknown> = {
   "/api/booking/page": { now, type: "page" },
   "/api/booking/slots": { now, from: 1, to: 2, slots: [{ start: 1_800_003_600 }], fullDays: [] },
@@ -100,7 +98,6 @@ afterEach(() => {
   mock = undefined
 })
 
-/** Install a mock that answers the path from `replies`; `status` overrides the HTTP status for one path. */
 function apiMockCreate(overrides: Record<string, { status: number; body: unknown }> = {}) {
   mock = fetchMockCreate((request: FetchMockRequest) => {
     const path = new URL(request.url).pathname

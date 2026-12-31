@@ -1,10 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/**
- * `x:BlobStore/set` options. Singletons update under the `"singleton"` id.
- * Dangerous: repointing the store breaks the server — unit-test only.
- */
 export const blobStoreSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   update: a.record(a.string(), a.record(a.string(), a.unknown())),

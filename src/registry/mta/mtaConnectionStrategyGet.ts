@@ -8,9 +8,6 @@ import {
   mtaConnectionStrategyGetOptionsSchema,
 } from "./mtaConnectionStrategyGetOptionsSchema.js"
 
-/**
- * `x:MtaConnectionStrategy/get` — fetch connection strategy for outbound message delivery by id (all of them when `ids` is omitted).
- */
 export async function mtaConnectionStrategyGet(
   options: MtaConnectionStrategyGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaConnectionStrategy"]>> {

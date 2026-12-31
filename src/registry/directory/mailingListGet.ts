@@ -5,9 +5,6 @@ import type { RegistryMailingList } from "../generated/RegistryMailingList.js"
 import { registryGet } from "../registryGet.js"
 import { type MailingListGetOptions, mailingListGetOptionsSchema } from "./mailingListGetOptionsSchema.js"
 
-/**
- * `x:MailingList/get` — fetch directory MailingList entries by id.
- */
 export async function mailingListGet(
   options: MailingListGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMailingList & { id: string }>> {

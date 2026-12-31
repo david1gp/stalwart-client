@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type NetworkListenerGetOptions, networkListenerGetOptionsSchema } from "./networkListenerGetOptionsSchema.js"
 
-/**
- * `x:NetworkListener/get` — fetch network listener for accepting incoming connections by id (all of them when `ids` is omitted).
- */
 export async function networkListenerGet(
   options: NetworkListenerGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["NetworkListener"]>> {

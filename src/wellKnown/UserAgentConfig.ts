@@ -1,9 +1,3 @@
-/**
- * Parsed `/.well-known/user-agent-configuration.json` (PACC, draft-ietf-dispatch-pacc):
- * protocol endpoint templates plus authentication and provider info.
- * All properties stay optional — the server builds the document from its
- * configured services (`crates/common/src/network/dns/records.rs:384`).
- */
 export interface UserAgentConfig {
   protocols?: {
     jmap?: { url?: string }

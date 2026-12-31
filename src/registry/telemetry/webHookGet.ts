@@ -5,9 +5,6 @@ import type { RegistryWebHook } from "../generated/RegistryWebHook.js"
 import { registryGet } from "../registryGet.js"
 import { type WebHookGetOptions, webHookGetOptionsSchema } from "./webHookGetOptionsSchema.js"
 
-/**
- * `x:WebHook/get` — fetch event-notification webhook endpoints by id.
- */
 export async function webHookGet(options: WebHookGetOptions): PromiseResult<JmapGetResponse<RegistryWebHook>> {
   const op = "webHookGet"
   const parsed = a.safeParse(webHookGetOptionsSchema, options)

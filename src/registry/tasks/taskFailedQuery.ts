@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { type TaskFailedQueryOptions, taskFailedQueryOptionsSchema } from "./taskFailedQueryOptionsSchema.js"
 import { taskQuery } from "./taskQuery.js"
 
-/**
- * `x:Task` failed view — list failed background task ids
- * (`filter: { status: "Failed" }`, the `x:Task/TaskFailed` view).
- */
 export async function taskFailedQuery(options: TaskFailedQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "taskFailedQuery"
   const parsed = a.safeParse(taskFailedQueryOptionsSchema, options)

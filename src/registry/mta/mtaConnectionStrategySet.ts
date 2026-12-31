@@ -8,10 +8,6 @@ import {
   mtaConnectionStrategySetOptionsSchema,
 } from "./mtaConnectionStrategySetOptionsSchema.js"
 
-/**
- * `x:MtaConnectionStrategy/set` — create, update and/or destroy connection strategy for outbound message delivery.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaConnectionStrategySet(
   options: MtaConnectionStrategySetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

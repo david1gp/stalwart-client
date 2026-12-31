@@ -5,14 +5,6 @@ import { registryGet } from "../registryGet.js"
 import { registryQuery } from "../registryQuery.js"
 import { type AccountByEmailOptions, accountByEmailOptionsSchema } from "./accountByEmailOptionsSchema.js"
 
-/**
- * Find one directory account by its derived email address (`name@domain`).
- * `x:Account` has no `emailAddress` index (indexed: text, type, domainId,
- * externalId, memberGroupIds, memberTenantId, name —
- * `crates/registry/src/schema/properties_impl.rs:3380-3416`), so the domain
- * is resolved first via `x:Domain/query` and the account is filtered by
- * `(name, domainId)`, then read. A query with no hits is a ResultErr.
- */
 export async function accountByEmail(options: AccountByEmailOptions): PromiseResult<RegistryAccount & { id: string }> {
   const op = "accountByEmail"
   const parsed = a.safeParse(accountByEmailOptionsSchema, options)

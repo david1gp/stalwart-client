@@ -8,10 +8,6 @@ import {
   calendarSchedulingSetOptionsSchema,
 } from "./calendarSchedulingSetOptionsSchema.js"
 
-/**
- * `x:CalendarScheduling/set` — patch the calendar scheduling singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function calendarSchedulingSet(
   options: CalendarSchedulingSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -4,11 +4,6 @@ import type { ScimGroup } from "./ScimGroup.js"
 import { type ScimGroupReplaceOptions, scimGroupReplaceOptionsSchema } from "./scimGroupReplaceOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
-/**
- * `PUT /scim/v2/Groups/{id}` — replace a group (answers `200` with the updated
- * resource; `crates/scim/src/groups/set.rs:142`). The replacement is full:
- * `displayName` stays required and omitted members are cleared.
- */
 export async function scimGroupReplace(options: ScimGroupReplaceOptions): PromiseResult<ScimGroup> {
   const op = "scimGroupReplace"
   const parsed = a.safeParse(scimGroupReplaceOptionsSchema, options)

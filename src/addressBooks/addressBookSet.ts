@@ -8,11 +8,6 @@ import type { AddressBook } from "./AddressBook.js"
 import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
 import { type AddressBookSetOptions, addressBookSetOptionsSchema } from "./addressBookSetOptionsSchema.js"
 
-/**
- * `AddressBook/set` — create, update and/or destroy address books. Sharing
- * uses `shareWith: {<accountId>: {mayRead: true, …}}`
- * (`crates/jmap/src/api/acl.rs`).
- */
 export async function addressBookSet(options: AddressBookSetOptions): PromiseResult<JmapSetResponse<AddressBook>> {
   const op = "addressBookSet"
   const parsed = a.safeParse(addressBookSetOptionsSchema, options)

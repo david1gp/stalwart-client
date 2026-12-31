@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `spamDnsblServerSet`. */
 export const spamDnsblServerSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), a.record(a.string(), a.unknown()))),

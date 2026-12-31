@@ -3,12 +3,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 
 const participantIdentityPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `ParticipantIdentity/set` arguments.
- * `ParticipantIdentitySetArguments`
- * (`crates/jmap-proto/src/object/participant_identity.rs:89-110`) adds
- * `onSuccessSetIsDefault`.
- */
 export const participantIdentitySetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

@@ -1,9 +1,5 @@
 import * as a from "valibot"
 
-/**
- * Parsed `ErrorBody` of a non-2xx visitor reply (`crates/scheduling/src/api/mod.rs`). Optional fields are omitted by
- * the server when absent, never sent as `null`. Unknown fields are kept, so a newer server does not break parsing.
- */
 export const visitorSchedulingErrorBodySchema = a.looseObject({
   error: a.string(),
   now: a.number(),

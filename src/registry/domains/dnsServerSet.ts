@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DnsServerSetOptions, dnsServerSetOptionsSchema } from "./dnsServerSetOptionsSchema.js"
 
-/**
- * `x:DnsServer/set` — create, update and/or destroy DNS server for automatic record management.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function dnsServerSet(options: DnsServerSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "dnsServerSet"
   const parsed = a.safeParse(dnsServerSetOptionsSchema, options)

@@ -8,10 +8,6 @@ import {
   mtaOutboundStrategySetOptionsSchema,
 } from "./mtaOutboundStrategySetOptionsSchema.js"
 
-/**
- * `x:MtaOutboundStrategy/set` — create, update and/or destroy outbound message delivery routing, scheduling, and TLS strategies.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaOutboundStrategySet(
   options: MtaOutboundStrategySetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

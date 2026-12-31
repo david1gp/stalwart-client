@@ -5,7 +5,6 @@ import { registryObjectTypeSchema } from "./registryObjectTypeSchema.js"
 export const registryGetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   objectType: registryObjectTypeSchema,
-  /** Ids to fetch. Omit to fetch all (objects) or the singleton (singletons — `["singleton"]` is filled in). */
   ids: a.optional(a.array(a.string())),
   properties: a.optional(a.array(a.string())),
   accountId: a.optional(a.string()),

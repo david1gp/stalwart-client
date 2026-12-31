@@ -5,9 +5,6 @@ import type { RegistryAllowedIp } from "../generated/RegistryAllowedIp.js"
 import { registryGet } from "../registryGet.js"
 import { type AllowedIpGetOptions, allowedIpGetOptionsSchema } from "./allowedIpGetOptionsSchema.js"
 
-/**
- * `x:AllowedIp/get` — fetch allowed IP addresses or network ranges by id.
- */
 export async function allowedIpGet(
   options: AllowedIpGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAllowedIp & { id: string }>> {

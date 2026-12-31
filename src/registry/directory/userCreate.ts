@@ -4,12 +4,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type UserCreateOptions, userCreateOptionsSchema } from "./userCreateOptionsSchema.js"
 
-/**
- * Create a User account with an inline password credential.
- * The initial secret must be set inline at create time: `x:AccountPassword/set`
- * refuses accounts that have no password yet (`docs/local-instance.md`,
- * `crates/jmap/src/registry/mapping/account.rs:213-222`).
- */
 export async function userCreate(options: UserCreateOptions): PromiseResult<RegistryCreated> {
   const op = "userCreate"
   const parsed = a.safeParse(userCreateOptionsSchema, options)

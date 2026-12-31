@@ -5,9 +5,6 @@ import type { RegistrySpamPyzor } from "../generated/RegistrySpamPyzor.js"
 import { registryGet } from "../registryGet.js"
 import { type SpamPyzorGetOptions, spamPyzorGetOptionsSchema } from "./spamPyzorGetOptionsSchema.js"
 
-/**
- * `x:SpamPyzor/get` — Configures the Pyzor collaborative spam detection service.
- */
 export async function spamPyzorGet(options: SpamPyzorGetOptions): PromiseResult<JmapGetResponse<RegistrySpamPyzor>> {
   const op = "spamPyzorGet"
   const parsed = a.safeParse(spamPyzorGetOptionsSchema, options)

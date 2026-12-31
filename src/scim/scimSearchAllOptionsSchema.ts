@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/** `POST /scim/v2/.search` arguments — cross-resource `SearchRequest` fields. */
 export const scimSearchAllOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   filter: a.optional(a.string()),

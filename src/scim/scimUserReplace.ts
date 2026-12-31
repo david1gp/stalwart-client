@@ -4,11 +4,6 @@ import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimUserReplaceOptions, scimUserReplaceOptionsSchema } from "./scimUserReplaceOptionsSchema.js"
 
-/**
- * `PUT /scim/v2/Users/{id}` — replace a user (answers `200` with the updated
- * resource; `crates/scim/src/users/set.rs:107`). The replacement is full:
- * `userName` stays required and omitted attributes reset to their defaults.
- */
 export async function scimUserReplace(options: ScimUserReplaceOptions): PromiseResult<ScimUser> {
   const op = "scimUserReplace"
   const parsed = a.safeParse(scimUserReplaceOptionsSchema, options)

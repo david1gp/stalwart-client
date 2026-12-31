@@ -6,13 +6,6 @@ import {
 } from "./dkimSignatureCreateOptionsSchema.js"
 import { dkimSignatureSet } from "./dkimSignatureSet.js"
 
-/**
- * Create an `x:DkimSignature` for any of the four DKIM algorithms
- * (`Dkim1Ed25519Sha256`, `Dkim1RsaSha256`, `Dkim2Ed25519Sha256`,
- * `Dkim2RsaSha256`). Secrets travel as `{@type: "Text", secret}` values
- * (`crates/registry/src/schema/…`, `RegistrySecretTextValue`). Returns the
- * created id.
- */
 export async function dkimSignatureCreate(options: DkimSignatureCreateOptions): PromiseResult<{ id: string }> {
   const op = "dkimSignatureCreate"
   const parsed = a.safeParse(dkimSignatureCreateOptionsSchema, options)

@@ -8,7 +8,6 @@ import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import type { Calendar } from "./Calendar.js"
 import { type CalendarSetOptions, calendarSetOptionsSchema } from "./calendarSetOptionsSchema.js"
 
-/** `Calendar/set` — create, update and/or destroy calendars. */
 export async function calendarSet(options: CalendarSetOptions): PromiseResult<JmapSetResponse<Calendar>> {
   const op = "calendarSet"
   const parsed = a.safeParse(calendarSetOptionsSchema, options)

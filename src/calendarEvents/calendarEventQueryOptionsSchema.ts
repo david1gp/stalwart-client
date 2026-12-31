@@ -1,16 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * `CalendarEvent/query` arguments. Filter keys
- * (`inCalendar`/`after`/`before`/`text`/`title`/`description`/`location`/
- * `owner`/`participant`/`uid` plus the six metadata conditions) and
- * comparators (`id`/`start`/`uid`/`created`/`updated`) per
- * `crates/jmap-proto/src/object/calendar_event.rs` (v1 renamed the
- * `attendee` filter to `participant` and replaced the `recurrenceId`
- * comparator with `id`); query extras `expandRecurrences`/`timeZone`.
- * An unknown `timeZone` fails the call with an invalid-argument error.
- */
 export const calendarEventQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

@@ -1,8 +1,3 @@
-/**
- * Parsed Outlook autodiscover response: the user block plus per-protocol
- * server settings (`build_autodiscover_response`,
- * `crates/common/src/network/autoconfig/autodiscover.rs:40`).
- */
 export interface AutodiscoverAccountProtocol {
   type: string
   server: string

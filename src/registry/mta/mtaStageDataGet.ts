@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaStageDataGetOptions, mtaStageDataGetOptionsSchema } from "./mtaStageDataGetOptionsSchema.js"
 
-/**
- * `x:MtaStageData/get` — fetch message processing rules for the SMTP DATA stage by id (all of them when `ids` is omitted).
- */
 export async function mtaStageDataGet(
   options: MtaStageDataGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaStageData"]>> {

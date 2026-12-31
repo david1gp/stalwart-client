@@ -8,10 +8,6 @@ import {
   visitorBookingManageOptionsSchema,
 } from "./visitorBookingManageOptionsSchema.js"
 
-/**
- * `POST /api/booking/erase` — delete the booker's personal data of a booking (`crates/scheduling/src/booking/change.rs`).
- * `deleted` is true when the data was removed. Anonymous; authorised by the manage `token`. Write-rate-limited on the server.
- */
 export async function visitorBookingErase(
   options: VisitorBookingManageOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingEraseResponse> {

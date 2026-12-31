@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type DkimSignatureGetOptions, dkimSignatureGetOptionsSchema } from "./dkimSignatureGetOptionsSchema.js"
 
-/**
- * `x:DkimSignature/get` — fetch DKIM signature used to sign outgoing email messages by id (all of them when `ids` is omitted).
- */
 export async function dkimSignatureGet(
   options: DkimSignatureGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["DkimSignature"]>> {

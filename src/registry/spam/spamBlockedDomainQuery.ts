@@ -7,10 +7,6 @@ import {
   spamBlockedDomainQueryOptionsSchema,
 } from "./spamBlockedDomainQueryOptionsSchema.js"
 
-/**
- * `Blocked domain names` — `x:MemoryLookupKey/query` pre-filtered to namespace `blocked-domains`
- * (`resources/schema/schema.json.gz` `x:MemoryLookupKey/SpamBlockedDomain` `filtersStatic`).
- */
 export async function spamBlockedDomainQuery(options: SpamBlockedDomainQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "spamBlockedDomainQuery"
   const parsed = a.safeParse(spamBlockedDomainQueryOptionsSchema, options)

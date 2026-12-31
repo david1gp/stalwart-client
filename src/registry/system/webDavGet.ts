@@ -5,10 +5,6 @@ import type { RegistryWebDav } from "../generated/RegistryWebDav.js"
 import { registryGet } from "../registryGet.js"
 import { type WebDavGetOptions, webDavGetOptionsSchema } from "./webDavGetOptionsSchema.js"
 
-/**
- * `x:WebDav/get` — read the WebDAV protocol settings singleton
- * (property limits, locking).
- */
 export async function webDavGet(
   options: WebDavGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryWebDav & { id: string }>> {

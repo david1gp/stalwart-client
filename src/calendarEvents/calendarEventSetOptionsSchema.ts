@@ -3,11 +3,6 @@ import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema
 
 const calendarEventPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `CalendarEvent/set` arguments. `CalendarEventSetArguments`
- * (`crates/jmap-proto/src/object/calendar_event.rs:114-118`) adds
- * `sendSchedulingMessages`.
- */
 export const calendarEventSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

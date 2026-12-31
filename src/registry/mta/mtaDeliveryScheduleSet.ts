@@ -8,10 +8,6 @@ import {
   mtaDeliveryScheduleSetOptionsSchema,
 } from "./mtaDeliveryScheduleSetOptionsSchema.js"
 
-/**
- * `x:MtaDeliverySchedule/set` — create, update and/or destroy retry and notification intervals for message delivery.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaDeliveryScheduleSet(
   options: MtaDeliveryScheduleSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

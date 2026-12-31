@@ -7,13 +7,6 @@ import {
   managementSchemaRedirectOptionsSchema,
 } from "./managementSchemaRedirectOptionsSchema.js"
 
-/**
- * Resolve the current configuration schema hash (`GET /api/schema`, authenticated).
- *
- * The server answers 302 to `/api/schema/{sha256}` (`crates/http/src/api/mod.rs`);
- * this reads the `Location` header with redirects disabled instead of
- * following it, so the hash is captured exactly.
- */
 export async function managementSchemaRedirect(
   options: ManagementSchemaRedirectOptions,
 ): PromiseResult<ManagementSchemaReferenceResult> {

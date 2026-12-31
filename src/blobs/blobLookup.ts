@@ -4,18 +4,12 @@ import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
 import { type BlobLookupOptions, blobLookupOptionsSchema } from "./blobLookupOptionsSchema.js"
 
-/** `Blob/lookup` response (`BlobLookupResponse`, `crates/jmap-proto/src/method/lookup.rs`). */
 export type BlobLookupResult = {
   accountId: string | number
   list: readonly { id: string; matchedIds: Record<string, readonly string[]> }[]
   notFound: readonly string[]
 }
 
-/**
- * `Blob/lookup` — find which objects reference the given blobs. `typeNames`
- * are data types (`Email`, `Mailbox`, …); `matchedIds` maps each type to the
- * referencing object ids.
- */
 export async function blobLookup(options: BlobLookupOptions): PromiseResult<BlobLookupResult> {
   const op = "blobLookup"
   const parsed = a.safeParse(blobLookupOptionsSchema, options)

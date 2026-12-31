@@ -8,12 +8,6 @@ import type { JmapSetResponse } from "../jmap/jmapSetResponse.js"
 import type { Principal } from "./Principal.js"
 import { type PrincipalSetOptions, principalSetOptionsSchema } from "./principalSetOptionsSchema.js"
 
-/**
- * `Principal/set` — create, update and/or destroy principals. Stalwart
- * currently ships no `SetRequestMethod::Principal` arm, so the server rejects
- * the whole request ("Invalid method function/object combination"); the
- * rejection surfaces here as a ResultErr.
- */
 export async function principalSet(options: PrincipalSetOptions): PromiseResult<JmapSetResponse<Principal>> {
   const op = "principalSet"
   const parsed = a.safeParse(principalSetOptionsSchema, options)

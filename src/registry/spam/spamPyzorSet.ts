@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SpamPyzorSetOptions, spamPyzorSetOptionsSchema } from "./spamPyzorSetOptionsSchema.js"
 
-/**
- * `x:SpamPyzor/set` — Configures the Pyzor collaborative spam detection service.
- */
 export async function spamPyzorSet(options: SpamPyzorSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "spamPyzorSet"
   const parsed = a.safeParse(spamPyzorSetOptionsSchema, options)

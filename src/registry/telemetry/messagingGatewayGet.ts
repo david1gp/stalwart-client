@@ -8,12 +8,6 @@ import {
   messagingGatewayGetOptionsSchema,
 } from "./messagingGatewayGetOptionsSchema.js"
 
-/**
- * `x:MessagingGateway/get` — fetch messaging gateways by id (enterprise-only).
- * A gateway is an account that sends text and chat messages (Twilio, HTTP SMS,
- * Telegram, Matrix, WhatsApp Cloud API, Slack) for alert channels.
- * Requires `sysMessagingGatewayGet`.
- */
 export async function messagingGatewayGet(
   options: MessagingGatewayGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMessagingGateway>> {

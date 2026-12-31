@@ -5,14 +5,6 @@ import type { SseEvent } from "../jmap/sseEvent.js"
 import { sseEventsParse } from "../jmap/sseEventsParse.js"
 import { type LiveMetricsOptions, liveMetricsOptionsSchema } from "./liveMetricsOptionsSchema.js"
 
-/**
- * Read live metrics events (`GET /api/live/metrics`, authenticated).
- *
- * Collects up to `maxEvents` SSE frames and then cancels the stream (the
- * server stream itself never ends). Enterprise-only: the community build has no
- * such arm and answers a generic 404 (`crates/http/src/api/mod.rs`), which
- * surfaces as a `ResultErr` — never retried.
- */
 export async function liveMetrics(options: LiveMetricsOptions): PromiseResult<SseEvent[]> {
   const op = "liveMetrics"
   const parsed = a.safeParse(liveMetricsOptionsSchema, options)
@@ -42,9 +34,7 @@ export async function liveMetrics(options: LiveMetricsOptions): PromiseResult<Ss
   } finally {
     try {
       await stream.data.cancel()
-    } catch {
-      // The stream already ended; nothing to cancel.
-    }
+    } catch {}
   }
   return createResult(events)
 }

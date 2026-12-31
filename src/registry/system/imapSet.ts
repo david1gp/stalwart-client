@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ImapSetOptions, imapSetOptionsSchema } from "./imapSetOptionsSchema.js"
 
-/**
- * `x:Imap/set` — patch the IMAP protocol settings singleton
- * (e.g. `{ timeoutIdle: 1200000 }`; durations are ms numbers).
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function imapSet(options: ImapSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "imapSet"
   const parsed = a.safeParse(imapSetOptionsSchema, options)

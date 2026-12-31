@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type DnsResolverGetOptions, dnsResolverGetOptionsSchema } from "./dnsResolverGetOptionsSchema.js"
 
-/**
- * `x:DnsResolver/get` — fetch DNS resolver used for domain lookups by id (all of them when `ids` is omitted).
- */
 export async function dnsResolverGet(
   options: DnsResolverGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["DnsResolver"]>> {

@@ -9,10 +9,6 @@ import { REGISTRY_SINGLETON_ID } from "./REGISTRY_SINGLETON_ID.js"
 import { type RegistryGetOptions, registryGetOptionsSchema } from "./registryGetOptionsSchema.js"
 import { registryMethodName } from "./registryMethodName.js"
 
-/**
- * `x:<ObjectType>/get` — fetch management objects by id (or all of them).
- * For singletons, omitting `ids` fetches the single instance (`ids: ["singleton"]`).
- */
 export async function registryGet<T extends RegistryObjectType>(
   options: RegistryGetOptions & { objectType: T },
 ): PromiseResult<JmapGetResponse<RegistryObjectMap[T]>> {

@@ -9,18 +9,6 @@ type CalendarEventParticipant = {
   [key: string]: unknown
 }
 
-/**
- * A JSCalendar event (draft-ietf-jmap-calendars).
- * Stalwart stores the full `JSCalendarProperty` set
- * (`crates/jmap-proto/src/object/calendar_event.rs:23-45`); the fields
- * below are the commonly used ones and the object stays open for the rest.
- * `CalendarEvent/get` accepts `recurrenceOverridesBefore/After`,
- * `reduceParticipants` and `timeZone`
- * (`calendar_event.rs:106-123`); `CalendarEvent/set` accepts
- * `sendSchedulingMessages` (`calendar_event.rs:114-118`); `CalendarEvent/query`
- * accepts `expandRecurrences` and `timeZone`
- * (`calendar_event.rs:119-123`).
- */
 export type CalendarEvent = {
   id: string
   baseEventId?: string | null
@@ -43,9 +31,7 @@ export type CalendarEvent = {
   method?: string
   created?: string
   updated?: string
-  /** Shared metadata namespaces (draft-ietf-jmap-metadata; needs the metadata capability in `using`). */
   metadata?: Record<string, unknown>
-  /** Private metadata, visible only to the requesting user. */
   privateMetadata?: Record<string, unknown>
   [key: string]: unknown
 }

@@ -3,7 +3,6 @@ import type { StalwartClientConfig } from "../client/stalwartClientConfigSchema.
 import { stalwartClientFromEnv } from "../client/stalwartClientFromEnv.js"
 import type { CliConfigFlags } from "./cliConfigFlags.js"
 
-/** Load config from env with optional flag overrides. */
 export function cliConfigLoad(flags: CliConfigFlags = {}): Result<StalwartClientConfig> {
   const env: Record<string, string | undefined> = { ...process.env }
   if (flags.baseUrl !== undefined) env.STALWART_BASE_URL = flags.baseUrl

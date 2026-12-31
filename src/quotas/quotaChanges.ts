@@ -6,10 +6,6 @@ import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
 import { type QuotaChangesOptions, quotaChangesOptionsSchema } from "./quotaChangesOptionsSchema.js"
 
-/**
- * `Quota/changes` — poll quota changes since `sinceState` (usually the
- * `state` from a previous `Quota/get`).
- */
 export async function quotaChanges(options: QuotaChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "quotaChanges"
   const parsed = a.safeParse(quotaChangesOptionsSchema, options)

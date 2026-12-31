@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type HttpFormSetOptions, httpFormSetOptionsSchema } from "./httpFormSetOptionsSchema.js"
 
-/**
- * `x:HttpForm/set` — patch the contact form submission endpoint singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function httpFormSet(options: HttpFormSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "httpFormSet"
   const parsed = a.safeParse(httpFormSetOptionsSchema, options)

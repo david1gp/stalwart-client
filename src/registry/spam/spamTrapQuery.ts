@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type SpamTrapQueryOptions, spamTrapQueryOptionsSchema } from "./spamTrapQueryOptionsSchema.js"
 
-/**
- * `Spam trap addresses` — `x:MemoryLookupKey/query` pre-filtered to namespace `spam-traps`
- * (`resources/schema/schema.json.gz` `x:MemoryLookupKey/SpamTrap` `filtersStatic`).
- */
 export async function spamTrapQuery(options: SpamTrapQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "spamTrapQuery"
   const parsed = a.safeParse(spamTrapQueryOptionsSchema, options)

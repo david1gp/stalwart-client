@@ -3,10 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 const setPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `x:Alert/set` options. `create` entries use `RegistryAlertCreate`;
- * `update` is a JMAP PatchObject per id.
- */
 export const alertSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), setPatchSchema)),

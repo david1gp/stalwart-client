@@ -30,7 +30,6 @@ if (!config.success) throw new Error("fixture config invalid")
 
 type SentCall = { using: string[]; methodCalls: [string, Record<string, unknown>, string][] }
 
-/** Mock the session GET plus one JMAP POST; capture the POST body. */
 function mockMethod(method: string, responseArgs: Record<string, unknown>) {
   const sent: SentCall[] = []
   const mock = fetchMockCreate((request) => {

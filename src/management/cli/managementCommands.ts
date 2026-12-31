@@ -37,11 +37,8 @@ const loginCommand = buildCommand({
       })
       loginRaw = loaded
     }
-    // Passkey assertions carry base64 secrets: prefer --loginFile so shell
-    // history never sees them, and never echo the payload back.
     const parsed = cliJsonParse(loginRaw, op, flags.loginFile === undefined ? "loginJson" : "loginFile")
     if (!parsed.success) cliFail(parsed)
-    // Validation stays in the library op; the flags only transport JSON.
     const login = (parsed.data ?? {}) as ManagementLoginOptions["login"]
     await cliRunApi(this, flags, (config) => managementLogin({ config, login }))
   },

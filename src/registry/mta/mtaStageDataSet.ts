@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaStageDataSetOptions, mtaStageDataSetOptionsSchema } from "./mtaStageDataSetOptionsSchema.js"
 
-/**
- * `x:MtaStageData/set` — create, update and/or destroy message processing rules for the SMTP DATA stage.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaStageDataSet(
   options: MtaStageDataSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

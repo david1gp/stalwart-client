@@ -4,11 +4,6 @@ import type { VisitorEmptyResponse, VisitorSchedulingPromiseResult } from "../Vi
 import { visitorSchedulingRequest } from "../visitorSchedulingRequest.js"
 import { type VisitorPollRecoverOptions, visitorPollRecoverOptionsSchema } from "./visitorPollRecoverOptionsSchema.js"
 
-/**
- * `POST /api/poll/recover` — mail the edit link to `email` for the poll at `path` (`crates/scheduling/src/poll/vote.rs`).
- * The reply is only the server clock, whether or not a response matched, so nothing about the address leaks.
- * `pow` solves the `recover` challenge when issued. Anonymous. Rate-limited. `invalid` (400) for a malformed email.
- */
 export async function visitorPollRecover(
   options: VisitorPollRecoverOptions,
 ): VisitorSchedulingPromiseResult<VisitorEmptyResponse> {

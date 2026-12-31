@@ -5,12 +5,6 @@ import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimUserSearchOptions, scimUserSearchOptionsSchema } from "./scimUserSearchOptionsSchema.js"
 
-/**
- * `POST /scim/v2/Users/.search` — query users with a `SearchRequest` body
- * (RFC 7644 §3.5.2; `crates/scim/src/request.rs:116`). Unlike the `GET`
- * collection route this carries the filter in the body, so long filter
- * expressions stay out of the URL.
- */
 export async function scimUserSearch(options: ScimUserSearchOptions): PromiseResult<ScimListResponse<ScimUser>> {
   const op = "scimUserSearch"
   const parsed = a.safeParse(scimUserSearchOptionsSchema, options)

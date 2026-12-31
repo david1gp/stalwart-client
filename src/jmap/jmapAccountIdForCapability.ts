@@ -4,12 +4,6 @@ import type { JmapClientConfig } from "./jmapClientConfigSchema.js"
 import type { JmapSession } from "./jmapSession.js"
 import { jmapSessionGet } from "./jmapSessionGet.js"
 
-/**
- * Resolve the accountId for a method in `capability`: explicit `accountId` wins,
- * then `config.accountId`, then `session.primaryAccounts[capability]` (fetching
- * the session when needed). Returns the session so callers can reuse it.
- * Servers such as Stalwart require `accountId` on most non-core methods.
- */
 export async function jmapAccountIdForCapability(options: {
   config: JmapClientConfig
   capability: string

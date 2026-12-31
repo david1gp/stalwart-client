@@ -6,26 +6,7 @@ import { jmapHttpRequestUrl } from "../jmap/jmapHttpRequestUrl.js"
 const scimContentType = "application/scim+json"
 const scimDefaultTimeoutMs = 30_000
 
-/**
- * Low-level SCIM 2.0 (RFC 7644) HTTP transport for `/scim/v2/*`.
- *
- * Sends `Accept: application/scim+json` with the standard client auth header
- * and JSON-encodes `body` with the SCIM content type. `2xx` responses resolve
- * to the parsed JSON body (`204 No Content` resolves to `undefined`); SCIM
- * error responses (the `.../Error` schema, e.g. the enterprise-gate `403` on
- * community servers) become a `ResultErr` whose message carries the HTTP
- * status plus the server's `scimType`/`detail`, with the raw server payload
- * as JSON `errorData`.
- *
- * Wire details verified against Stalwart @ aa47d8ef
- * (`crates/scim/src/request.rs`, `crates/scim/src/error.rs`,
- * `crates/scim-proto/src/message/error.rs`): the enterprise gate runs before
- * dispatch, so community servers answer every SCIM route — including `/Me` —
- * with `403` SCIM JSON; `DELETE` answers `204`; errors serialize `status` as
- * a string (`"status":"403"`).
- */
 export async function scimRequest<T = unknown>(options: {
-  /** Calling operation name, used as the `op` on every `ResultErr`. */
   op: string
   config: StalwartClientConfig
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"

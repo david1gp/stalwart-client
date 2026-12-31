@@ -6,7 +6,6 @@ import {
 } from "./actionReloadSettingsOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
 
-/** Run the `ReloadSettings` management action. Safe to run; returns the created action id. */
 export async function actionReloadSettings(options: ActionReloadSettingsOptions): PromiseResult<string> {
   const op = "actionReloadSettings"
   const parsed = a.safeParse(actionReloadSettingsOptionsSchema, options)

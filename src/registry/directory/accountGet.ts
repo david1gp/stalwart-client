@@ -5,9 +5,6 @@ import type { RegistryAccount } from "../generated/RegistryAccount.js"
 import { registryGet } from "../registryGet.js"
 import { type AccountGetOptions, accountGetOptionsSchema } from "./accountGetOptionsSchema.js"
 
-/**
- * `x:Account/get` — fetch directory Account entries by id.
- */
 export async function accountGet(
   options: AccountGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAccount & { id: string }>> {

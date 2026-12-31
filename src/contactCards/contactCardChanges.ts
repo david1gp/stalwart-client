@@ -6,10 +6,6 @@ import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import { type ContactCardChangesOptions, contactCardChangesOptionsSchema } from "./contactCardChangesOptionsSchema.js"
 
-/**
- * `ContactCard/changes` — poll contact card changes since `sinceState`
- * (usually the `state` from a previous `ContactCard/get`).
- */
 export async function contactCardChanges(options: ContactCardChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "contactCardChanges"
   const parsed = a.safeParse(contactCardChangesOptionsSchema, options)

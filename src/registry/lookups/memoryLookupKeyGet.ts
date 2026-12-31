@@ -5,9 +5,6 @@ import type { RegistryMemoryLookupKey } from "../generated/RegistryMemoryLookupK
 import { registryGet } from "../registryGet.js"
 import { type MemoryLookupKeyGetOptions, memoryLookupKeyGetOptionsSchema } from "./memoryLookupKeyGetOptionsSchema.js"
 
-/**
- * `x:MemoryLookupKey/get` — Defines an in-memory lookup key for fast data access.
- */
 export async function memoryLookupKeyGet(
   options: MemoryLookupKeyGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMemoryLookupKey>> {

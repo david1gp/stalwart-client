@@ -4,17 +4,12 @@ import { stalwartMethodCall } from "../client/stalwartMethodCall.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
 import { type BlobUploadOptions, blobUploadOptionsSchema } from "./blobUploadOptionsSchema.js"
 
-/** `Blob/upload` response (`BlobUploadResponse`, `crates/jmap-proto/src/method/upload.rs`). */
 export type BlobUploadResult = {
   accountId: string | number
   created?: Record<string, { id: string; type?: string; size: number }>
   notCreated?: Record<string, { type: string; description?: string }>
 }
 
-/**
- * `Blob/upload` — method-form upload with inline data (distinct from the raw
- * `POST /jmap/upload` transport wrapped by `blobHttpUpload`).
- */
 export async function blobUpload(options: BlobUploadOptions): PromiseResult<BlobUploadResult> {
   const op = "blobUpload"
   const parsed = a.safeParse(blobUploadOptionsSchema, options)

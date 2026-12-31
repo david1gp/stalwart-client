@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { AutoconfigClientConfig, AutoconfigServer, AutoconfigService } from "./AutoconfigClientConfig.js"
 import { type AutoconfigMailV1Options, autoconfigMailV1OptionsSchema } from "./autoconfigMailV1OptionsSchema.js"
 
-/** Parsed autoconfig document plus the raw XML text. */
 export interface AutoconfigMailV1 {
   autoconfig: AutoconfigClientConfig
   raw: string
@@ -60,10 +59,6 @@ function autoconfigXmlParse(raw: string): AutoconfigClientConfig {
   }
 }
 
-/**
- * `GET /.well-known/mail-v1.xml?emailaddress=` — Thunderbird autoconfig
- * (`crates/http/src/request.rs:369`). Returns the typed parsed document and the raw XML.
- */
 export async function autoconfigMailV1(options: AutoconfigMailV1Options): PromiseResult<AutoconfigMailV1> {
   const op = "autoconfigMailV1"
   const parsed = a.safeParse(autoconfigMailV1OptionsSchema, options)

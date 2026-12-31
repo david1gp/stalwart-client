@@ -9,10 +9,6 @@ import {
   fileNodeQueryChangesOptionsSchema,
 } from "./fileNodeQueryChangesOptionsSchema.js"
 
-/**
- * `FileNode/queryChanges` — poll query-result changes since `sinceQueryState`
- * (usually the `queryState` from a `FileNode/query`).
- */
 export async function fileNodeQueryChanges(
   options: FileNodeQueryChangesOptions,
 ): PromiseResult<JmapQueryChangesResponse> {

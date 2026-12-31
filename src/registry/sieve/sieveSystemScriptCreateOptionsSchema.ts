@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `sieveSystemScriptCreate` — a single-script `x:SieveSystemScript/set` create. */
 export const sieveSystemScriptCreateOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   script: a.object({

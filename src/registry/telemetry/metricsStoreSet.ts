@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MetricsStoreSetOptions, metricsStoreSetOptionsSchema } from "./metricsStoreSetOptionsSchema.js"
 
-/**
- * `x:MetricsStore/set` — update the metrics storage backend singleton
- * (under the `"singleton"` id). Dangerous: repointing the store breaks the
- * server — mock-tested only, never run against a live instance.
- */
 export async function metricsStoreSet(
   options: MetricsStoreSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

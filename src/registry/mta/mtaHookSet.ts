@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaHookSetOptions, mtaHookSetOptionsSchema } from "./mtaHookSetOptionsSchema.js"
 
-/**
- * `x:MtaHook/set` — create, update and/or destroy MTA hook endpoint for message processing.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaHookSet(options: MtaHookSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "mtaHookSet"
   const parsed = a.safeParse(mtaHookSetOptionsSchema, options)

@@ -7,10 +7,6 @@ import type { Blob } from "./Blob.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
 import { type BlobGetOptions, blobGetOptionsSchema } from "./blobGetOptionsSchema.js"
 
-/**
- * `Blob/get` — fetch blob contents inline (default properties `id`, `data`,
- * `size`; `crates/jmap/src/blob/get.rs`).
- */
 export async function blobGet(options: BlobGetOptions): PromiseResult<JmapGetResponse<Blob>> {
   const op = "blobGet"
   const parsed = a.safeParse(blobGetOptionsSchema, options)

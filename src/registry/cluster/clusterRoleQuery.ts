@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type ClusterRoleQueryOptions, clusterRoleQueryOptionsSchema } from "./clusterRoleQueryOptionsSchema.js"
 
-/**
- * `x:ClusterRole/query` — list cluster role ids with an optional
- * flat AND filter.
- */
 export async function clusterRoleQuery(options: ClusterRoleQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "clusterRoleQuery"
   const parsed = a.safeParse(clusterRoleQueryOptionsSchema, options)

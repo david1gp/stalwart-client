@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ApiKeyUpdateOptions, apiKeyUpdateOptionsSchema } from "./apiKeyUpdateOptionsSchema.js"
 
-/**
- * `x:ApiKey/set` update — update one directory ApiKey entry by id.
- */
 export async function apiKeyUpdate(options: ApiKeyUpdateOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "apiKeyUpdate"
   const parsed = a.safeParse(apiKeyUpdateOptionsSchema, options)

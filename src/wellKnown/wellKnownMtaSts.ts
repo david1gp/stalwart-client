@@ -3,17 +3,11 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { type WellKnownMtaStsOptions, wellKnownMtaStsOptionsSchema } from "./wellKnownMtaStsOptionsSchema.js"
 
-/** MTA-STS policy: parsed `key: value` lines plus the raw policy text. */
 export interface WellKnownMtaSts {
   policy: Record<string, string>
   raw: string
 }
 
-/**
- * `GET /.well-known/mta-sts.txt` — the MTA-STS policy (`crates/http/src/request.rs:338`;
- * only served when `mtaStsPolicy` is configured, otherwise the path 404s).
- * The policy is `key: value` lines (RFC 8461 §3.2); both are returned.
- */
 export async function wellKnownMtaSts(options: WellKnownMtaStsOptions): PromiseResult<WellKnownMtaSts> {
   const op = "wellKnownMtaSts"
   const parsed = a.safeParse(wellKnownMtaStsOptionsSchema, options)

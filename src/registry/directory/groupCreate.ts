@@ -4,7 +4,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type GroupCreateOptions, groupCreateOptionsSchema } from "./groupCreateOptionsSchema.js"
 
-/** Create a Group account. Members join via their `memberGroupIds` patch. */
 export async function groupCreate(options: GroupCreateOptions): PromiseResult<RegistryCreated> {
   const op = "groupCreate"
   const parsed = a.safeParse(groupCreateOptionsSchema, options)

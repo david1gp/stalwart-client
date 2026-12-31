@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type AppPasswordQueryOptions, appPasswordQueryOptionsSchema } from "./appPasswordQueryOptionsSchema.js"
 
-/**
- * `x:AppPassword/query` — list directory AppPassword ids with an optional filter/sort/page.
- */
 export async function appPasswordQuery(options: AppPasswordQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "appPasswordQuery"
   const parsed = a.safeParse(appPasswordQueryOptionsSchema, options)

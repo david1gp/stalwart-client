@@ -3,7 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 export const blockedIpRemoveOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
-  /** Id of the blocked IP entry to destroy. */
   id: a.pipe(a.string(), a.minLength(1)),
   accountId: a.optional(a.string()),
 })

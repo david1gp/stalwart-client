@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type OauthClientUpdateOptions, oauthClientUpdateOptionsSchema } from "./oauthClientUpdateOptionsSchema.js"
 
-/**
- * `x:OAuthClient/set` update — update one directory OAuthClient entry by id.
- */
 export async function oauthClientUpdate(
   options: OauthClientUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -8,9 +8,6 @@ import {
   spamTrainingSampleSetOptionsSchema,
 } from "./spamTrainingSampleSetOptionsSchema.js"
 
-/**
- * `x:SpamTrainingSample/set` — Create or destroy training samples. Updates are rejected by the server; create needs an accessible blobId. Source: crates/jmap/src/registry/mapping/spam_sample.rs.
- */
 export async function spamTrainingSampleSet(
   options: SpamTrainingSampleSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

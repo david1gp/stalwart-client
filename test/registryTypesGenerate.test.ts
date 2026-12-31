@@ -8,10 +8,6 @@ import { registryViews } from "../src/registry/generated/registryViews.js"
 const repoRoot = join(import.meta.dir, "..")
 const generatedDir = join(repoRoot, "src", "registry", "generated")
 
-// The idempotency test regenerates types from the Stalwart machine-readable
-// schema (AGPL, never vendored). It reads the pinned release commit (v1.3.2,
-// afc56f6ed) from /opensource/stalwart via git, not the working tree, which
-// moves on with newer releases.
 const schemaRepo = "/opensource/stalwart"
 const schemaCommit = "afc56f6ed"
 const hasSchema = await schemaAvailable()
@@ -38,7 +34,6 @@ describe("registry types generation is idempotent, not stale", () => {
   idempotencyTest(
     "generating into a temp dir equals the committed output",
     async () => {
-      // Inside the repo, so that the output is formatted like the committed files.
       const tempDir = await mkdtemp(join(repoRoot, ".tmp-registry-generated-"))
       try {
         const proc = Bun.spawn(

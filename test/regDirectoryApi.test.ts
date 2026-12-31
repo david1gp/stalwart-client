@@ -245,7 +245,6 @@ describe("directory set wrappers create through x:<Type>/set", () => {
       const r = await fn({ config: config.data, create: { c1: { name: "n" } } })
       expect(r.success).toBe(false)
       if (!r.success) {
-        // Thin wrappers propagate the generic layer error unchanged.
         expect(r.op).toBe("registrySet")
         expect(r.errorMessage).toContain("invalidProperties")
       }
@@ -274,7 +273,6 @@ describe("directory set wrappers create through x:<Type>/set", () => {
       const r = await fn(options)
       expect(r.success).toBe(false)
       if (!r.success) {
-        // Thin wrappers propagate the generic layer error unchanged.
         expect(r.op).toBe("registrySet")
         expect(r.errorMessage).toContain("forbidden")
       }

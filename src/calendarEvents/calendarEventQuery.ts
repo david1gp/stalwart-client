@@ -6,7 +6,6 @@ import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { type CalendarEventQueryOptions, calendarEventQueryOptionsSchema } from "./calendarEventQueryOptionsSchema.js"
 
-/** `CalendarEvent/query` — list event ids matching a filter. */
 export async function calendarEventQuery(options: CalendarEventQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "calendarEventQuery"
   const parsed = a.safeParse(calendarEventQueryOptionsSchema, options)

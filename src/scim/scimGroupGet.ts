@@ -4,10 +4,6 @@ import type { ScimGroup } from "./ScimGroup.js"
 import { type ScimGroupGetOptions, scimGroupGetOptionsSchema } from "./scimGroupGetOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
-/**
- * `GET /scim/v2/Groups/{id}` — fetch one group (`crates/scim/src/groups/get.rs`).
- * Unknown ids answer `404` SCIM JSON.
- */
 export async function scimGroupGet(options: ScimGroupGetOptions): PromiseResult<ScimGroup> {
   const op = "scimGroupGet"
   const parsed = a.safeParse(scimGroupGetOptionsSchema, options)

@@ -6,10 +6,6 @@ import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
 import { type AddressBookChangesOptions, addressBookChangesOptionsSchema } from "./addressBookChangesOptionsSchema.js"
 
-/**
- * `AddressBook/changes` — poll address book changes since `sinceState`
- * (usually the `state` from a previous `AddressBook/get`).
- */
 export async function addressBookChanges(options: AddressBookChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "addressBookChanges"
   const parsed = a.safeParse(addressBookChangesOptionsSchema, options)

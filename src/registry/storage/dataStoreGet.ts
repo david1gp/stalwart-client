@@ -5,11 +5,6 @@ import type { RegistryDataStore } from "../generated/RegistryDataStore.js"
 import { registryGet } from "../registryGet.js"
 import { type DataStoreGetOptions, dataStoreGetOptionsSchema } from "./dataStoreGetOptionsSchema.js"
 
-/**
- * `x:DataStore/get` — fetch the primary data store backend singleton
- * (`RocksDb`, `Sqlite`, `FoundationDb`, `PostgreSql` or `MySql`).
- * Read-only in practice: repointing the store breaks the server.
- */
 export async function dataStoreGet(options: DataStoreGetOptions): PromiseResult<JmapGetResponse<RegistryDataStore>> {
   const op = "dataStoreGet"
   const parsed = a.safeParse(dataStoreGetOptionsSchema, options)

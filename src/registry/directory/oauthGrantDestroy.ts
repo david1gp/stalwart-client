@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type OauthGrantDestroyOptions, oauthGrantDestroyOptionsSchema } from "./oauthGrantDestroyOptionsSchema.js"
 
-/**
- * `x:OAuthGrant/set` destroy — revoke one OAuth authorization by id.
- * Revoking signs the application out of the account.
- */
 export async function oauthGrantDestroy(
   options: OauthGrantDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

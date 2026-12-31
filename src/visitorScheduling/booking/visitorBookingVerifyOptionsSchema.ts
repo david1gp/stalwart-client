@@ -3,10 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 import { visitorSchedulingBearerSchema } from "../visitorSchedulingBearerSchema.js"
 import { visitorBookingTokenSchema } from "./visitorBookingSchemas.js"
 
-/**
- * Options for `visitorBookingVerify` (`VerifyRequest`). `token` is the verify token from the `verify` step of `book`.
- * Send `code` for code verification; omit it for a link. `peek: true` checks the token without confirming.
- */
 export const visitorBookingVerifyOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   token: visitorBookingTokenSchema,

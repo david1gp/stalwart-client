@@ -12,7 +12,6 @@ import type {
   VisitorSignedIn,
 } from "../VisitorSchedulingShared.js"
 
-/** One candidate time or day of a poll (`OptionView`). `start` and `duration` are set for `times` polls. */
 export type VisitorPollOption = {
   key: string
   start: number | null
@@ -23,7 +22,6 @@ export type VisitorPollOption = {
   revision: number
 }
 
-/** Calendar grid of a `grid` poll (`GridView`). */
 export type VisitorPollGrid = {
   startDate: string
   endDate: string
@@ -34,7 +32,6 @@ export type VisitorPollGrid = {
   revision: number
 }
 
-/** Result of a closed poll (`OutcomeView`). */
 export type VisitorPollOutcome = {
   option: string | null
   start: number | null
@@ -47,7 +44,6 @@ export type VisitorPollOutcome = {
   conference: { joinUrl: string } | null
 }
 
-/** Poll details shown to everyone (`PollInfo`). */
 export type VisitorPollInfo = {
   title: string
   description: string | null
@@ -76,7 +72,6 @@ export type VisitorPollInfo = {
   full: boolean
 }
 
-/** One participant's response (`ResponseRow`). `votes` maps option key to answer. */
 export type VisitorPollResponseRow = {
   id: string
   name: string | null
@@ -88,7 +83,6 @@ export type VisitorPollResponseRow = {
   isOrganizer: boolean
 }
 
-/** A comment on the poll (`CommentRow`). */
 export type VisitorPollCommentRow = {
   author: string
   text: string
@@ -97,7 +91,6 @@ export type VisitorPollCommentRow = {
   isOrganizer: boolean
 }
 
-/** The caller's own response, when identified (`Me`). `stale` means the option changed after the vote. */
 export type VisitorPollMe = {
   responseId: string
   token: string | null
@@ -113,7 +106,6 @@ export type VisitorPollMe = {
   invited: boolean
 }
 
-/** What the caller may do on the poll (`Permissions`). */
 export type VisitorPollPermissions = {
   vote: boolean
   editAll: boolean
@@ -122,7 +114,6 @@ export type VisitorPollPermissions = {
   delete: boolean
 }
 
-/** Poll page (`PollPage`) returned by `poll/get`. */
 export type VisitorPollPage = {
   now: number
   canonicalPath: string | null
@@ -136,7 +127,6 @@ export type VisitorPollPage = {
   brand?: VisitorBrand
 }
 
-/** Verification step after a vote (`VerifyView`). `heldUntil` is set when the vote holds the slot. */
 export type VisitorPollVerifyView = {
   token: string
   expires: number
@@ -144,7 +134,6 @@ export type VisitorPollVerifyView = {
   heldUntil: number
 }
 
-/** Reply to `vote`, `verify` and `resend` (`VoteResponse`). */
 export type VisitorPollVoteResponse = {
   now: number
   responseId: string
@@ -153,13 +142,11 @@ export type VisitorPollVoteResponse = {
   verify: VisitorPollVerifyView | null
 }
 
-/** Reply to `comment`: the comments on the poll after the post. */
 export type VisitorPollCommentResponse = {
   now: number
   comments: VisitorPollCommentRow[]
 }
 
-/** Reply to `prefs` (`PrefsResponse`). */
 export type VisitorPollPrefsResponse = {
   now: number
   title: string
@@ -170,18 +157,15 @@ export type VisitorPollPrefsResponse = {
   brand?: VisitorBrand
 }
 
-/** Result of one invitation (`InviteOutcome`). */
 export type VisitorPollInviteOutcome = {
   email: string
   status: "sent" | "notSent" | "alreadyInvited" | "duplicate"
 }
 
-/** Organizer action reply (`OrganizerPage`): the refreshed poll plus what the action did. */
 export type VisitorPollOrganizerPage = VisitorPollPage & {
   reminded?: number
   reason?: string
   invited?: VisitorPollInviteOutcome[]
 }
 
-/** `poll/organizer` reply: the refreshed poll page, or an empty reply when the poll was deleted. */
 export type VisitorPollOrganizerResponse = VisitorPollOrganizerPage | VisitorEmptyResponse

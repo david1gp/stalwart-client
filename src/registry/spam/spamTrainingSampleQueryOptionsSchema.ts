@@ -1,11 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/**
- * Options for `spamTrainingSampleQuery`. The server only honors the
- * `accountId` filter (anything else is an `unsupportedFilter` error) and only
- * `id` sorting. Source: `crates/jmap/src/registry/mapping/spam_sample.rs`.
- */
 export const spamTrainingSampleQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   filter: a.optional(a.object({ accountId: a.optional(a.string()) })),

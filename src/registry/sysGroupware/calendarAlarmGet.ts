@@ -5,9 +5,6 @@ import type { RegistryCalendarAlarm } from "../generated/RegistryCalendarAlarm.j
 import { registryGet } from "../registryGet.js"
 import { type CalendarAlarmGetOptions, calendarAlarmGetOptionsSchema } from "./calendarAlarmGetOptionsSchema.js"
 
-/**
- * `x:CalendarAlarm/get` — read the calendar alarm email settings singleton.
- */
 export async function calendarAlarmGet(
   options: CalendarAlarmGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryCalendarAlarm & { id: string }>> {

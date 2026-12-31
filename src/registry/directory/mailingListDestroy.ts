@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MailingListDestroyOptions, mailingListDestroyOptionsSchema } from "./mailingListDestroyOptionsSchema.js"
 
-/**
- * `x:MailingList/set` destroy — destroy one directory MailingList entry by id.
- */
 export async function mailingListDestroy(
   options: MailingListDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

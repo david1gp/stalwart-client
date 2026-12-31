@@ -1,6 +1,5 @@
 import type { JmapResultReference } from "./jmapResultReference.js"
 
-/** Standard JMAP `Set` arguments shared by most object types. */
 export type JmapSetArguments = {
   accountId?: string | number
   ifInState?: string

@@ -1,12 +1,5 @@
 import * as a from "valibot"
 
-/**
- * Loose `Group` input for create/replace: known SCIM attributes are validated
- * while extension attributes pass through untouched. `displayName` is required
- * and unique server-wide — the server rejects create and replace without it
- * (`invalidValue`) and duplicates with a `uniqueness` SCIM error
- * (`crates/scim/src/groups/set.rs`, `crates/scim/src/error.rs`).
- */
 export const scimGroupSchema = a.looseObject({
   schemas: a.optional(a.array(a.string())),
   id: a.optional(a.string()),

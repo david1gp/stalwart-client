@@ -8,9 +8,6 @@ import {
   spfReportSettingsGetOptionsSchema,
 } from "./spfReportSettingsGetOptionsSchema.js"
 
-/**
- * `x:SpfReportSettings/get` — Configures SPF authentication failure report generation.
- */
 export async function spfReportSettingsGet(
   options: SpfReportSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpfReportSettings>> {

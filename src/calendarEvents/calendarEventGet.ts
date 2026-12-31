@@ -7,7 +7,6 @@ import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
 import type { CalendarEvent } from "./CalendarEvent.js"
 import { type CalendarEventGetOptions, calendarEventGetOptionsSchema } from "./calendarEventGetOptionsSchema.js"
 
-/** `CalendarEvent/get` — fetch events by id. */
 export async function calendarEventGet(
   options: CalendarEventGetOptions,
 ): PromiseResult<JmapGetResponse<CalendarEvent>> {

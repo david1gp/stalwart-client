@@ -13,11 +13,6 @@ import {
 
 const capability = "urn:ietf:params:jmap:vacationresponse"
 
-/**
- * `VacationResponse/set` — update the vacation response (update-only: the
- * singleton id is derived server-side). Any `not*` entry makes the whole call
- * a ResultErr via `jmapSetErrorCheck`.
- */
 export async function vacationResponseSet(
   options: VacationResponseSetOptions,
 ): PromiseResult<JmapSetResponse<VacationResponse>> {

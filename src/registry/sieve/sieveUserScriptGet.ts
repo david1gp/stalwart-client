@@ -5,9 +5,6 @@ import type { RegistrySieveUserScript } from "../generated/RegistrySieveUserScri
 import { registryGet } from "../registryGet.js"
 import { type SieveUserScriptGetOptions, sieveUserScriptGetOptionsSchema } from "./sieveUserScriptGetOptionsSchema.js"
 
-/**
- * `x:SieveUserScript/get` — Defines a global Sieve script available for user imports. Contents are compiled on set; failures surface as invalidProperties on contents. Source: crates/jmap/src/registry/mapping/sieve.rs.
- */
 export async function sieveUserScriptGet(
   options: SieveUserScriptGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySieveUserScript>> {

@@ -8,10 +8,6 @@ import { type MailboxQueryOptions, mailboxQueryOptionsSchema } from "./mailboxQu
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/**
- * `Mailbox/query` — list mailbox ids (`sortAsTree`/`filterAsTree` are
- * Stalwart extras, `crates/jmap-proto/src/object/mailbox.rs:196`).
- */
 export async function mailboxQuery(options: MailboxQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mailboxQuery"
   const parsed = a.safeParse(mailboxQueryOptionsSchema, options)

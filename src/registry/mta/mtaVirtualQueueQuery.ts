@@ -7,9 +7,6 @@ import {
   mtaVirtualQueueQueryOptionsSchema,
 } from "./mtaVirtualQueueQueryOptionsSchema.js"
 
-/**
- * `x:MtaVirtualQueue/query` — list virtual queue for organizing outbound message delivery ids with an optional filter/sort/page.
- */
 export async function mtaVirtualQueueQuery(options: MtaVirtualQueueQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "mtaVirtualQueueQuery"
   const parsed = a.safeParse(mtaVirtualQueueQueryOptionsSchema, options)

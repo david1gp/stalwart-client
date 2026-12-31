@@ -6,18 +6,6 @@ import { type OauthAuthCodeLoginOptions, oauthAuthCodeLoginOptionsSchema } from 
 import { oauthPkcePairCreate } from "./oauthPkcePairCreate.js"
 import { oauthToken } from "./oauthToken.js"
 
-/**
- * Full authorization-code + PKCE login as tokens (Stalwart v1).
- *
- * Generates a PKCE pair, posts the credentials plus the authorization
- * `query` to `POST /api/auth` (`LoginRequest::AuthCode` in
- * `crates/http/src/auth/oauth/auth.rs`), parses the `code` out of the
- * `authenticated` redirect `location`, then exchanges it at
- * `POST /auth/token`. The `redirectUri` must use `https://` (plain `http://`
- * is rejected outside recovery/dev mode) and match the client's
- * registration. A `consentRequired` login answer is a ResultErr: re-run with
- * `consent: true` or complete the `authConsent` login via `managementLogin`.
- */
 export async function oauthAuthCodeLogin(options: OauthAuthCodeLoginOptions): PromiseResult<OAuthTokenGranted> {
   const op = "oauthAuthCodeLogin"
   const parsed = a.safeParse(oauthAuthCodeLoginOptionsSchema, options)

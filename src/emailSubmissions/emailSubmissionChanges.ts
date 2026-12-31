@@ -11,7 +11,6 @@ import {
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/** `EmailSubmission/changes` — created/updated/destroyed submission ids since `sinceState`. */
 export async function emailSubmissionChanges(
   options: EmailSubmissionChangesOptions,
 ): PromiseResult<JmapChangesResponse> {

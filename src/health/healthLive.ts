@@ -8,12 +8,6 @@ const healthBodySchema = a.object({
   status: a.number(),
 })
 
-/**
- * `GET /healthz/live` — anonymous liveness probe
- * (`crates/http/src/request.rs:578-596`, gated by anonymous-request rate
- * limits only). Always 200 `{"detail":"OK","status":200,…}` on a running
- * server.
- */
 export async function healthLive(options: HealthLiveOptions): PromiseResult<HealthStatus> {
   const op = "healthLive"
   const parsed = a.safeParse(healthLiveOptionsSchema, options)

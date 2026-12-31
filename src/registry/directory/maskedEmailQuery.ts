@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type MaskedEmailQueryOptions, maskedEmailQueryOptionsSchema } from "./maskedEmailQueryOptionsSchema.js"
 
-/**
- * `x:MaskedEmail/query` — list directory MaskedEmail ids with an optional filter/sort/page.
- */
 export async function maskedEmailQuery(options: MaskedEmailQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "maskedEmailQuery"
   const parsed = a.safeParse(maskedEmailQueryOptionsSchema, options)

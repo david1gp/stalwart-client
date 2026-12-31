@@ -5,10 +5,6 @@ import type { RegistryCache } from "../generated/RegistryCache.js"
 import { registryGet } from "../registryGet.js"
 import { type CacheGetOptions, cacheGetOptionsSchema } from "./cacheGetOptionsSchema.js"
 
-/**
- * `x:Cache/get` — fetch the in-memory cache size singleton (per-cache entry
- * limits for data, DNS records and auth tokens).
- */
 export async function cacheGet(options: CacheGetOptions): PromiseResult<JmapGetResponse<RegistryCache>> {
   const op = "cacheGet"
   const parsed = a.safeParse(cacheGetOptionsSchema, options)

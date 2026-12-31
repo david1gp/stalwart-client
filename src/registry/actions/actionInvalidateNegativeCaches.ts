@@ -6,7 +6,6 @@ import {
 } from "./actionInvalidateNegativeCachesOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
 
-/** Run the `InvalidateNegativeCaches` management action. Safe to run; returns the created action id. */
 export async function actionInvalidateNegativeCaches(
   options: ActionInvalidateNegativeCachesOptions,
 ): PromiseResult<string> {

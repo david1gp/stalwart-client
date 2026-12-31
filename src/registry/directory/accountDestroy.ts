@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AccountDestroyOptions, accountDestroyOptionsSchema } from "./accountDestroyOptionsSchema.js"
 
-/**
- * `x:Account/set` destroy — destroy one directory Account entry by id.
- */
 export async function accountDestroy(options: AccountDestroyOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "accountDestroy"
   const parsed = a.safeParse(accountDestroyOptionsSchema, options)

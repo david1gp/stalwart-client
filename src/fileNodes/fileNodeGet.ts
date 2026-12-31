@@ -7,7 +7,6 @@ import type { FileNode } from "./FileNode.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
 import { type FileNodeGetOptions, fileNodeGetOptionsSchema } from "./fileNodeGetOptionsSchema.js"
 
-/** `FileNode/get` — fetch file nodes by id. */
 export async function fileNodeGet(options: FileNodeGetOptions): PromiseResult<JmapGetResponse<FileNode>> {
   const op = "fileNodeGet"
   const parsed = a.safeParse(fileNodeGetOptionsSchema, options)

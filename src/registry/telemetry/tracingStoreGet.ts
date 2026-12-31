@@ -5,11 +5,6 @@ import type { RegistryTracingStore } from "../generated/RegistryTracingStore.js"
 import { registryGet } from "../registryGet.js"
 import { type TracingStoreGetOptions, tracingStoreGetOptionsSchema } from "./tracingStoreGetOptionsSchema.js"
 
-/**
- * `x:TracingStore/get` — fetch the tracing storage backend singleton
- * (`Disabled`, `Default`, `FoundationDb`, `PostgreSql` or `MySql`).
- * Read-only in practice: repointing the store breaks the server.
- */
 export async function tracingStoreGet(
   options: TracingStoreGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryTracingStore>> {

@@ -1,24 +1,3 @@
-/**
- * `scripts/registryInventoryGenerate.ts` — generate the registry (`x:*`)
- * section of `docs/api-inventory.md`.
- *
- * Reads `resources/schema/schema.json.gz` from the pinned Stalwart commit in the root
- * mirror `/opensource/stalwart` (tag v1.3.2, commit `afc56f6ed`, via `git show`; the shallow mirror
- * gets that commit fetched if it is missing) with `Bun.gunzipSync` and prints
- * markdown to stdout. Paste the output into `docs/api-inventory.md` §3.
- *
- * Per-object data comes from the schema file (`objects` entry: `type`,
- * `description`, `permissionPrefix`, `enterprise`; `schemas` entry for
- * `multiple` `@type` variants). Behavioral marks (enterprise gate,
- * create-only / read-only, special query/set mappings) are curated from the
- * Stalwart source — each carries its `crates/...:line` reference — because
- * that behavior is not encoded in the schema file.
- *
- * Cross-checks enforced here: 140 registry types (`ObjectType` variants in
- * `crates/registry/src/schema/properties.rs`), 42 views and 188 schema `objects`
- * (140 types + 42 views + 6 standard JMAP objects).
- */
-
 import { stalwartRevisionEnsure } from "./stalwartRevisionEnsure.js"
 import { stalwartSchemaRevision } from "./stalwartSchemaRevision.js"
 
@@ -58,22 +37,10 @@ if (typeKeys.length !== 140) throw new Error(`expected 140 registry types, got $
 if (viewKeys.length !== 42) throw new Error(`expected 42 views, got ${viewKeys.length}`)
 if (objectKeys.length !== 188) throw new Error(`expected 188 schema objects, got ${objectKeys.length}`)
 
-// --- curated behavioral marks (source-ref'd; not in the schema file) ---
-
-// Runtime enterprise gate: crates/jmap/src/registry/mod.rs:20-30 (v1.2.4 matches
-// ArchivedItem | Metric | Trace only). On community these fail with "Enterprise feature";
-// assert_enterprise_object is checked in query.rs:65, get.rs:67, set.rs:918.
-// MaskedEmail is NOT gated: it answers an empty list on community (e2e regDirectory).
 const RUNTIME_ENTERPRISE = new Set(["ArchivedItem", "Metric", "Trace"])
-// Create-only: update/destroy always fail —
-// crates/jmap/src/registry/mapping/action.rs:43-45.
 const CREATE_ONLY = new Set(["Action"])
-// Read-only: set fails all creates/updates/destroys —
-// crates/jmap/src/registry/set.rs:781-783.
 const READ_ONLY = new Set(["Log", "Metric", "Trace", "ClusterNode"])
-// Computed on query, never stored: get and query only (x:BookingSlot, v1.3.0).
 const COMPUTED_NO_SET = new Set(["BookingSlot"])
-// Special query mappings — crates/jmap/src/registry/query.rs.
 const QUERY_SPECIAL: Record<string, string> = {
   ArfExternalReport: "query.rs:72 special report_query",
   DmarcExternalReport: "query.rs:72 special report_query",
@@ -92,7 +59,6 @@ const QUERY_SPECIAL: Record<string, string> = {
   Log: "query.rs:172 log_query",
   Action: "query.rs:216 query rejected (Actions cannot be queried)",
 }
-// Special set handlers — crates/jmap/src/registry/set.rs + mapping/*.
 const SET_SPECIAL: Record<string, string> = {
   ArfExternalReport: "set.rs:1112 special report_set",
   DmarcExternalReport: "set.rs:1112 special report_set",
@@ -116,7 +82,6 @@ const SET_SPECIAL: Record<string, string> = {
   ClusterNode: "set.rs:1179 read-only (all set ops fail)",
 }
 
-// --- management areas (every type assigned exactly once) ---
 const AREAS: { name: string; folder: string; members: string[] }[] = [
   {
     name: "directory — accounts, roles, tenants, credentials",
@@ -321,7 +286,6 @@ function rowFor(typeName: string): string {
     methods = "`x:T/set` (create only)"
     helpers = `\`${base}Set\``
   } else if (COMPUTED_NO_SET.has(typeName)) {
-    // The schema lists set, but the object is computed on query (no stored record to write).
     methods = "`x:T/get`, `x:T/query` (computed; schema also lists set)"
     helpers = `\`${base}Get\` / \`${base}Query\``
   } else if (READ_ONLY.has(typeName)) {

@@ -6,7 +6,6 @@ import type { JmapMethodError } from "./jmapMethodError.js"
 import { jmapRequest } from "./jmapRequest.js"
 import type { JmapSession } from "./jmapSession.js"
 
-/** Single JMAP method call → `Result<T>`. A method-level `error` response becomes a ResultErr. */
 export async function jmapMethodCall<T = unknown>(options: JmapMethodCallOptions): PromiseResult<T> {
   const op = "jmapMethodCall"
   const responses = await jmapRequest({

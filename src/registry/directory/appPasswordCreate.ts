@@ -3,15 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
 import { type AppPasswordCreateOptions, appPasswordCreateOptionsSchema } from "./appPasswordCreateOptionsSchema.js"
 
-/**
- * Create one app password credential and return its id plus the plaintext secret.
- * Credentials live on the owning account: the JMAP `accountId` argument selects
- * the owner (`crates/jmap/src/registry/mapping/account.rs:346-515`), and the
- * server returns `{id, secret}` (`account.rs:451-460,490-499`).
- * The secret is shown once — use it now: an app password secret authenticates as
- * `Bearer` (API key) or Basic password (app password) and cannot be read back.
- * (`docs/local-instance.md`.)
- */
 export async function appPasswordCreate(
   options: AppPasswordCreateOptions,
 ): PromiseResult<{ id: string; secret: string }> {

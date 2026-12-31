@@ -8,10 +8,6 @@ import {
   visitorBookingTokenSchema,
 } from "./visitorBookingSchemas.js"
 
-/**
- * Options for `visitorBookingSlots`. Address the page by `path`, or by `link` (private invitation), or by
- * `manage` (token of an existing booking, to reschedule it). `from`/`to` are Unix seconds, `duration` is seconds.
- */
 export const visitorBookingSlotsOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   path: a.optional(a.string()),

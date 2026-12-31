@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DkimSignatureSetOptions, dkimSignatureSetOptionsSchema } from "./dkimSignatureSetOptionsSchema.js"
 
-/**
- * `x:DkimSignature/set` — create, update and/or destroy DKIM signature used to sign outgoing email messages.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function dkimSignatureSet(
   options: DkimSignatureSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

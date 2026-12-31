@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MaskedEmailCreateOptions, maskedEmailCreateOptionsSchema } from "./maskedEmailCreateOptionsSchema.js"
 
-/**
- * `x:MaskedEmail/set` create — create one directory MaskedEmail entry.
- * The payload follows `RegistryMaskedEmailCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function maskedEmailCreate(options: MaskedEmailCreateOptions): PromiseResult<RegistryCreated> {
   const op = "maskedEmailCreate"
   const parsed = a.safeParse(maskedEmailCreateOptionsSchema, options)

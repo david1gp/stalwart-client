@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SpamRuleSetOptions, spamRuleSetOptionsSchema } from "./spamRuleSetOptionsSchema.js"
 
-/**
- * `x:SpamRule/set` — Defines a spam filter rule for message classification.
- */
 export async function spamRuleSet(options: SpamRuleSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "spamRuleSet"
   const parsed = a.safeParse(spamRuleSetOptionsSchema, options)

@@ -8,7 +8,6 @@ import { type MailboxChangesOptions, mailboxChangesOptionsSchema } from "./mailb
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Mailbox/changes` — created/updated/destroyed mailbox ids since `sinceState`. */
 export async function mailboxChanges(options: MailboxChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "mailboxChanges"
   const parsed = a.safeParse(mailboxChangesOptionsSchema, options)

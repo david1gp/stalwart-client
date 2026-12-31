@@ -8,9 +8,6 @@ import {
   mtaDeliveryScheduleGetOptionsSchema,
 } from "./mtaDeliveryScheduleGetOptionsSchema.js"
 
-/**
- * `x:MtaDeliverySchedule/get` — fetch retry and notification intervals for message delivery by id (all of them when `ids` is omitted).
- */
 export async function mtaDeliveryScheduleGet(
   options: MtaDeliveryScheduleGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaDeliverySchedule"]>> {

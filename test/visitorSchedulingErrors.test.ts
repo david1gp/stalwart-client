@@ -19,7 +19,6 @@ afterEach(() => {
   mock = undefined
 })
 
-/** Every request gets the same HTTP status line and body. Objects are sent as JSON, strings as raw text. */
 function replyWith(status: number, statusText: string, body: unknown) {
   mock = fetchMockCreate(
     () =>

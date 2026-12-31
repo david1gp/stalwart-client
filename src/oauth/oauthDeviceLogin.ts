@@ -16,15 +16,6 @@ function oauthTokenErrorCode(errorData: string | null | undefined): string | und
   }
 }
 
-/**
- * Full OAuth device login as tokens.
- *
- * Starts the flow with `oauthDeviceAuthorize`, approves the `user_code` with
- * the account credentials (`oauthDeviceApprove`, i.e. `POST /api/auth` type
- * `authDevice`), then polls `POST /auth/token` (`device_code` grant) until
- * the server issues tokens. `authorization_pending`/`slow_down` responses
- * continue the loop; any other token error ends it.
- */
 export async function oauthDeviceLogin(options: OauthDeviceLoginOptions): PromiseResult<OAuthTokenGranted> {
   const op = "oauthDeviceLogin"
   const parsed = a.safeParse(oauthDeviceLoginOptionsSchema, options)

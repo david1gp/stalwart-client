@@ -3,11 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 import { visitorSchedulingBearerSchema } from "../visitorSchedulingBearerSchema.js"
 import { visitorBookingTokenSchema } from "./visitorBookingSchemas.js"
 
-/**
- * Options for `visitorBookingCancel` (`CancelRequest`). `reason` must be one of the `BookingCancelReason` values
- * (`notNeeded`, `other`, `scheduleConflict`, `wentElsewhere`); the page's `cancelReason` mode decides whether it is
- * required. `message` is an optional note to the host.
- */
 export const visitorBookingCancelOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   token: visitorBookingTokenSchema,

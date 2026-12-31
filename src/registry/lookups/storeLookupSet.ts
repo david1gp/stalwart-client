@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type StoreLookupSetOptions, storeLookupSetOptionsSchema } from "./storeLookupSetOptionsSchema.js"
 
-/**
- * `x:StoreLookup/set` — Defines an external store used for lookups.
- */
 export async function storeLookupSet(options: StoreLookupSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "storeLookupSet"
   const parsed = a.safeParse(storeLookupSetOptionsSchema, options)

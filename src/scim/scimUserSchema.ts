@@ -1,11 +1,5 @@
 import * as a from "valibot"
 
-/**
- * Loose `User` input for create/replace: known SCIM attributes are validated
- * while extension attributes (e.g. the enterprise `User` extension) pass
- * through untouched. `userName` is required — the server rejects create and
- * replace without it (`invalidValue`, `crates/scim/src/users/set.rs`).
- */
 export const scimUserSchema = a.looseObject({
   schemas: a.optional(a.array(a.string())),
   id: a.optional(a.string()),

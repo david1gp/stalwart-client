@@ -8,11 +8,6 @@ import type { FileNode } from "./FileNode.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
 import { type FileNodeSetOptions, fileNodeSetOptionsSchema } from "./fileNodeSetOptionsSchema.js"
 
-/**
- * `FileNode/set` — create, update and/or destroy file nodes. A create needs a
- * `name` (1–255 octets, `crates/jmap/src/file/set.rs:844`) and usually a
- * `blobId` uploaded first; sharing uses `shareWith` like address books.
- */
 export async function fileNodeSet(options: FileNodeSetOptions): PromiseResult<JmapSetResponse<FileNode>> {
   const op = "fileNodeSet"
   const parsed = a.safeParse(fileNodeSetOptionsSchema, options)

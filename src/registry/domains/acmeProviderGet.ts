@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type AcmeProviderGetOptions, acmeProviderGetOptionsSchema } from "./acmeProviderGetOptionsSchema.js"
 
-/**
- * `x:AcmeProvider/get` — fetch ACME provider for automatic TLS certificate management by id (all of them when `ids` is omitted).
- */
 export async function acmeProviderGet(
   options: AcmeProviderGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["AcmeProvider"]>> {

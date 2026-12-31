@@ -8,10 +8,6 @@ import {
   mtaInboundThrottleSetOptionsSchema,
 } from "./mtaInboundThrottleSetOptionsSchema.js"
 
-/**
- * `x:MtaInboundThrottle/set` — create, update and/or destroy inbound rate limit rule for SMTP connections.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaInboundThrottleSet(
   options: MtaInboundThrottleSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

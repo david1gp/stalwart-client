@@ -1,4 +1,3 @@
-/** Minimal JMAP Session shape (RFC 8620 §2): only fields the client core needs. */
 export type JmapSession = {
   capabilities: Record<string, unknown>
   accounts: Record<

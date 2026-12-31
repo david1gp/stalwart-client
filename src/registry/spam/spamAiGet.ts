@@ -5,9 +5,6 @@ import type { RegistrySpamAi } from "../generated/RegistrySpamAi.js"
 import { registryGet } from "../registryGet.js"
 import { type SpamAiGetOptions, spamAiGetOptionsSchema } from "./spamAiGetOptionsSchema.js"
 
-/**
- * `x:SpamAi/get` — Configures the AI spam classifier (enterprise schema; Enable needs an AiModel id).
- */
 export async function spamAiGet(options: SpamAiGetOptions): PromiseResult<JmapGetResponse<RegistrySpamAi>> {
   const op = "spamAiGet"
   const parsed = a.safeParse(spamAiGetOptionsSchema, options)

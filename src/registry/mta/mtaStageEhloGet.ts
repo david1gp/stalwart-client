@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaStageEhloGetOptions, mtaStageEhloGetOptionsSchema } from "./mtaStageEhloGetOptionsSchema.js"
 
-/**
- * `x:MtaStageEhlo/get` — fetch EHLO command requirements and validation by id (all of them when `ids` is omitted).
- */
 export async function mtaStageEhloGet(
   options: MtaStageEhloGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaStageEhlo"]>> {

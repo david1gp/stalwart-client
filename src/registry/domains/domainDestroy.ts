@@ -5,12 +5,6 @@ import { dkimSignatureSet } from "./dkimSignatureSet.js"
 import { type DomainDestroyOptions, domainDestroyOptionsSchema } from "./domainDestroyOptionsSchema.js"
 import { domainSet } from "./domainSet.js"
 
-/**
- * Destroy an `x:Domain` and the `x:DkimSignature` objects the server
- * auto-provisioned for it. Creating a Domain provisions signatures that block
- * its destroy with `objectIsLinked`, so those are queried by `domainId` and
- * destroyed first, then the domain itself.
- */
 export async function domainDestroy(
   options: DomainDestroyOptions,
 ): PromiseResult<{ destroyed: string; destroyedSignatures: string[] }> {

@@ -9,10 +9,6 @@ import {
   shareNotificationChangesOptionsSchema,
 } from "./shareNotificationChangesOptionsSchema.js"
 
-/**
- * `ShareNotification/changes` — poll share notification changes since
- * `sinceState` (usually the `state` from a previous `ShareNotification/get`).
- */
 export async function shareNotificationChanges(
   options: ShareNotificationChangesOptions,
 ): PromiseResult<JmapChangesResponse> {

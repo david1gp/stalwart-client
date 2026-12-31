@@ -1,6 +1,5 @@
 import type { JmapSetError } from "./jmapSetError.js"
 
-/** Standard JMAP `Set` response envelope. */
 export type JmapSetResponse<T = unknown> = {
   accountId?: string | number
   oldState?: string

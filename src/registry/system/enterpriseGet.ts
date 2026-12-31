@@ -5,10 +5,6 @@ import type { RegistryEnterprise } from "../generated/RegistryEnterprise.js"
 import { registryGet } from "../registryGet.js"
 import { type EnterpriseGetOptions, enterpriseGetOptionsSchema } from "./enterpriseGetOptionsSchema.js"
 
-/**
- * `x:Enterprise/get` — read the enterprise licensing and branding singleton.
- * Readable on the community edition (license fields are empty there).
- */
 export async function enterpriseGet(
   options: EnterpriseGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryEnterprise & { id: string }>> {

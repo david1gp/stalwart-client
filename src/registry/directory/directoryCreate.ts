@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DirectoryCreateOptions, directoryCreateOptionsSchema } from "./directoryCreateOptionsSchema.js"
 
-/**
- * `x:Directory/set` create — create one directory Directory entry.
- * The payload follows `RegistryDirectoryCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function directoryCreate(options: DirectoryCreateOptions): PromiseResult<RegistryCreated> {
   const op = "directoryCreate"
   const parsed = a.safeParse(directoryCreateOptionsSchema, options)

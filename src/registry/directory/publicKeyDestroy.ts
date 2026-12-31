@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type PublicKeyDestroyOptions, publicKeyDestroyOptionsSchema } from "./publicKeyDestroyOptionsSchema.js"
 
-/**
- * `x:PublicKey/set` destroy — destroy one directory PublicKey entry by id.
- */
 export async function publicKeyDestroy(
   options: PublicKeyDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

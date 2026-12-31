@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type HttpSetOptions, httpSetOptionsSchema } from "./httpSetOptionsSchema.js"
 
-/**
- * `x:Http/set` — patch the HTTP server settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function httpSet(options: HttpSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "httpSet"
   const parsed = a.safeParse(httpSetOptionsSchema, options)

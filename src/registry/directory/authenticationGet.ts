@@ -5,9 +5,6 @@ import type { RegistryAuthentication } from "../generated/RegistryAuthentication
 import { registryGet } from "../registryGet.js"
 import { type AuthenticationGetOptions, authenticationGetOptionsSchema } from "./authenticationGetOptionsSchema.js"
 
-/**
- * `x:Authentication/get` — fetch the singleton Authentication object.
- */
 export async function authenticationGet(
   options: AuthenticationGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAuthentication & { id: string }>> {

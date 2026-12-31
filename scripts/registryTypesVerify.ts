@@ -1,18 +1,5 @@
 #!/usr/bin/env bun
 
-/**
- * Verify the generated registry types against the LOCAL Stalwart instance.
- *
- * - Reads credentials from ops/local-stalwart/.env.local (never touches any
- *   non-loopback host; refuses to run otherwise).
- * - For each listed object: `x:<T>/query` first (non-singletons), then
- *   `x:<T>/get`, and checks every returned property key against the property
- *   list parsed from the generated `src/registry/generated/*.ts` sources.
- * - Does one create -> destroy round trip of a throwaway Domain shaped like
- *   `RegistryDomainCreate` to validate the create-type rules.
- * - Raw `fetch` only; no `src/` imports (generated files are read as text).
- */
-
 import { randomBytes } from "node:crypto"
 import { readdir, readFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
@@ -90,19 +77,14 @@ function generatedPropKeys(files: Map<string, string>, file: string, seen: Set<s
     throw new Error(`verify: generated file missing: ${file}`)
   }
   const keys = new Set<string>()
-  // Union file: `({ "@type": "X" } & RegistryMember)` or `{ "@type": "X" }`.
   if (content.includes(`"@type"`)) {
     keys.add("@type")
   }
-  // NOTE: literal spaces only (` {2}` miscompiles on this runtime) and
-  // character classes instead of `\{`/`\}` punctuation escapes.
   for (const match of content.matchAll(/[{] "@type": "[^"]+" [}] & ([A-Za-z_][A-Za-z0-9_]*)[)]/g)) {
     for (const key of generatedPropKeys(files, `${match[1]}.ts`, seen)) {
       keys.add(key)
     }
   }
-  // Interface file: two literal spaces then `propName:` / `propName?:`
-  // (note: `/^ {2} /` miscompiles on this runtime, so spell spaces out).
   for (const match of content.matchAll(/^ {2}([A-Za-z_][A-Za-z0-9_]*)(\?)?: /gm)) {
     keys.add(match[1] ?? "")
   }
@@ -179,17 +161,13 @@ for (const name of CHECK_OBJECTS) {
   }
 }
 
-// Create -> destroy round trip of a throwaway Domain.
 const suffix = randomBytes(3).toString("hex")
 const probeName = `typegen-min-${suffix}.test`
 const fullName = `typegen-${suffix}.test`
 
-// Probe: minimal input (spec rule says more is required; the server is known
-// to fill absent create props with defaults, so this documents behavior).
 const probeCreate = await jmapCall(baseUrl, auth, [
   ["x:Domain/set", { accountId, create: { d1: { name: probeName } } }, "c"],
 ])
-// a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
 const probeCreated = (probeCreate.methodResponses[0]?.[1] as { created?: Record<string, { id: string }> }).created?.[
   "d1"
 ]?.id
@@ -197,7 +175,6 @@ console.log(
   `- Domain minimal create {name}: ${probeCreated !== undefined ? `accepted (id ${probeCreated})` : "rejected"}`,
 )
 
-// Conformance: RegistryDomainCreate-shaped input (all required props set).
 const fullInput = {
   name: fullName,
   aliases: {},
@@ -209,7 +186,6 @@ const fullInput = {
   subAddressing: { "@type": "Enabled" },
 }
 const fullCreate = await jmapCall(baseUrl, auth, [["x:Domain/set", { accountId, create: { d2: fullInput } }, "c"]])
-// a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
 const fullCreated = (fullCreate.methodResponses[0]?.[1] as { created?: Record<string, { id: string }> }).created?.["d2"]
   ?.id
 if (fullCreated === undefined) {
@@ -218,7 +194,6 @@ if (fullCreated === undefined) {
 } else {
   console.log(`- Domain RegistryDomainCreate-shaped create: accepted (id ${fullCreated})`)
   const get = await jmapCall(baseUrl, auth, [["x:Domain/get", { accountId, ids: [fullCreated] }, "g"]])
-  // a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const item = ((get.methodResponses[0]?.[1] as { list?: Record<string, unknown>[] }).list ?? [])[0]
   if (item === undefined) {
     failures += 1
@@ -238,14 +213,10 @@ if (fullCreated === undefined) {
 
 const destroyIds = [probeCreated, fullCreated].filter((id) => id !== undefined)
 if (destroyIds.length > 0) {
-  // Creating a domain auto-provisions DkimSignature objects linked to it,
-  // which block the destroy with objectIsLinked: remove those first.
   const sigQuery = await jmapCall(baseUrl, auth, [["x:DkimSignature/query", { accountId, limit: 100 }, "q"]])
-  // a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const sigIds = (sigQuery.methodResponses[0]?.[1] as { ids?: string[] }).ids ?? []
   if (sigIds.length > 0) {
     const sigGet = await jmapCall(baseUrl, auth, [["x:DkimSignature/get", { accountId, ids: sigIds }, "g"]])
-    // a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
     const sigList = (sigGet.methodResponses[0]?.[1] as { list?: { id: string; domainId?: string }[] }).list ?? []
     const linked = sigList
       .filter((sig) => sig.domainId !== undefined && destroyIds.includes(sig.domainId))
@@ -256,7 +227,6 @@ if (destroyIds.length > 0) {
     }
   }
   const destroy = await jmapCall(baseUrl, auth, [["x:Domain/set", { accountId, destroy: destroyIds }, "c"]])
-  // a missing response must throw here (test/script fails loudly); `?.` would silently yield undefined
   const destroyed = (destroy.methodResponses[0]?.[1] as { destroyed?: string[] }).destroyed ?? []
   console.log(`- Domain destroy: ${destroyed.length}/${destroyIds.length} destroyed`)
   if (destroyed.length !== destroyIds.length) {

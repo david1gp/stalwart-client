@@ -13,18 +13,6 @@ import { type EmailSendOptions, emailSendOptionsSchema } from "./emailSendOption
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/**
- * Send a message with one batched JMAP request: resolve the identity, create
- * the Email in Drafts, then `EmailSubmission/set` with `onSuccessUpdateEmail`
- * moving it to Sent (verified shape in `docs/local-instance.md`).
- *
- * Stalwart resolves `onSuccessUpdateEmail` keys against the *submission*
- * creation ids (`success_email_ids`, `crates/jmap/src/submission/set.rs:77`),
- * and patches use JSON-pointer form — keyed `"#s1"` with
- * `mailboxIds/<sent>: true` / `mailboxIds/<drafts>: null` (see
- * `tests/src/jmap/compliance/submission.rs:296` and
- * `crates/jmap-proto/src/request/parser.rs:907`).
- */
 export async function emailSend(options: EmailSendOptions): PromiseResult<EmailSendResult> {
   const op = "emailSend"
   const parsed = a.safeParse(emailSendOptionsSchema, options)

@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MetadataSetOptions, metadataSetOptionsSchema } from "./metadataSetOptionsSchema.js"
 
-/**
- * `x:Metadata/set` — patch the object metadata settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function metadataSet(options: MetadataSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "metadataSet"
   const parsed = a.safeParse(metadataSetOptionsSchema, options)

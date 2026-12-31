@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Report object types that support destroy (all five report types). */
 export const reportDestroyOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   objectType: a.union([

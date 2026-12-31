@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaVirtualQueueSetOptions, mtaVirtualQueueSetOptionsSchema } from "./mtaVirtualQueueSetOptionsSchema.js"
 
-/**
- * `x:MtaVirtualQueue/set` — create, update and/or destroy virtual queue for organizing outbound message delivery.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaVirtualQueueSet(
   options: MtaVirtualQueueSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

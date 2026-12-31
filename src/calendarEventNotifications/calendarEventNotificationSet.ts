@@ -11,7 +11,6 @@ import {
   calendarEventNotificationSetOptionsSchema,
 } from "./calendarEventNotificationSetOptionsSchema.js"
 
-/** `CalendarEventNotification/set` — create, update and/or destroy notifications (destroy acknowledges them). */
 export async function calendarEventNotificationSet(
   options: CalendarEventNotificationSetOptions,
 ): PromiseResult<JmapSetResponse<CalendarEventNotification>> {

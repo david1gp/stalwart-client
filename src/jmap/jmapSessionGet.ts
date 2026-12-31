@@ -25,10 +25,6 @@ const jmapSessionResponseSchema = a.object({
   state: a.union([a.string(), a.number()]),
 })
 
-/**
- * `GET /jmap/session` — fetch the JMAP Session (RFC 8620 §2).
- * Uses the session cache when populated; call `jmapSessionCacheClear` to force a refetch.
- */
 export async function jmapSessionGet(options: {
   config: JmapClientConfig
   cache?: JmapSessionCache

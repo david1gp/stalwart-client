@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaStageConnectSetOptions, mtaStageConnectSetOptionsSchema } from "./mtaStageConnectSetOptionsSchema.js"
 
-/**
- * `x:MtaStageConnect/set` — create, update and/or destroy SMTP connection greeting and hostname settings.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaStageConnectSet(
   options: MtaStageConnectSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

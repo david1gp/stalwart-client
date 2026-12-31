@@ -7,7 +7,6 @@ import {
   autoconfigThunderbirdOptionsSchema,
 } from "./autoconfigThunderbirdOptionsSchema.js"
 
-/** Parsed autoconfig document plus the raw XML text. */
 export interface AutoconfigThunderbird {
   autoconfig: AutoconfigClientConfig
   raw: string
@@ -63,11 +62,6 @@ function autoconfigXmlParse(raw: string): AutoconfigClientConfig {
   }
 }
 
-/**
- * `GET /.well-known/autoconfig/mail/config-v1.1.xml?emailaddress=` — Thunderbird
- * autoconfig (`crates/http/src/request.rs:379`). Same document as the other two
- * autoconfig endpoints; returns the typed parsed document and the raw XML.
- */
 export async function autoconfigThunderbird(
   options: AutoconfigThunderbirdOptions,
 ): PromiseResult<AutoconfigThunderbird> {

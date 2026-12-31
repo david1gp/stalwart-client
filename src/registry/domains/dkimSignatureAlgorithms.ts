@@ -1,4 +1,3 @@
-/** DKIM signature algorithms supported by `x:DkimSignature/set`. */
 export const dkimSignatureAlgorithms = [
   "Dkim1Ed25519Sha256",
   "Dkim1RsaSha256",

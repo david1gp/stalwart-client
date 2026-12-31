@@ -71,9 +71,6 @@ describe("jmapUpload fills the uploadUrl template", () => {
     if (r.success) expect(r.data).toEqual({ accountId: "a1", blobId: "G123", type: "message/rfc822", size: 3 })
   })
 
-  // Stalwart v1.2.4 (crates/jmap/src/api/mod.rs, crates/http/src/request.rs:123-126 and 299-303): an
-  // account shared with the caller but not owned is 403 with the own-account hint; unknown or unshared
-  // accounts are 404 with the same hint (both were a generic 400 before v1.2.4).
   test("a foreign account returns 403 with the own-account hint", async () => {
     mock = fetchMockCreate((request) => {
       const url = new URL(request.url)

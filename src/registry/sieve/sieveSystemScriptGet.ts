@@ -8,9 +8,6 @@ import {
   sieveSystemScriptGetOptionsSchema,
 } from "./sieveSystemScriptGetOptionsSchema.js"
 
-/**
- * `x:SieveSystemScript/get` — Defines a system Sieve script executed by the server. Contents are compiled on set; failures surface as invalidProperties on contents. Source: crates/jmap/src/registry/mapping/sieve.rs.
- */
 export async function sieveSystemScriptGet(
   options: SieveSystemScriptGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySieveSystemScript>> {

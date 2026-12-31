@@ -1,11 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * `ContactCard/parse` arguments (`ParseRequest`,
- * `crates/jmap-proto/src/method/parse.rs`; needs the `contacts:parse`
- * capability, advertised on the session).
- */
 export const contactCardParseOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

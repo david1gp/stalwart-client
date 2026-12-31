@@ -8,10 +8,6 @@ import {
   mtaOutboundThrottleSetOptionsSchema,
 } from "./mtaOutboundThrottleSetOptionsSchema.js"
 
-/**
- * `x:MtaOutboundThrottle/set` — create, update and/or destroy outbound rate limit rule for message delivery.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaOutboundThrottleSet(
   options: MtaOutboundThrottleSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

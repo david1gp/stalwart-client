@@ -1,10 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/**
- * `x:Search/set` options. Singletons update under the `"singleton"` id with
- * a JMAP PatchObject (`RegistrySearch` fields).
- */
 export const searchSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   update: a.record(a.string(), a.record(a.string(), a.unknown())),

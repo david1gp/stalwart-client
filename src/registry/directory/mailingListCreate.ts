@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MailingListCreateOptions, mailingListCreateOptionsSchema } from "./mailingListCreateOptionsSchema.js"
 
-/**
- * `x:MailingList/set` create — create one directory MailingList entry.
- * The payload follows `RegistryMailingListCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function mailingListCreate(options: MailingListCreateOptions): PromiseResult<RegistryCreated> {
   const op = "mailingListCreate"
   const parsed = a.safeParse(mailingListCreateOptionsSchema, options)

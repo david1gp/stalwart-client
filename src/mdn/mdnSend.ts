@@ -7,17 +7,6 @@ import { mailAccountIdResolve } from "../mailboxes/mailAccountIdResolve.js"
 import type { MdnSendResponse } from "./MdnSendResponse.js"
 import { type MdnSendOptions, mdnSendOptionsSchema } from "./mdnSendOptionsSchema.js"
 
-/**
- * `MDN/send` — send message disposition notifications (RFC 9007 §4.2;
- * `crates/jmap-proto/src/method/mdn.rs:24-31`, handler at
- * `crates/jmap/src/mdn/send.rs`). `using` is core + mdn + mail: the generic
- * gate requires the `urn:ietf:params:jmap:mdn` capability and the handler
- * additionally requires `urn:ietf:params:jmap:mail`
- * (`crates/jmap/src/api/request.rs:756-770`). Account auto-resolution prefers
- * the `mdn` primary account with a `mail` primary fallback. Any `notSent`
- * entry makes the whole call a ResultErr, mirroring `jmapSetErrorCheck`
- * semantics for the standard `not*` maps.
- */
 export async function mdnSend(options: MdnSendOptions): PromiseResult<MdnSendResponse> {
   const op = "mdnSend"
   const parsed = a.safeParse(mdnSendOptionsSchema, options)

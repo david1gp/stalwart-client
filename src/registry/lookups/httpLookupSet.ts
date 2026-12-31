@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type HttpLookupSetOptions, httpLookupSetOptionsSchema } from "./httpLookupSetOptionsSchema.js"
 
-/**
- * `x:HttpLookup/set` — Defines an HTTP-based lookup list.
- */
 export async function httpLookupSet(options: HttpLookupSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "httpLookupSet"
   const parsed = a.safeParse(httpLookupSetOptionsSchema, options)

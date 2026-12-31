@@ -5,11 +5,6 @@ import type { RegistryMetadata } from "../generated/RegistryMetadata.js"
 import { registryGet } from "../registryGet.js"
 import { type MetadataGetOptions, metadataGetOptionsSchema } from "./metadataGetOptionsSchema.js"
 
-/**
- * `x:Metadata/get` — read the object metadata settings singleton
- * (JMAP metadata/privateMetadata, WebDAV dead properties, IMAP annotations:
- * limits, depth, vendor namespaces).
- */
 export async function metadataGet(
   options: MetadataGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMetadata & { id: string }>> {

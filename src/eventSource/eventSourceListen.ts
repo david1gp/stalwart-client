@@ -8,17 +8,6 @@ import { type EventSourceListenOptions, eventSourceListenOptionsSchema } from ".
 import type { EventSourceSubscription } from "./eventSourceSubscription.js"
 import { type JmapStateChange, jmapStateChangeSchema } from "./jmapStateChangeSchema.js"
 
-/**
- * `GET /jmap/eventsource` (RFC 8620 §7 SSE): subscribe to `StateChange` pushes.
- *
- * The URL comes from the session `eventSourceUrl` template
- * (`types`/`closeafter`/`ping`), joined onto the configured `baseUrl` origin
- * like `jmapApiUrlResolve` — the session host (e.g. `mail.example.test`) is
- * not necessarily reachable. Only `state` events are yielded (`ping` and
- * `calendarAlert` frames are skipped); the subscription ends when the server
- * closes the stream, the caller breaks out, `close()` runs, or `signal`
- * aborts.
- */
 export async function eventSourceListen(options: EventSourceListenOptions): PromiseResult<EventSourceSubscription> {
   const op = "eventSourceListen"
   const parsed = a.safeParse(eventSourceListenOptionsSchema, options)
@@ -45,8 +34,6 @@ export async function eventSourceListen(options: EventSourceListenOptions): Prom
     return createResultError(op, "Building the EventSource URL failed", String(error))
   }
 
-  // responseType "stream" sets Accept: text/event-stream; default auth attaches
-  // the Authorization header like every other JMAP call.
   const stream = await jmapHttpRequest({
     config,
     method: "GET",

@@ -1,6 +1,5 @@
 import type { EmailAddress } from "../emails/EmailAddress.js"
 
-/** A JMAP Identity (RFC 8621 §7; Stalwart `crates/jmap-proto/src/object/identity.rs`). */
 export type Identity = {
   id: string
   name?: string

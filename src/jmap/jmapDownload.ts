@@ -4,10 +4,6 @@ import type { JmapSession } from "./jmapSession.js"
 import { jmapSessionGet } from "./jmapSessionGet.js"
 import { jmapUrlTemplateFill } from "./jmapUrlTemplateFill.js"
 
-/**
- * Download a blob via the session's `downloadUrl` template
- * (`GET /jmap/download/{accountId}/{blobId}/{name}?accept=`).
- */
 export async function jmapDownload(options: {
   config: JmapClientConfig
   accountId: string

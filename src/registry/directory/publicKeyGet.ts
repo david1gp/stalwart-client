@@ -5,9 +5,6 @@ import type { RegistryPublicKey } from "../generated/RegistryPublicKey.js"
 import { registryGet } from "../registryGet.js"
 import { type PublicKeyGetOptions, publicKeyGetOptionsSchema } from "./publicKeyGetOptionsSchema.js"
 
-/**
- * `x:PublicKey/get` — fetch directory PublicKey entries by id.
- */
 export async function publicKeyGet(
   options: PublicKeyGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryPublicKey & { id: string }>> {

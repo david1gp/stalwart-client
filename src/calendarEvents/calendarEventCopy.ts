@@ -10,12 +10,6 @@ import { jmapSetErrorCheck } from "../jmap/jmapSetErrorCheck.js"
 import type { CalendarEvent } from "./CalendarEvent.js"
 import { type CalendarEventCopyOptions, calendarEventCopyOptionsSchema } from "./calendarEventCopyOptionsSchema.js"
 
-/**
- * `CalendarEvent/copy` — copy events from another account. Both account ids
- * are resolved independently; copying within one account is refused
- * server-side (`invalidArguments: "From accountId is equal to
- * fromAccountId"`, `crates/jmap/src/calendar_event/copy.rs:45-49`).
- */
 export async function calendarEventCopy(
   options: CalendarEventCopyOptions,
 ): PromiseResult<JmapCopyResponse<CalendarEvent>> {

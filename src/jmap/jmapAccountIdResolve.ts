@@ -1,10 +1,6 @@
 import type { JmapClientConfig } from "./jmapClientConfigSchema.js"
 import type { JmapSession } from "./jmapSession.js"
 
-/**
- * Resolve the accountId for a JMAP call: explicit `accountId` wins, then the
- * client config default, then the session's primary account for `capability`.
- */
 export function jmapAccountIdResolve(args: {
   accountId?: string
   config: Pick<JmapClientConfig, "accountId">

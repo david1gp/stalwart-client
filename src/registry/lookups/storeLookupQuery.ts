@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type StoreLookupQueryOptions, storeLookupQueryOptionsSchema } from "./storeLookupQueryOptionsSchema.js"
 
-/**
- * `x:StoreLookup/query` — Defines an external store used for lookups.
- */
 export async function storeLookupQuery(options: StoreLookupQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "storeLookupQuery"
   const parsed = a.safeParse(storeLookupQueryOptionsSchema, options)

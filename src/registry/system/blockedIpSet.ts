@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type BlockedIpSetOptions, blockedIpSetOptionsSchema } from "./blockedIpSetOptionsSchema.js"
 
-/**
- * `x:BlockedIp/set` — create, update and/or destroy blocked IP entries.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr
- * via `jmapSetErrorCheck`. Prefer `blockedIpAdd`/`blockedIpRemove`.
- */
 export async function blockedIpSet(options: BlockedIpSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "blockedIpSet"
   const parsed = a.safeParse(blockedIpSetOptionsSchema, options)

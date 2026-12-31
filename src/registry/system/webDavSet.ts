@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type WebDavSetOptions, webDavSetOptionsSchema } from "./webDavSetOptionsSchema.js"
 
-/**
- * `x:WebDav/set` — patch the WebDAV protocol settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function webDavSet(options: WebDavSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "webDavSet"
   const parsed = a.safeParse(webDavSetOptionsSchema, options)

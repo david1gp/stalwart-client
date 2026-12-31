@@ -6,7 +6,6 @@ import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { type CalendarQueryOptions, calendarQueryOptionsSchema } from "./calendarQueryOptionsSchema.js"
 
-/** `Calendar/query` — list calendar ids. */
 export async function calendarQuery(options: CalendarQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "calendarQuery"
   const parsed = a.safeParse(calendarQueryOptionsSchema, options)

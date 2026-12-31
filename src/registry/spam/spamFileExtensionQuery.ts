@@ -7,9 +7,6 @@ import {
   spamFileExtensionQueryOptionsSchema,
 } from "./spamFileExtensionQueryOptionsSchema.js"
 
-/**
- * `x:SpamFileExtension/query` — Defines a file extension classification rule for spam filtering.
- */
 export async function spamFileExtensionQuery(options: SpamFileExtensionQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "spamFileExtensionQuery"
   const parsed = a.safeParse(spamFileExtensionQueryOptionsSchema, options)

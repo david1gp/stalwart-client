@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaRouteGetOptions, mtaRouteGetOptionsSchema } from "./mtaRouteGetOptionsSchema.js"
 
-/**
- * `x:MtaRoute/get` — fetch routing rule for outbound message delivery by id (all of them when `ids` is omitted).
- */
 export async function mtaRouteGet(
   options: MtaRouteGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaRoute"]>> {

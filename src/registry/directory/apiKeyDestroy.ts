@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ApiKeyDestroyOptions, apiKeyDestroyOptionsSchema } from "./apiKeyDestroyOptionsSchema.js"
 
-/**
- * `x:ApiKey/set` destroy — destroy one directory ApiKey entry by id.
- */
 export async function apiKeyDestroy(options: ApiKeyDestroyOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "apiKeyDestroy"
   const parsed = a.safeParse(apiKeyDestroyOptionsSchema, options)

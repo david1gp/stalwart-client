@@ -8,10 +8,6 @@ import {
   visitorBookingManageOptionsSchema,
 } from "./visitorBookingManageOptionsSchema.js"
 
-/**
- * `POST /api/booking/manage` — read a booking with the `token` from the manage link, with the actions the visitor
- * may take (`crates/scheduling/src/booking/view.rs`). Anonymous. Rate-limited.
- */
 export async function visitorBookingManage(
   options: VisitorBookingManageOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingManageResponse> {

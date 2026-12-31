@@ -4,15 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OidcDiscoveryDocument } from "../oauth/OidcDiscoveryDocument.js"
 import { type ManagementDiscoverOptions, managementDiscoverOptionsSchema } from "./managementDiscoverOptionsSchema.js"
 
-/**
- * Discover the OIDC provider for an email address (`GET /api/discover/{email}`,
- * anonymous).
- *
- * Returns the owning directory's OIDC discovery document, or the server's own
- * document for local domains (`handle_discover_request` in
- * `crates/http/src/auth/oauth/auth.rs`), which shares the shape of
- * `OidcDiscoveryDocument`.
- */
 export async function managementDiscover(options: ManagementDiscoverOptions): PromiseResult<OidcDiscoveryDocument> {
   const op = "managementDiscover"
   const parsed = a.safeParse(managementDiscoverOptionsSchema, options)

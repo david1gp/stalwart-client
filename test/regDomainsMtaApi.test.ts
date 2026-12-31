@@ -1628,7 +1628,6 @@ describe("set errors and invalid options", () => {
     const r = await domainSet({ config: config.data, destroy: ["b"] })
     expect(r.success).toBe(false)
     if (!r.success) {
-      // The thin wrapper passes registrySet's error through, so the op names the detecting layer.
       expect(r.op).toBe("registrySet")
       expect(r.errorMessage).toContain("objectIsLinked")
       expect(JSON.parse(r.errorData ?? "{}").notDestroyed.b.type).toBe("objectIsLinked")

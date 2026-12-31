@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AppPasswordDestroyOptions, appPasswordDestroyOptionsSchema } from "./appPasswordDestroyOptionsSchema.js"
 
-/**
- * `x:AppPassword/set` destroy — destroy one directory AppPassword entry by id.
- */
 export async function appPasswordDestroy(
   options: AppPasswordDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

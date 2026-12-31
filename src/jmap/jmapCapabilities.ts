@@ -1,4 +1,3 @@
-/** Catalog of standard JMAP capability URNs (RFC 8620 + registered extensions). */
 export const jmapCapabilities = {
   core: "urn:ietf:params:jmap:core",
   mail: "urn:ietf:params:jmap:mail",

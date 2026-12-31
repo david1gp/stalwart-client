@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaStageRcptGetOptions, mtaStageRcptGetOptionsSchema } from "./mtaStageRcptGetOptionsSchema.js"
 
-/**
- * `x:MtaStageRcpt/get` — fetch RCPT TO stage processing and recipient validation by id (all of them when `ids` is omitted).
- */
 export async function mtaStageRcptGet(
   options: MtaStageRcptGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaStageRcpt"]>> {

@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaStageConnectGetOptions, mtaStageConnectGetOptionsSchema } from "./mtaStageConnectGetOptionsSchema.js"
 
-/**
- * `x:MtaStageConnect/get` — fetch SMTP connection greeting and hostname settings by id (all of them when `ids` is omitted).
- */
 export async function mtaStageConnectGet(
   options: MtaStageConnectGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaStageConnect"]>> {

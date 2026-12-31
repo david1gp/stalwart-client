@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type NetworkListenerSetOptions, networkListenerSetOptionsSchema } from "./networkListenerSetOptionsSchema.js"
 
-/**
- * `x:NetworkListener/set` — create, update and/or destroy network listener for accepting incoming connections.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function networkListenerSet(
   options: NetworkListenerSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

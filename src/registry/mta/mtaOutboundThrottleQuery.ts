@@ -7,9 +7,6 @@ import {
   mtaOutboundThrottleQueryOptionsSchema,
 } from "./mtaOutboundThrottleQueryOptionsSchema.js"
 
-/**
- * `x:MtaOutboundThrottle/query` — list outbound rate limit rule for message delivery ids with an optional filter/sort/page.
- */
 export async function mtaOutboundThrottleQuery(
   options: MtaOutboundThrottleQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

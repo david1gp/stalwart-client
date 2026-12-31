@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type BookingProfileSetOptions, bookingProfileSetOptionsSchema } from "./bookingProfileSetOptionsSchema.js"
 
-/**
- * `x:BookingProfile/set` — patch the singleton. Requires `sysBookingProfileUpdate`.
- * Any `notUpdated` entry becomes a ResultErr carrying the full SetResponse in `errorData`.
- */
 export async function bookingProfileSet(
   options: BookingProfileSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

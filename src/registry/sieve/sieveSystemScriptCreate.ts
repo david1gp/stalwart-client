@@ -8,11 +8,6 @@ import {
   sieveSystemScriptCreateOptionsSchema,
 } from "./sieveSystemScriptCreateOptionsSchema.js"
 
-/**
- * Create one `x:SieveSystemScript`. The server compiles `contents` and
- * failures surface as a ResultErr (`invalidProperties` on `contents`).
- * Source: `crates/jmap/src/registry/mapping/sieve.rs`.
- */
 export async function sieveSystemScriptCreate(
   options: SieveSystemScriptCreateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

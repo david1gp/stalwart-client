@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MemoryLookupKeySetOptions, memoryLookupKeySetOptionsSchema } from "./memoryLookupKeySetOptionsSchema.js"
 
-/**
- * `x:MemoryLookupKey/set` — Defines an in-memory lookup key for fast data access.
- */
 export async function memoryLookupKeySet(
   options: MemoryLookupKeySetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

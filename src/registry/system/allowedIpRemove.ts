@@ -3,10 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
 import { type AllowedIpRemoveOptions, allowedIpRemoveOptionsSchema } from "./allowedIpRemoveOptionsSchema.js"
 
-/**
- * Remove an allowed IP entry (`x:AllowedIp/set` destroy-only).
- * Tear down in reverse order anything `allowedIpAdd` created.
- */
 export async function allowedIpRemove(options: AllowedIpRemoveOptions): PromiseResult<true> {
   const op = "allowedIpRemove"
   const parsed = a.safeParse(allowedIpRemoveOptionsSchema, options)

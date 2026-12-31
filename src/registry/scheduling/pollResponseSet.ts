@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type PollResponseSetOptions, pollResponseSetOptionsSchema } from "./pollResponseSetOptionsSchema.js"
 
-/**
- * `x:PollResponse/set` — create, update and/or destroy objects. Requires
- * `sysPollResponseCreate`, `sysPollResponseUpdate` or `sysPollResponseDestroy`.
- * Any non-empty `notCreated`/`notUpdated`/`notDestroyed` entry makes the whole call a ResultErr
- * carrying the full SetResponse in `errorData`.
- */
 export async function pollResponseSet(
   options: PollResponseSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

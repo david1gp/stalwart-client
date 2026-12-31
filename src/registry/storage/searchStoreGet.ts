@@ -5,11 +5,6 @@ import type { RegistrySearchStore } from "../generated/RegistrySearchStore.js"
 import { registryGet } from "../registryGet.js"
 import { type SearchStoreGetOptions, searchStoreGetOptionsSchema } from "./searchStoreGetOptionsSchema.js"
 
-/**
- * `x:SearchStore/get` — fetch the full-text search backend singleton
- * (`Default`, `ElasticSearch`, `Meilisearch`, `FoundationDb`, `PostgreSql`
- * or `MySql`). Read-only in practice: repointing the store breaks the server.
- */
 export async function searchStoreGet(
   options: SearchStoreGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySearchStore>> {

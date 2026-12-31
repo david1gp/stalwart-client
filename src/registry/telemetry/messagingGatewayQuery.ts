@@ -7,11 +7,6 @@ import {
   messagingGatewayQueryOptionsSchema,
 } from "./messagingGatewayQueryOptionsSchema.js"
 
-/**
- * `x:MessagingGateway/query` — list messaging gateway ids (enterprise-only).
- * Standard registry filters (property equality and `Is*` comparisons).
- * Requires `sysMessagingGatewayQuery`.
- */
 export async function messagingGatewayQuery(options: MessagingGatewayQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "messagingGatewayQuery"
   const parsed = a.safeParse(messagingGatewayQueryOptionsSchema, options)

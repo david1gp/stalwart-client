@@ -9,10 +9,6 @@ import { type IdentitySetOptions, identitySetOptionsSchema } from "./identitySet
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/**
- * `Identity/set` — create, update and/or destroy sending identities. Any
- * `not*` entry makes the whole call a ResultErr via `jmapSetErrorCheck`.
- */
 export async function identitySet(options: IdentitySetOptions): PromiseResult<JmapSetResponse<Identity>> {
   const op = "identitySet"
   const parsed = a.safeParse(identitySetOptionsSchema, options)

@@ -9,15 +9,6 @@ import {
   accountPasswordChangeOptionsSchema,
 } from "./accountPasswordChangeOptionsSchema.js"
 
-/**
- * Change the caller's own password: `x:AccountPassword/set` on id
- * `"singleton"` with `{secret, currentSecret}`.
- * Omit `accountId` to change the authenticated user's own password (the
- * server fills in the caller account for registry methods). A wrong
- * `currentSecret` is `notUpdated/forbidden "Current secret is incorrect."`
- * (`crates/jmap/src/registry/mapping/account.rs:236-260`); repeated wrong
- * guesses trip fail2ban, so callers must not retry blindly.
- */
 export async function accountPasswordChange(
   options: AccountPasswordChangeOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

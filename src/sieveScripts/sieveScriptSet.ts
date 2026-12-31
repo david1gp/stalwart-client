@@ -8,11 +8,6 @@ import type { SieveScript } from "./SieveScript.js"
 import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
 import { type SieveScriptSetOptions, sieveScriptSetOptionsSchema } from "./sieveScriptSetOptionsSchema.js"
 
-/**
- * `SieveScript/set` — create, update and/or destroy Sieve scripts. `create`
- * entries take `{name, blobId}`; `onSuccessActivateScript` activates a script
- * on success (`crates/jmap/src/sieve/set.rs:353-388`).
- */
 export async function sieveScriptSet(options: SieveScriptSetOptions): PromiseResult<JmapSetResponse<SieveScript>> {
   const op = "sieveScriptSet"
   const parsed = a.safeParse(sieveScriptSetOptionsSchema, options)

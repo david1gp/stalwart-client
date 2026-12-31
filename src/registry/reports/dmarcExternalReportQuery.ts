@@ -7,14 +7,6 @@ import {
   dmarcExternalReportQueryOptionsSchema,
 } from "./dmarcExternalReportQueryOptionsSchema.js"
 
-/**
- * `x:DmarcExternalReport/query` — list stored inbound DMARC aggregate report ids.
- * Supported filters (`crates/jmap/src/registry/mapping/report.rs:279-330`):
- * `text`, `memberTenantId`, `totalFailedSessions` (plus `IsGreaterThan`,
- * `IsGreaterThanOrEqual`, `IsLessThan`, `IsLessThanOrEqual` variants),
- * `totalSuccessfulSessions` (plus `Is*` variants) and `expiresAt` (plus `Is*`
- * variants, UTC date-time strings).
- */
 export async function dmarcExternalReportQuery(
   options: DmarcExternalReportQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

@@ -6,10 +6,6 @@ import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
 import { type FileNodeChangesOptions, fileNodeChangesOptionsSchema } from "./fileNodeChangesOptionsSchema.js"
 
-/**
- * `FileNode/changes` — poll file node changes since `sinceState` (usually the
- * `state` from a previous `FileNode/get`).
- */
 export async function fileNodeChanges(options: FileNodeChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "fileNodeChanges"
   const parsed = a.safeParse(fileNodeChangesOptionsSchema, options)

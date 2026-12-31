@@ -8,9 +8,6 @@ import {
   spamDnsblSettingsGetOptionsSchema,
 } from "./spamDnsblSettingsGetOptionsSchema.js"
 
-/**
- * `x:SpamDnsblSettings/get` — Configures DNSBL query limits for spam filtering.
- */
 export async function spamDnsblSettingsGet(
   options: SpamDnsblSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpamDnsblSettings>> {

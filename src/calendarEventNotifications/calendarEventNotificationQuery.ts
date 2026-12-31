@@ -9,7 +9,6 @@ import {
   calendarEventNotificationQueryOptionsSchema,
 } from "./calendarEventNotificationQueryOptionsSchema.js"
 
-/** `CalendarEventNotification/query` — list notification ids matching a filter. */
 export async function calendarEventNotificationQuery(
   options: CalendarEventNotificationQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

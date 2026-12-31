@@ -7,11 +7,6 @@ import {
   tlsInternalReportQueryOptionsSchema,
 } from "./tlsInternalReportQueryOptionsSchema.js"
 
-/**
- * `x:TlsInternalReport/query` — list outbound TLS aggregate reports pending delivery.
- * Supported filter (`crates/jmap/src/registry/mapping/report.rs:240-278`):
- * `domain` (equality only).
- */
 export async function tlsInternalReportQuery(options: TlsInternalReportQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "tlsInternalReportQuery"
   const parsed = a.safeParse(tlsInternalReportQueryOptionsSchema, options)

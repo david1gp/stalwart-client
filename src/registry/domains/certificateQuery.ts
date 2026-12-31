@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type CertificateQueryOptions, certificateQueryOptionsSchema } from "./certificateQueryOptionsSchema.js"
 
-/**
- * `x:Certificate/query` — list TLS certificate and its associated private key ids with an optional filter/sort/page.
- */
 export async function certificateQuery(options: CertificateQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "certificateQuery"
   const parsed = a.safeParse(certificateQueryOptionsSchema, options)

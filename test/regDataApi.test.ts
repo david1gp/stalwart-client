@@ -63,7 +63,6 @@ import { tracingStoreSet } from "../src/registry/telemetry/tracingStoreSet.js"
 import { webHookGet } from "../src/registry/telemetry/webHookGet.js"
 import { webHookQuery } from "../src/registry/telemetry/webHookQuery.js"
 import { webHookSet } from "../src/registry/telemetry/webHookSet.js"
-// Load the CLI route maps so import-time wiring errors surface here.
 import "../src/registry/reports/cli/reportsCommands.js"
 import "../src/registry/storage/cli/storageCommands.js"
 import "../src/registry/telemetry/cli/telemetryCommands.js"

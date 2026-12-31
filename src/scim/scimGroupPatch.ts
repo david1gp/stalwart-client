@@ -6,11 +6,6 @@ import { scimRequest } from "./scimRequest.js"
 
 const scimPatchOpSchemaUrn = "urn:ietf:params:scim:api:messages:2.0:PatchOp"
 
-/**
- * `PATCH /scim/v2/Groups/{id}` — patch a group (RFC 7644 §3.5.2; answers `200`
- * with the updated resource; `crates/scim/src/groups/patch.rs`). At least one
- * operation is required; `remove` carries no `value`.
- */
 export async function scimGroupPatch(options: ScimGroupPatchOptions): PromiseResult<ScimGroup> {
   const op = "scimGroupPatch"
   const parsed = a.safeParse(scimGroupPatchOptionsSchema, options)

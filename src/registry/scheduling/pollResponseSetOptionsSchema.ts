@@ -3,10 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 const setPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `x:PollResponse/set` options. `create` entries use `RegistryPollResponseCreate`;
- * `update` is a JMAP PatchObject per id.
- */
 export const pollResponseSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), setPatchSchema)),

@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaMilterGetOptions, mtaMilterGetOptionsSchema } from "./mtaMilterGetOptionsSchema.js"
 
-/**
- * `x:MtaMilter/get` — fetch Milter filter endpoint for message processing by id (all of them when `ids` is omitted).
- */
 export async function mtaMilterGet(
   options: MtaMilterGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaMilter"]>> {

@@ -2,11 +2,6 @@ import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 import { visitorPollTokenSchema } from "./visitorPollSchemas.js"
 
-/**
- * Options for `visitorPollPrefs` (`PrefsRequest`). `token` is the edit or mailed prefs link. Omitted fields keep their
- * stored value. `mute` turns off votes, reminders and the final notice at once. `unsubscribeAll` is only honoured
- * for a mailed prefs link. `lang` picks the reply language. Anonymous.
- */
 export const visitorPollPrefsOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   token: visitorPollTokenSchema,

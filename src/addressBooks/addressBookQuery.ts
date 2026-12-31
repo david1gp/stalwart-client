@@ -6,7 +6,6 @@ import type { JmapQueryResponse } from "../jmap/jmapQueryResponse.js"
 import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
 import { type AddressBookQueryOptions, addressBookQueryOptionsSchema } from "./addressBookQueryOptionsSchema.js"
 
-/** `AddressBook/query` — list address book ids. */
 export async function addressBookQuery(options: AddressBookQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "addressBookQuery"
   const parsed = a.safeParse(addressBookQueryOptionsSchema, options)

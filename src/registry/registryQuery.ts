@@ -6,10 +6,6 @@ import { registryObjectTypes } from "./generated/registryObjectTypes.js"
 import { registryMethodName } from "./registryMethodName.js"
 import { type RegistryQueryOptions, registryQueryOptionsSchema } from "./registryQueryOptionsSchema.js"
 
-/**
- * `x:<ObjectType>/query` — list management object ids with an optional filter/sort/page.
- * Singletons have no `/query`; asking for one is a ResultErr without a request.
- */
 export async function registryQuery(options: RegistryQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "registryQuery"
   const parsed = a.safeParse(registryQueryOptionsSchema, options)

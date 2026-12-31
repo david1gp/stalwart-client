@@ -1,6 +1,5 @@
 import type { EmailAddress } from "./EmailAddress.js"
 
-/** A JMAP Email (RFC 8621 §4.1; Stalwart `crates/jmap-proto/src/object/email.rs`). */
 export type Email = {
   id: string
   blobId?: string
@@ -27,8 +26,6 @@ export type Email = {
   textBody?: readonly unknown[]
   htmlBody?: readonly unknown[]
   attachments?: readonly unknown[]
-  /** Shared metadata namespaces (draft-ietf-jmap-metadata; needs the metadata capability in `using`). */
   metadata?: Record<string, unknown>
-  /** Private metadata, visible only to the requesting user. */
   privateMetadata?: Record<string, unknown>
 }

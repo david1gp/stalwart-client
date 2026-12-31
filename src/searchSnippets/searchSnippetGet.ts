@@ -9,7 +9,6 @@ import { type SearchSnippetGetOptions, searchSnippetGetOptionsSchema } from "./s
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `SearchSnippet/get` — subject/preview snippets for the given email ids. */
 export async function searchSnippetGet(
   options: SearchSnippetGetOptions,
 ): PromiseResult<JmapGetResponse<SearchSnippet>> {

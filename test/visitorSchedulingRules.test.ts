@@ -22,7 +22,6 @@ afterEach(() => {
   mock = undefined
 })
 
-/** Answers each path with `{ now, ...extra }` so every route parses as a successful reply. */
 function okMock(extra: Record<string, unknown> = {}) {
   mock = fetchMockCreate(() => fetchMockJson({ now, ...extra }))
   return mock

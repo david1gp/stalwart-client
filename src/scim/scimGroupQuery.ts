@@ -5,14 +5,6 @@ import type { ScimListResponse } from "./ScimListResponse.js"
 import { type ScimGroupQueryOptions, scimGroupQueryOptionsSchema } from "./scimGroupQueryOptionsSchema.js"
 import { scimRequest } from "./scimRequest.js"
 
-/**
- * `GET /scim/v2/Groups` — list groups (RFC 7644 §3.4.2;
- * `crates/scim/src/request.rs:103`, `crates/scim/src/query/mod.rs`).
- *
- * Needs `Bearer` auth (a Stalwart API key with `ScimAccess`); HTTP Basic is
- * rejected by the server. On community servers every SCIM route answers `403`
- * SCIM JSON (`crates/scim/src/auth.rs`), which surfaces as a `ResultErr`.
- */
 export async function scimGroupQuery(options: ScimGroupQueryOptions): PromiseResult<ScimListResponse<ScimGroup>> {
   const op = "scimGroupQuery"
   const parsed = a.safeParse(scimGroupQueryOptionsSchema, options)

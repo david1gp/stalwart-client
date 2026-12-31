@@ -7,7 +7,6 @@ import type { ContactCard } from "./ContactCard.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import { type ContactCardGetOptions, contactCardGetOptionsSchema } from "./contactCardGetOptionsSchema.js"
 
-/** `ContactCard/get` — fetch JSContact cards by id. */
 export async function contactCardGet(options: ContactCardGetOptions): PromiseResult<JmapGetResponse<ContactCard>> {
   const op = "contactCardGet"
   const parsed = a.safeParse(contactCardGetOptionsSchema, options)

@@ -3,10 +3,6 @@ import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSch
 
 const setPatchSchema = a.record(a.string(), a.unknown())
 
-/**
- * `x:Tracer/set` options. `create` entries use `RegistryTracerCreate`
- * (`@type` + variant fields); `update` is a JMAP PatchObject per id.
- */
 export const tracerSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), setPatchSchema)),

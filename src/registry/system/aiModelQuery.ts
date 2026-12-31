@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type AiModelQueryOptions, aiModelQueryOptionsSchema } from "./aiModelQueryOptionsSchema.js"
 
-/**
- * `x:AiModel/query` — list AI model endpoint ids with an optional
- * flat AND filter.
- */
 export async function aiModelQuery(options: AiModelQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "aiModelQuery"
   const parsed = a.safeParse(aiModelQueryOptionsSchema, options)

@@ -9,10 +9,8 @@ export const actionClassifySpamOptionsSchema = a.object({
   envFromParameters: a.optional(
     a.picklist(["binaryMime", "bit7", "bit8Mime - 8-bit MIME message content", "smtpUtf8"]),
   ),
-  /** RCPT TO addresses as a set (`{"user@example.test": true}`). */
   envRcptTo: a.record(a.string(), a.literal(true)),
   isTls: a.optional(a.boolean()),
-  /** Raw email message to classify. */
   message: a.pipe(a.string(), a.minLength(1)),
   remoteIp: a.pipe(a.string(), a.minLength(1)),
   accountId: a.optional(a.string()),

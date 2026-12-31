@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MailingListUpdateOptions, mailingListUpdateOptionsSchema } from "./mailingListUpdateOptionsSchema.js"
 
-/**
- * `x:MailingList/set` update — update one directory MailingList entry by id.
- */
 export async function mailingListUpdate(
   options: MailingListUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

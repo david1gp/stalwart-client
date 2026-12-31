@@ -4,7 +4,6 @@ import { jmapMethodCall } from "../jmap/jmapMethodCall.js"
 import type { JmapMethodCallOptions } from "../jmap/jmapMethodCallOptions.js"
 import { stalwartCapabilityResolver } from "./stalwartCapabilityResolver.js"
 
-/** Single JMAP method call with the Stalwart resolver pre-wired. Method-level `error` → ResultErr. */
 export async function stalwartMethodCall<T = unknown>(
   options: Omit<JmapMethodCallOptions, "config" | "capabilityResolvers"> & {
     config: JmapClientConfig

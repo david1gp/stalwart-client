@@ -3,11 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
 import { type BlockedIpAddOptions, blockedIpAddOptionsSchema } from "./blockedIpAddOptionsSchema.js"
 
-/**
- * Block an IP address or network range (`x:BlockedIp/set` create-only).
- * The server defaults `reason` to `"manual"`; returns the created entry id.
- * Never block 127.0.0.1, ::1 or the deployment's public IP.
- */
 export async function blockedIpAdd(options: BlockedIpAddOptions): PromiseResult<string> {
   const op = "blockedIpAdd"
   const parsed = a.safeParse(blockedIpAddOptionsSchema, options)

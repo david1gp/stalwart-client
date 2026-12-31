@@ -19,7 +19,6 @@ function routePaths(map: RouteMap<CommandContext>, prefix: string[] = []): strin
 
 const now = 1_800_000_000
 
-/** Replies keyed by request path; every visitor route answers with the server clock at least. */
 const replies: Record<string, unknown> = {
   "/api/pow": { now, challenge: "c1", difficulty: 16, expires: now + 300 },
   "/api/booking/hold": { now, hold: "h1", expires: now + 600, start: 1_800_003_600, end: 1_800_005_400, host: null },
@@ -31,7 +30,6 @@ const replies: Record<string, unknown> = {
   "/api/signin/discover": { now, provider: "local", issuer: "https://mail.example.com" },
 }
 
-/** The admin token is set in the environment on purpose: visitor calls must never send it. */
 const ADMIN_TOKEN = "API_admin_must_not_leak"
 
 async function runVisitor(
@@ -63,7 +61,6 @@ async function runVisitor(
   }
 }
 
-/** Every request must be free of the admin token, in headers and in the body. */
 function expectNoAdminToken(sent: FetchMockRequest[]) {
   for (const request of sent) {
     expect(JSON.stringify(request.headers)).not.toContain(ADMIN_TOKEN)

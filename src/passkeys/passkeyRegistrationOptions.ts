@@ -10,14 +10,6 @@ import {
   passkeyRegistrationOptionsSchema,
 } from "./passkeyRegistrationOptionsSchema.js"
 
-/**
- * `x:Passkey/registrationOptions` — fetch WebAuthn creation options for
- * registering a passkey (`crates/jmap-proto/src/method/passkey.rs`, handler
- * at `crates/jmap/src/registry/mapping/passkey.rs`). `using` is exactly core
- * + `urn:stalwart:jmap` via `stalwartMethodCall`. The returned `publicKey`
- * options belong to the caller's WebAuthn ceremony (browser or platform);
- * this client never performs that ceremony.
- */
 export async function passkeyRegistrationOptions(
   options: PasskeyRegistrationOptionsOptions,
 ): PromiseResult<PasskeyRegistrationOptionsResponse> {

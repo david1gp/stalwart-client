@@ -1,4 +1,3 @@
-/** Standard JMAP `Changes` response envelope. */
 export type JmapChangesResponse = {
   accountId: string | number
   oldState: string

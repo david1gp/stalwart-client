@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type TenantCreateOptions, tenantCreateOptionsSchema } from "./tenantCreateOptionsSchema.js"
 
-/**
- * `x:Tenant/set` create — create one directory Tenant entry.
- * The payload follows `RegistryTenantCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function tenantCreate(options: TenantCreateOptions): PromiseResult<RegistryCreated> {
   const op = "tenantCreate"
   const parsed = a.safeParse(tenantCreateOptionsSchema, options)

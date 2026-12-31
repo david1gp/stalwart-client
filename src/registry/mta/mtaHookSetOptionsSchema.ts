@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../../client/stalwartClientConfigSchema.js"
 
-/** Options for `mtaHookSet` (`x:<Type>/set`). At least one of `create`, `update` or `destroy` is required. */
 export const mtaHookSetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   create: a.optional(a.record(a.string(), a.record(a.string(), a.unknown()))),

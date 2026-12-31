@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type TenantDestroyOptions, tenantDestroyOptionsSchema } from "./tenantDestroyOptionsSchema.js"
 
-/**
- * `x:Tenant/set` destroy — destroy one directory Tenant entry by id.
- */
 export async function tenantDestroy(options: TenantDestroyOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "tenantDestroy"
   const parsed = a.safeParse(tenantDestroyOptionsSchema, options)

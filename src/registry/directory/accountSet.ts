@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AccountSetOptions, accountSetOptionsSchema } from "./accountSetOptionsSchema.js"
 
-/**
- * `x:Account/set` — create, update and/or destroy directory Account entries.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry makes the call a ResultErr.
- */
 export async function accountSet(options: AccountSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "accountSet"
   const parsed = a.safeParse(accountSetOptionsSchema, options)

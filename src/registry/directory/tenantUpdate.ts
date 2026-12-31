@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type TenantUpdateOptions, tenantUpdateOptionsSchema } from "./tenantUpdateOptionsSchema.js"
 
-/**
- * `x:Tenant/set` update — update one directory Tenant entry by id.
- */
 export async function tenantUpdate(options: TenantUpdateOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "tenantUpdate"
   const parsed = a.safeParse(tenantUpdateOptionsSchema, options)

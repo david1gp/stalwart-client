@@ -8,13 +8,6 @@ import {
   visitorPollOrganizerOptionsSchema,
 } from "./visitorPollOrganizerOptionsSchema.js"
 
-/**
- * `POST /api/poll/organizer` — run an organizer action on a poll (`crates/scheduling/src/poll/organizer.rs`).
- * Requires `bearer` of the organizer's account (mandatory, checked before any request). Without a valid bearer the
- * server answers `signInRequired` (401, `audience` `signedIn`, on `visitorError`), and a signed-in non-organizer gets
- * `forbidden` (403). Replies with the refreshed poll page plus what
- * the action did (`reminded`, `reason`, `invited`), or an empty reply after `delete`.
- */
 export async function visitorPollOrganizer(
   options: VisitorPollOrganizerOptions,
 ): VisitorSchedulingPromiseResult<VisitorPollOrganizerResponse> {

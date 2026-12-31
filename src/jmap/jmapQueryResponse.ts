@@ -1,4 +1,3 @@
-/** Standard JMAP `Query` response envelope. */
 export type JmapQueryResponse = {
   accountId: string | number
   queryState: string

@@ -6,11 +6,6 @@ import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimSearchAllOptions, scimSearchAllOptionsSchema } from "./scimSearchAllOptionsSchema.js"
 
-/**
- * `POST /scim/v2/.search` — search users and groups in one call
- * (`crates/scim/src/request.rs:187`, `crates/scim/src/query/mod.rs:113`).
- * Answers the usual `ListResponse` envelope mixing both resource types.
- */
 export async function scimSearchAll(
   options: ScimSearchAllOptions,
 ): PromiseResult<ScimListResponse<ScimUser | ScimGroup>> {

@@ -8,9 +8,6 @@ import {
   spamTrainingSampleGetOptionsSchema,
 } from "./spamTrainingSampleGetOptionsSchema.js"
 
-/**
- * `x:SpamTrainingSample/get` — Fetch spam classifier training samples by id. Source: crates/jmap/src/registry/mapping/spam_sample.rs.
- */
 export async function spamTrainingSampleGet(
   options: SpamTrainingSampleGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpamTrainingSample>> {

@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaTlsStrategyGetOptions, mtaTlsStrategyGetOptionsSchema } from "./mtaTlsStrategyGetOptionsSchema.js"
 
-/**
- * `x:MtaTlsStrategy/get` — fetch TLS security strategy for outbound connections by id (all of them when `ids` is omitted).
- */
 export async function mtaTlsStrategyGet(
   options: MtaTlsStrategyGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaTlsStrategy"]>> {

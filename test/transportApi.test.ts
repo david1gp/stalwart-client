@@ -36,7 +36,6 @@ function sseStreamResponse(body: string): Response {
 
 const stateFrame = 'event: state\ndata: {"@type":"StateChange","changed":{"c":{"Mailbox":"sm1"}}}\n\n'
 
-/** Minimal fake for `globalThis.WebSocket` with scripted open/message/close. */
 class FakeWebSocket {
   static OPEN = 1
   static CONNECTING = 0
@@ -145,8 +144,6 @@ describe("transport: eventSourceListen", () => {
       if (url.pathname === "/jmap/session") return fetchMockJson(jmapTestSessionCreate())
       return sseStreamResponse(stateFrame)
     })
-    // Re-open the stream: the mock closes after one frame, so emulate a hang
-    // by racing close() against the end instead.
     const subscription = await eventSourceListen({ config: testConfig(), types: "Mailbox" })
     expect(subscription.success).toBe(true)
     if (!subscription.success) return

@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaStageAuthSetOptions, mtaStageAuthSetOptionsSchema } from "./mtaStageAuthSetOptionsSchema.js"
 
-/**
- * `x:MtaStageAuth/set` — create, update and/or destroy SMTP authentication requirements and error handling.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaStageAuthSet(
   options: MtaStageAuthSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

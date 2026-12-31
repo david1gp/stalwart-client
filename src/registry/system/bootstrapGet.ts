@@ -5,12 +5,6 @@ import type { RegistryBootstrap } from "../generated/RegistryBootstrap.js"
 import { registryGet } from "../registryGet.js"
 import { type BootstrapGetOptions, bootstrapGetOptionsSchema } from "./bootstrapGetOptionsSchema.js"
 
-/**
- * `x:Bootstrap/get` — read the first-run setup singleton. Outside bootstrap
- * mode the server returns an empty list with `notFound: ["singleton"]`
- * (`crates/jmap/src/registry/mapping/bootstrap.rs`); only `x:Bootstrap/set`
- * is usable while bootstrapping.
- */
 export async function bootstrapGet(
   options: BootstrapGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryBootstrap & { id: string }>> {

@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SysAddressBookSetOptions, sysAddressBookSetOptionsSchema } from "./sysAddressBookSetOptionsSchema.js"
 
-/**
- * `x:AddressBook/set` — patch the address book server settings singleton.
- * Prefixed with `sys` because `addressBookSet` is the standard JMAP
- * `AddressBook/set` op. Any `notUpdated` entry becomes a ResultErr
- * via `jmapSetErrorCheck`.
- */
 export async function sysAddressBookSet(
   options: SysAddressBookSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

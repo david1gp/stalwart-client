@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type ApplicationSetOptions, applicationSetOptionsSchema } from "./applicationSetOptionsSchema.js"
 
-/**
- * `x:Application/set` — create, update and/or destroy web applications.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr
- * via `jmapSetErrorCheck`.
- */
 export async function applicationSet(options: ApplicationSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "applicationSet"
   const parsed = a.safeParse(applicationSetOptionsSchema, options)

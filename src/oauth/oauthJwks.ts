@@ -4,7 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthJwksSet } from "./OAuthJwksSet.js"
 import { type OauthJwksOptions, oauthJwksOptionsSchema } from "./oauthJwksOptionsSchema.js"
 
-/** Fetch the OIDC JSON Web Key Set (anonymous, safe). */
 export async function oauthJwks(options: OauthJwksOptions): PromiseResult<OAuthJwksSet> {
   const op = "oauthJwks"
   const parsed = a.safeParse(oauthJwksOptionsSchema, options)

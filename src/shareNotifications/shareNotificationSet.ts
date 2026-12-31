@@ -11,12 +11,6 @@ import {
   shareNotificationSetOptionsSchema,
 } from "./shareNotificationSetOptionsSchema.js"
 
-/**
- * `ShareNotification/set` — in practice only `destroy` (acknowledge a share).
- * Create/update always fail with `forbidden: "Cannot create/update share
- * notifications."` (`crates/jmap/src/share_notification/set.rs`) and surface
- * as a ResultErr via `jmapSetErrorCheck`.
- */
 export async function shareNotificationSet(
   options: ShareNotificationSetOptions,
 ): PromiseResult<JmapSetResponse<ShareNotification>> {

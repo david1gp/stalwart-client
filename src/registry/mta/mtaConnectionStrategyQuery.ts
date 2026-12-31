@@ -7,9 +7,6 @@ import {
   mtaConnectionStrategyQueryOptionsSchema,
 } from "./mtaConnectionStrategyQueryOptionsSchema.js"
 
-/**
- * `x:MtaConnectionStrategy/query` — list connection strategy for outbound message delivery ids with an optional filter/sort/page.
- */
 export async function mtaConnectionStrategyQuery(
   options: MtaConnectionStrategyQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

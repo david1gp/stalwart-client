@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type InMemoryStoreSetOptions, inMemoryStoreSetOptionsSchema } from "./inMemoryStoreSetOptionsSchema.js"
 
-/**
- * `x:InMemoryStore/set` — update the in-memory cache/lookup store singleton
- * (under the `"singleton"` id). Dangerous: repointing the store breaks the
- * server — mock-tested only, never run against a live instance.
- */
 export async function inMemoryStoreSet(
   options: InMemoryStoreSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type DomainQueryOptions, domainQueryOptionsSchema } from "./domainQueryOptionsSchema.js"
 
-/**
- * `x:Domain/query` — list email domain and its DNS, DKIM, and TLS certificate settings ids with an optional filter/sort/page.
- */
 export async function domainQuery(options: DomainQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "domainQuery"
   const parsed = a.safeParse(domainQueryOptionsSchema, options)

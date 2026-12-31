@@ -7,9 +7,6 @@ import {
   sieveUserScriptQueryOptionsSchema,
 } from "./sieveUserScriptQueryOptionsSchema.js"
 
-/**
- * `x:SieveUserScript/query` — Defines a global Sieve script available for user imports. Contents are compiled on set; failures surface as invalidProperties on contents. Source: crates/jmap/src/registry/mapping/sieve.rs.
- */
 export async function sieveUserScriptQuery(options: SieveUserScriptQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "sieveUserScriptQuery"
   const parsed = a.safeParse(sieveUserScriptQueryOptionsSchema, options)

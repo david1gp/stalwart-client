@@ -8,9 +8,6 @@ import {
   spamFileExtensionGetOptionsSchema,
 } from "./spamFileExtensionGetOptionsSchema.js"
 
-/**
- * `x:SpamFileExtension/get` — Defines a file extension classification rule for spam filtering.
- */
 export async function spamFileExtensionGet(
   options: SpamFileExtensionGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpamFileExtension>> {

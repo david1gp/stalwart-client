@@ -5,10 +5,6 @@ import type { RegistryPollResponse } from "../generated/RegistryPollResponse.js"
 import { registryGet } from "../registryGet.js"
 import { type PollResponseGetOptions, pollResponseGetOptionsSchema } from "./pollResponseGetOptionsSchema.js"
 
-/**
- * `x:PollResponse/get` — fetch by id (or all). One participant of a poll: an invitee, a voter, or both.
- * Requires `sysPollResponseGet`.
- */
 export async function pollResponseGet(
   options: PollResponseGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryPollResponse & { id: string }>> {

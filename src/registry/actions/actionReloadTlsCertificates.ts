@@ -6,10 +6,6 @@ import {
 } from "./actionReloadTlsCertificatesOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
 
-/**
- * Run the `ReloadTlsCertificates` management action. Reloads certificates
- * on live listeners; never run against a live instance in tests.
- */
 export async function actionReloadTlsCertificates(options: ActionReloadTlsCertificatesOptions): PromiseResult<string> {
   const op = "actionReloadTlsCertificates"
   const parsed = a.safeParse(actionReloadTlsCertificatesOptionsSchema, options)

@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaStageMailSetOptions, mtaStageMailSetOptionsSchema } from "./mtaStageMailSetOptionsSchema.js"
 
-/**
- * `x:MtaStageMail/set` — create, update and/or destroy MAIL FROM stage processing and sender validation.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaStageMailSet(
   options: MtaStageMailSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type CertificateSetOptions, certificateSetOptionsSchema } from "./certificateSetOptionsSchema.js"
 
-/**
- * `x:Certificate/set` — create, update and/or destroy TLS certificate and its associated private key.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function certificateSet(options: CertificateSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "certificateSet"
   const parsed = a.safeParse(certificateSetOptionsSchema, options)

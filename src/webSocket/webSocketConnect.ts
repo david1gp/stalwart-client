@@ -32,23 +32,6 @@ const webSocketRequestErrorSchema = a.object({
 
 const WEBSOCKET_TIMEOUT_MS = 30_000
 
-/**
- * `GET /jmap/ws` (RFC 8887): open a typed JMAP-over-WebSocket client.
- *
- * The URL comes from the session `urn:ietf:params:jmap:websocket` capability
- * (`crates/jmap-proto/src/request/capability.rs:415-425`), joined onto the
- * configured `baseUrl` origin like `jmapApiUrlResolve` (scheme `http(s)` →
- * `ws(s)`). Auth rides in the upgrade `Authorization` header — like the SSE
- * endpoint, `authenticate_headers` runs before the upgrade
- * (`crates/http/src/request.rs:219-226`, `crates/jmap/src/websocket/upgrade.rs:36-66`).
- *
- * Bun's `WebSocket` accepts `{protocols, headers}` as the second constructor
- * argument (verified on Bun v1.4.4: both the `jmap` subprotocol and the
- * `Authorization` header reach the server); the server does not require the
- * client to offer a subprotocol and always answers
- * `Sec-WebSocket-Protocol: jmap`
- * (`crates/http-proto/src/response.rs:253`).
- */
 export async function webSocketConnect(options: WebSocketConnectOptions): PromiseResult<JmapWebSocketClient> {
   const op = "webSocketConnect"
   const parsed = a.safeParse(webSocketConnectOptionsSchema, options)
@@ -186,9 +169,7 @@ export async function webSocketConnect(options: WebSocketConnectOptions): Promis
   if (!opened) {
     try {
       socket.close()
-    } catch {
-      // already closed
-    }
+    } catch {}
     return createResultError(op, "Opening the WebSocket failed (auth, network or timeout)")
   }
 
@@ -277,9 +258,7 @@ export async function webSocketConnect(options: WebSocketConnectOptions): Promis
       failPending("The WebSocket closed")
       try {
         socket.close()
-      } catch {
-        // already closed
-      }
+      } catch {}
     },
   }
 

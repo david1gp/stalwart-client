@@ -6,7 +6,6 @@ import {
 } from "./actionReloadLookupStoresOptionsSchema.js"
 import { actionRun } from "./actionRun.js"
 
-/** Run the `ReloadLookupStores` management action. Returns the created action id. */
 export async function actionReloadLookupStores(options: ActionReloadLookupStoresOptions): PromiseResult<string> {
   const op = "actionReloadLookupStores"
   const parsed = a.safeParse(actionReloadLookupStoresOptionsSchema, options)

@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type BookingPageSetOptions, bookingPageSetOptionsSchema } from "./bookingPageSetOptionsSchema.js"
 
-/**
- * `x:BookingPage/set` — create, update and/or destroy objects. Requires
- * `sysBookingPageCreate`, `sysBookingPageUpdate` or `sysBookingPageDestroy`.
- * Any non-empty `notCreated`/`notUpdated`/`notDestroyed` entry makes the whole call a ResultErr
- * carrying the full SetResponse in `errorData`.
- */
 export async function bookingPageSet(options: BookingPageSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "bookingPageSet"
   const parsed = a.safeParse(bookingPageSetOptionsSchema, options)

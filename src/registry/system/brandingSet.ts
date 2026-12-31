@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type BrandingSetOptions, brandingSetOptionsSchema } from "./brandingSetOptionsSchema.js"
 
-/**
- * `x:Branding/set` — patch the server-wide branding singleton. Requires `sysBrandingUpdate`.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function brandingSet(options: BrandingSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "brandingSet"
   const parsed = a.safeParse(brandingSetOptionsSchema, options)

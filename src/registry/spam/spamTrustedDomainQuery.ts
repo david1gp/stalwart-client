@@ -7,10 +7,6 @@ import {
   spamTrustedDomainQueryOptionsSchema,
 } from "./spamTrustedDomainQueryOptionsSchema.js"
 
-/**
- * `Trusted domain names` — `x:MemoryLookupKey/query` pre-filtered to namespace `trusted-domains`
- * (`resources/schema/schema.json.gz` `x:MemoryLookupKey/SpamTrustedDomain` `filtersStatic`).
- */
 export async function spamTrustedDomainQuery(options: SpamTrustedDomainQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "spamTrustedDomainQuery"
   const parsed = a.safeParse(spamTrustedDomainQueryOptionsSchema, options)

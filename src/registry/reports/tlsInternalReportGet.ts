@@ -8,12 +8,6 @@ import {
   tlsInternalReportGetOptionsSchema,
 } from "./tlsInternalReportGetOptionsSchema.js"
 
-/**
- * `x:TlsInternalReport/get` — fetch outbound TLS aggregate reports pending delivery.
- * Internal reports cannot be created ("Reports cannot be created"); update only
- * accepts a future `deliverAt` to reschedule delivery
- * (`crates/jmap/src/registry/mapping/report.rs:36-37,42-102`).
- */
 export async function tlsInternalReportGet(
   options: TlsInternalReportGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryTlsInternalReport>> {

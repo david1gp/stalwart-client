@@ -5,10 +5,6 @@ import type { RegistryTaskManager } from "../generated/RegistryTaskManager.js"
 import { registryGet } from "../registryGet.js"
 import { type TaskManagerGetOptions, taskManagerGetOptionsSchema } from "./taskManagerGetOptionsSchema.js"
 
-/**
- * `x:TaskManager/get` — read the task execution settings singleton
- * (retry strategies).
- */
 export async function taskManagerGet(
   options: TaskManagerGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryTaskManager & { id: string }>> {

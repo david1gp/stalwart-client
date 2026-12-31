@@ -7,11 +7,6 @@ import type { RegistryCreated } from "./RegistryCreated.js"
 import { registryMethodName } from "./registryMethodName.js"
 import { type RegistrySetOptions, registrySetOptionsSchema } from "./registrySetOptionsSchema.js"
 
-/**
- * `x:<ObjectType>/set` — create, update and/or destroy management objects.
- * Any entry in `notCreated`/`notUpdated`/`notDestroyed` makes the whole call a
- * ResultErr (full SetResponse JSON-stringified in `errorData`).
- */
 export async function registrySet(options: RegistrySetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "registrySet"
   const parsed = a.safeParse(registrySetOptionsSchema, options)

@@ -5,10 +5,6 @@ import type { RegistryBookingSlot } from "../generated/RegistryBookingSlot.js"
 import { registryGet } from "../registryGet.js"
 import { type BookingSlotGetOptions, bookingSlotGetOptionsSchema } from "./bookingSlotGetOptionsSchema.js"
 
-/**
- * `x:BookingSlot/get` — fetch by id (or all). A time a booking page offers for one meeting length, computed on every query and never stored. Query with pageId, duration and a start range no wider than the booking slot range setting, optionally leaving one booking of the page out of the calculation. The id carries the start, the length and the seats left when queried; get returns them without checking again.
- * Requires `sysBookingSlotGet`.
- */
 export async function bookingSlotGet(
   options: BookingSlotGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryBookingSlot & { id: string }>> {

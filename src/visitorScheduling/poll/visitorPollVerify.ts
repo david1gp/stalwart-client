@@ -5,11 +5,6 @@ import { visitorSchedulingRequest } from "../visitorSchedulingRequest.js"
 import type { VisitorPollVoteResponse } from "./VisitorPollResponses.js"
 import { type VisitorPollVerifyOptions, visitorPollVerifyOptionsSchema } from "./visitorPollVerifyOptionsSchema.js"
 
-/**
- * `POST /api/poll/verify` — confirm the voter's email with the emailed `code` (`crates/scheduling/src/poll/vote.rs`).
- * Anonymous; no proof-of-work. A wrong code answers `wrongCode` (400) with `attemptsLeft`; `expired` is 410.
- * Replies with the same shape as `vote`.
- */
 export async function visitorPollVerify(
   options: VisitorPollVerifyOptions,
 ): VisitorSchedulingPromiseResult<VisitorPollVoteResponse> {

@@ -8,9 +8,6 @@ import {
   mtaOutboundStrategyGetOptionsSchema,
 } from "./mtaOutboundStrategyGetOptionsSchema.js"
 
-/**
- * `x:MtaOutboundStrategy/get` — fetch outbound message delivery routing, scheduling, and TLS strategies by id (all of them when `ids` is omitted).
- */
 export async function mtaOutboundStrategyGet(
   options: MtaOutboundStrategyGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaOutboundStrategy"]>> {

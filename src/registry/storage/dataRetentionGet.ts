@@ -5,13 +5,6 @@ import type { RegistryDataRetention } from "../generated/RegistryDataRetention.j
 import { registryGet } from "../registryGet.js"
 import { type DataRetentionGetOptions, dataRetentionGetOptionsSchema } from "./dataRetentionGetOptionsSchema.js"
 
-/**
- * `x:DataRetention/get` — fetch the data retention singleton (expunge
- * schedules, retention windows and archival settings). The
- * `x:DataRetention/ArchivingRetention`, `x:DataRetention/DataCleanup`,
- * `x:DataRetention/DataExpunge` and `x:DataRetention/TelemetryRetention` views
- * ride on this object.
- */
 export async function dataRetentionGet(
   options: DataRetentionGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryDataRetention>> {

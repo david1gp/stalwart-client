@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SpamDnsblServerSetOptions, spamDnsblServerSetOptionsSchema } from "./spamDnsblServerSetOptionsSchema.js"
 
-/**
- * `x:SpamDnsblServer/set` — Defines a DNSBL server used for spam filtering lookups.
- */
 export async function spamDnsblServerSet(
   options: SpamDnsblServerSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

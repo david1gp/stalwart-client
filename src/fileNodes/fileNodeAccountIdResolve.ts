@@ -3,7 +3,6 @@ import type { StalwartClientConfig } from "../client/stalwartClientConfigSchema.
 import { jmapAccountIdForCapability } from "../jmap/jmapAccountIdForCapability.js"
 import type { JmapSession } from "../jmap/jmapSession.js"
 
-/** Resolve the accountId for `FileNode/*` calls (primary account for `urn:ietf:params:jmap:filenode`). */
 export function fileNodeAccountIdResolve(options: {
   config: StalwartClientConfig
   accountId?: string

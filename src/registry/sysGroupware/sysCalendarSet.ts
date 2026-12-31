@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SysCalendarSetOptions, sysCalendarSetOptionsSchema } from "./sysCalendarSetOptionsSchema.js"
 
-/**
- * `x:Calendar/set` — patch the calendar server settings singleton.
- * Prefixed with `sys` because `calendarSet` is the standard JMAP
- * `Calendar/set` op. Any `notUpdated` entry becomes a ResultErr
- * via `jmapSetErrorCheck`.
- */
 export async function sysCalendarSet(options: SysCalendarSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "sysCalendarSet"
   const parsed = a.safeParse(sysCalendarSetOptionsSchema, options)

@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type DkimSignatureQueryOptions, dkimSignatureQueryOptionsSchema } from "./dkimSignatureQueryOptionsSchema.js"
 
-/**
- * `x:DkimSignature/query` — list DKIM signature used to sign outgoing email messages ids with an optional filter/sort/page.
- */
 export async function dkimSignatureQuery(options: DkimSignatureQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "dkimSignatureQuery"
   const parsed = a.safeParse(dkimSignatureQueryOptionsSchema, options)

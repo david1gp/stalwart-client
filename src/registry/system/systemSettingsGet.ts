@@ -5,10 +5,6 @@ import type { RegistrySystemSettings } from "../generated/RegistrySystemSettings
 import { registryGet } from "../registryGet.js"
 import { type SystemSettingsGetOptions, systemSettingsGetOptionsSchema } from "./systemSettingsGetOptionsSchema.js"
 
-/**
- * `x:SystemSettings/get` — read the core server settings singleton
- * (hostname, thread pool, network services).
- */
 export async function systemSettingsGet(
   options: SystemSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySystemSettings & { id: string }>> {

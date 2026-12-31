@@ -1,10 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * `CalendarEvent/get` arguments. Get extras per
- * `crates/jmap-proto/src/object/calendar_event.rs:106-123`.
- */
 export const calendarEventGetOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

@@ -4,13 +4,6 @@ import { visitorSchedulingBearerSchema } from "../visitorSchedulingBearerSchema.
 import { visitorSchedulingPowSolutionSchema } from "../visitorSchedulingPowSolutionSchema.js"
 import { visitorBookingTokenSchema } from "./visitorBookingSchemas.js"
 
-/**
- * Options for `visitorBookingBook` (`BookRequest`). `hold` is a booking hold from `visitorBookingHold` made with
- * `path` or `link`. A reschedule hold (made with `manage`) is refused with `notAvailable`: use
- * `visitorBookingReschedule` for it. `pow` solves the `book` challenge.
- * `answers` uses the form question `key`s; `location.key` picks one of the page's `locations`, `location.value`
- * supplies the custom value when it needs one. `consent` and `emailReminders` follow the page's form.
- */
 export const visitorBookingBookOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   hold: a.pipe(a.string(), a.minLength(1)),

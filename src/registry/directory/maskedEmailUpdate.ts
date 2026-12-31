@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MaskedEmailUpdateOptions, maskedEmailUpdateOptionsSchema } from "./maskedEmailUpdateOptionsSchema.js"
 
-/**
- * `x:MaskedEmail/set` update — update one directory MaskedEmail entry by id.
- */
 export async function maskedEmailUpdate(
   options: MaskedEmailUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

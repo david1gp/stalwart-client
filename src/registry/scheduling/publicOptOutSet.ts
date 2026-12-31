@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type PublicOptOutSetOptions, publicOptOutSetOptionsSchema } from "./publicOptOutSetOptionsSchema.js"
 
-/**
- * `x:PublicOptOut/set` — create, update and/or destroy objects. Requires
- * `sysPublicOptOutCreate`, `sysPublicOptOutUpdate` or `sysPublicOptOutDestroy`.
- * Any non-empty `notCreated`/`notUpdated`/`notDestroyed` entry makes the whole call a ResultErr
- * carrying the full SetResponse in `errorData`.
- */
 export async function publicOptOutSet(
   options: PublicOptOutSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

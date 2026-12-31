@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type DirectoryQueryOptions, directoryQueryOptionsSchema } from "./directoryQueryOptionsSchema.js"
 
-/**
- * `x:Directory/query` — list directory Directory ids with an optional filter/sort/page.
- */
 export async function directoryQuery(options: DirectoryQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "directoryQuery"
   const parsed = a.safeParse(directoryQueryOptionsSchema, options)

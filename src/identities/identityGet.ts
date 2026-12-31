@@ -9,7 +9,6 @@ import { type IdentityGetOptions, identityGetOptionsSchema } from "./identityGet
 
 const capability = "urn:ietf:params:jmap:submission"
 
-/** `Identity/get` — fetch sending identities (always resolve before send: ids are unstable). */
 export async function identityGet(options: IdentityGetOptions): PromiseResult<JmapGetResponse<Identity>> {
   const op = "identityGet"
   const parsed = a.safeParse(identityGetOptionsSchema, options)

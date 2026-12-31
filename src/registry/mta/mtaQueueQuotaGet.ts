@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaQueueQuotaGetOptions, mtaQueueQuotaGetOptionsSchema } from "./mtaQueueQuotaGetOptionsSchema.js"
 
-/**
- * `x:MtaQueueQuota/get` — fetch quota rule for message queues by id (all of them when `ids` is omitted).
- */
 export async function mtaQueueQuotaGet(
   options: MtaQueueQuotaGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaQueueQuota"]>> {

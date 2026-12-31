@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type PublicKeyCreateOptions, publicKeyCreateOptionsSchema } from "./publicKeyCreateOptionsSchema.js"
 
-/**
- * `x:PublicKey/set` create — create one directory PublicKey entry.
- * The payload follows `RegistryPublicKeyCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function publicKeyCreate(options: PublicKeyCreateOptions): PromiseResult<RegistryCreated> {
   const op = "publicKeyCreate"
   const parsed = a.safeParse(publicKeyCreateOptionsSchema, options)

@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaStsSetOptions, mtaStsSetOptionsSchema } from "./mtaStsSetOptionsSchema.js"
 
-/**
- * `x:MtaSts/set` — create, update and/or destroy MTA-STS policy for the server.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaStsSet(options: MtaStsSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "mtaStsSet"
   const parsed = a.safeParse(mtaStsSetOptionsSchema, options)

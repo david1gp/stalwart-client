@@ -1,13 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * Full device flow: authorize → approve with credentials → poll the token
- * endpoint until the grant completes. `pollIntervalMs` defaults to the
- * server's suggested `interval`; `maxAttempts` bounds the polling loop.
- * Pass `consent: true` to pre-approve the scope consent screen (Stalwart v1
- * asks non-first-party clients for consent).
- */
 export const oauthDeviceLoginOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   clientId: a.pipe(a.string(), a.minLength(1)),

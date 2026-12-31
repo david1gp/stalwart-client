@@ -4,9 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type HttpLookupQueryOptions, httpLookupQueryOptionsSchema } from "./httpLookupQueryOptionsSchema.js"
 
-/**
- * `x:HttpLookup/query` — Defines an HTTP-based lookup list.
- */
 export async function httpLookupQuery(options: HttpLookupQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "httpLookupQuery"
   const parsed = a.safeParse(httpLookupQueryOptionsSchema, options)

@@ -8,10 +8,6 @@ import {
   mtaInboundSessionSetOptionsSchema,
 } from "./mtaInboundSessionSetOptionsSchema.js"
 
-/**
- * `x:MtaInboundSession/set` — create, update and/or destroy inbound SMTP session timeouts and transfer limits.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaInboundSessionSet(
   options: MtaInboundSessionSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

@@ -8,10 +8,6 @@ import {
   visitorBookingManageOptionsSchema,
 } from "./visitorBookingManageOptionsSchema.js"
 
-/**
- * `POST /api/booking/export` — the visitor's own copy of a booking's data with its history
- * (`crates/scheduling/src/booking/change.rs`, `ExportResponse`). Anonymous; authorised by the manage `token`.
- */
 export async function visitorBookingExport(
   options: VisitorBookingManageOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingExportResponse> {

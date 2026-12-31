@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DataRetentionSetOptions, dataRetentionSetOptionsSchema } from "./dataRetentionSetOptionsSchema.js"
 
-/**
- * `x:DataRetention/set` — update the data retention singleton
- * (under the `"singleton"` id). Reversible: read with `dataRetentionGet`,
- * patch one window, then restore. Any non-empty `notUpdated` entry makes the
- * whole call a ResultErr carrying the full SetResponse in `errorData`.
- */
 export async function dataRetentionSet(
   options: DataRetentionSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

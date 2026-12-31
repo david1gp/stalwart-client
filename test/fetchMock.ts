@@ -11,7 +11,6 @@ export type FetchMockHandler = (
   request: FetchMockRequest & { signal: AbortSignal | null | undefined },
 ) => Response | Promise<Response>
 
-/** Build a JSON `Response` for mocked fetch handlers. */
 export function fetchMockJson(data: unknown, status = 200, statusText = "OK"): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -20,10 +19,6 @@ export function fetchMockJson(data: unknown, status = 200, statusText = "OK"): R
   })
 }
 
-/**
- * Install a mocked `globalThis.fetch` that records every call.
- * Returns the captured requests plus `restore()` (call it in `afterEach`).
- */
 export function fetchMockCreate(handler?: FetchMockHandler): {
   requests: FetchMockRequest[]
   restore: () => void

@@ -6,11 +6,6 @@ import { type ScimUserPatchOptions, scimUserPatchOptionsSchema } from "./scimUse
 
 const scimPatchOpSchemaUrn = "urn:ietf:params:scim:api:messages:2.0:PatchOp"
 
-/**
- * `PATCH /scim/v2/Users/{id}` — patch a user (RFC 7644 §3.5.2; answers `200`
- * with the updated resource; `crates/scim/src/users/patch.rs`). At least one
- * operation is required; `remove` carries no `value`.
- */
 export async function scimUserPatch(options: ScimUserPatchOptions): PromiseResult<ScimUser> {
   const op = "scimUserPatch"
   const parsed = a.safeParse(scimUserPatchOptionsSchema, options)

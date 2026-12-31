@@ -5,9 +5,6 @@ import type { RegistrySenderAuth } from "../generated/RegistrySenderAuth.js"
 import { registryGet } from "../registryGet.js"
 import { type SenderAuthGetOptions, senderAuthGetOptionsSchema } from "./senderAuthGetOptionsSchema.js"
 
-/**
- * `x:SenderAuth/get` — Configures sender authentication verification including DKIM, SPF, DMARC, and ARC.
- */
 export async function senderAuthGet(options: SenderAuthGetOptions): PromiseResult<JmapGetResponse<RegistrySenderAuth>> {
   const op = "senderAuthGet"
   const parsed = a.safeParse(senderAuthGetOptionsSchema, options)

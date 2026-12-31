@@ -7,10 +7,6 @@ import {
   indexQueueStatusQueryOptionsSchema,
 } from "./indexQueueStatusQueryOptionsSchema.js"
 
-/**
- * `x:IndexQueueStatus/query` — list index queue ids with an optional
- * filter/sort/page. Filter by `index` and/or `partition`.
- */
 export async function indexQueueStatusQuery(options: IndexQueueStatusQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "indexQueueStatusQuery"
   const parsed = a.safeParse(indexQueueStatusQueryOptionsSchema, options)

@@ -4,12 +4,6 @@ import { jmapDownload } from "../jmap/jmapDownload.js"
 import { blobAccountIdResolve } from "./blobAccountIdResolve.js"
 import { type BlobDownloadOptions, blobDownloadOptionsSchema } from "./blobDownloadOptionsSchema.js"
 
-/**
- * Blob download via the session `downloadUrl` template
- * (`GET /jmap/download/{accountId}/{blobId}/{name}?accept=`,
- * `request.rs:163`). Resolves to the raw bytes; the CLI renders them as
- * base64 JSON or writes them with `--output`.
- */
 export async function blobDownload(options: BlobDownloadOptions): PromiseResult<Uint8Array> {
   const op = "blobDownload"
   const parsed = a.safeParse(blobDownloadOptionsSchema, options)

@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/** `GET /scim/v2/Groups` arguments — RFC 7644 §3.4.2 query parameters. */
 export const scimGroupQueryOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   filter: a.optional(a.string()),

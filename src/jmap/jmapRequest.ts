@@ -19,7 +19,6 @@ const jmapResponseSchema = a.object({
   createdIds: a.optional(a.record(a.string(), a.union([a.string(), a.number()]))),
 })
 
-/** Raw batched JMAP request (`POST /jmap/`), for result-reference chains. Returns all method responses. */
 export async function jmapRequest(options: JmapRequestOptions): PromiseResult<readonly JmapMethodResponse[]> {
   const op = "jmapRequest"
   const { config, calls } = options
@@ -45,7 +44,6 @@ export async function jmapRequest(options: JmapRequestOptions): PromiseResult<re
         if (!using.includes(capability)) using.push(capability)
       }
       if (call.methodName === "Quota/get" || call.methodName === "Quota/query") {
-        // Stalwart 1.2.3 only returns quotas for data types named in `using`.
         for (const capability of [
           jmapCapabilities.mail,
           jmapCapabilities.sieve,

@@ -4,10 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type ApplicationQueryOptions, applicationQueryOptionsSchema } from "./applicationQueryOptionsSchema.js"
 
-/**
- * `x:Application/query` — list web application ids with an optional
- * flat AND filter.
- */
 export async function applicationQuery(options: ApplicationQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "applicationQuery"
   const parsed = a.safeParse(applicationQueryOptionsSchema, options)

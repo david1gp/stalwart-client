@@ -6,11 +6,6 @@ import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import type { CalendarEventParseResponse } from "./CalendarEventParseResponse.js"
 import { type CalendarEventParseOptions, calendarEventParseOptionsSchema } from "./calendarEventParseOptionsSchema.js"
 
-/**
- * `CalendarEvent/parse` — parse uploaded `.ics` blobs into JSCalendar entries.
- * `using` includes the `:parse` extension URN (derived by `jmapMethodCapabilities`);
- * Stalwart itself enforces only the object capability (`crates/jmap/src/api/request.rs:109-110`).
- */
 export async function calendarEventParse(
   options: CalendarEventParseOptions,
 ): PromiseResult<CalendarEventParseResponse> {

@@ -24,7 +24,6 @@ if (!configNoAccount.success) throw new Error("fixture config invalid")
 
 type SentCall = { using: string[]; methodCalls: [string, Record<string, unknown>, string][] }
 
-/** Route mocked method calls by method name; serves the given session fixture. */
 function mdnMockCreate(
   routes: Record<string, Record<string, unknown>>,
   session: JmapSession = jmapTestSessionCreate(),

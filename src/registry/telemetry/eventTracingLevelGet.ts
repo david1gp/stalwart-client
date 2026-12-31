@@ -8,10 +8,6 @@ import {
   eventTracingLevelGetOptionsSchema,
 } from "./eventTracingLevelGetOptionsSchema.js"
 
-/**
- * `x:EventTracingLevel/get` — fetch per-event logging level overrides by id.
- * Each entry maps one event type to a tracing level override.
- */
 export async function eventTracingLevelGet(
   options: EventTracingLevelGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryEventTracingLevel>> {

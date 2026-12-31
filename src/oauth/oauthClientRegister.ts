@@ -7,14 +7,6 @@ import {
   oauthClientRegisterOptionsSchema,
 } from "./oauthClientRegisterOptionsSchema.js"
 
-/**
- * Register an OAuth client dynamically (`POST /auth/register`, RFC 7591).
- *
- * Public clients (auth method omitted/`none`) get a stateless self-describing
- * `client_id`; confidential clients are persisted as `x:OAuthClient` and get a
- * `client_secret` back (`handle_oauth_registration_request` in
- * `crates/http/src/auth/oauth/registration.rs`).
- */
 export async function oauthClientRegister(options: OauthClientRegisterOptions): PromiseResult<OAuthClientRegistration> {
   const op = "oauthClientRegister"
   const parsed = a.safeParse(oauthClientRegisterOptionsSchema, options)

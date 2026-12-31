@@ -8,10 +8,6 @@ import {
   visitorBookingPrefsOptionsSchema,
 } from "./visitorBookingPrefsOptionsSchema.js"
 
-/**
- * `POST /api/booking/prefs` — update the visitor's reminder and opt-out preferences for a booking
- * (`crates/scheduling/src/booking/change.rs`). Replies with the managed booking. Anonymous; authorised by the manage `token`.
- */
 export async function visitorBookingPrefs(
   options: VisitorBookingPrefsOptions,
 ): VisitorSchedulingPromiseResult<VisitorBookingManageResponse> {

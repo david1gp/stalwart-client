@@ -7,9 +7,6 @@ import {
   mtaInboundThrottleQueryOptionsSchema,
 } from "./mtaInboundThrottleQueryOptionsSchema.js"
 
-/**
- * `x:MtaInboundThrottle/query` — list inbound rate limit rule for SMTP connections ids with an optional filter/sort/page.
- */
 export async function mtaInboundThrottleQuery(
   options: MtaInboundThrottleQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

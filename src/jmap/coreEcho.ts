@@ -3,10 +3,6 @@ import { createResultError, type PromiseResult } from "#result"
 import { type CoreEchoOptions, coreEchoOptionsSchema } from "./coreEchoOptionsSchema.js"
 import { jmapMethodCall } from "./jmapMethodCall.js"
 
-/**
- * `Core/echo` — the JMAP ping. The server returns the arguments verbatim,
- * so this doubles as a connectivity + auth smoke test.
- */
 export async function coreEcho(options: CoreEchoOptions): PromiseResult<Record<string, unknown>> {
   const op = "coreEcho"
   const parsed = a.safeParse(coreEchoOptionsSchema, options)

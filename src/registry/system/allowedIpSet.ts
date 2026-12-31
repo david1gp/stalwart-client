@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AllowedIpSetOptions, allowedIpSetOptionsSchema } from "./allowedIpSetOptionsSchema.js"
 
-/**
- * `x:AllowedIp/set` — create, update and/or destroy allowed IP entries.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr
- * via `jmapSetErrorCheck`. Prefer `allowedIpAdd`/`allowedIpRemove`.
- */
 export async function allowedIpSet(options: AllowedIpSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "allowedIpSet"
   const parsed = a.safeParse(allowedIpSetOptionsSchema, options)

@@ -9,10 +9,6 @@ import {
   contactCardQueryChangesOptionsSchema,
 } from "./contactCardQueryChangesOptionsSchema.js"
 
-/**
- * `ContactCard/queryChanges` — poll query-result changes since
- * `sinceQueryState` (usually the `queryState` from a `ContactCard/query`).
- */
 export async function contactCardQueryChanges(
   options: ContactCardQueryChangesOptions,
 ): PromiseResult<JmapQueryChangesResponse> {

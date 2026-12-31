@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type AppPasswordUpdateOptions, appPasswordUpdateOptionsSchema } from "./appPasswordUpdateOptionsSchema.js"
 
-/**
- * `x:AppPassword/set` update — update one directory AppPassword entry by id.
- */
 export async function appPasswordUpdate(
   options: AppPasswordUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

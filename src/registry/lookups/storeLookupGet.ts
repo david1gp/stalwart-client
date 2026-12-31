@@ -5,9 +5,6 @@ import type { RegistryStoreLookup } from "../generated/RegistryStoreLookup.js"
 import { registryGet } from "../registryGet.js"
 import { type StoreLookupGetOptions, storeLookupGetOptionsSchema } from "./storeLookupGetOptionsSchema.js"
 
-/**
- * `x:StoreLookup/get` — Defines an external store used for lookups.
- */
 export async function storeLookupGet(
   options: StoreLookupGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryStoreLookup>> {

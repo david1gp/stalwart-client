@@ -5,9 +5,6 @@ import type { RegistryMaskedEmail } from "../generated/RegistryMaskedEmail.js"
 import { registryGet } from "../registryGet.js"
 import { type MaskedEmailGetOptions, maskedEmailGetOptionsSchema } from "./maskedEmailGetOptionsSchema.js"
 
-/**
- * `x:MaskedEmail/get` — fetch directory MaskedEmail entries by id.
- */
 export async function maskedEmailGet(
   options: MaskedEmailGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMaskedEmail & { id: string }>> {

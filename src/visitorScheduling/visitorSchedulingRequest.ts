@@ -8,15 +8,6 @@ import { visitorSchedulingErrorTyped } from "./visitorSchedulingErrorTyped.js"
 
 const visitorSchedulingReplySchema = a.looseObject({ now: a.number() })
 
-/**
- * Shared transport for the visitor-facing `POST /api/<endpoint>` routes (`crates/scheduling/src/api/mod.rs`).
- * These routes are anonymous: the admin credentials from `config` are never sent. A signed-in visitor
- * passes their own access token as `bearer` (`Authorization: Bearer …`), which the server reads
- * optionally. Every successful reply carries `now` (server clock, Unix seconds).
- *
- * A failed reply is a `success: false` Result whose `visitorError` holds the parsed error body
- * (`VisitorSchedulingResultErr`). `errorData` (raw JSON) and `statusCode` are kept as before.
- */
 export async function visitorSchedulingRequest<T>(options: {
   config: StalwartClientConfig
   endpoint: string

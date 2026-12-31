@@ -1,10 +1,6 @@
 import * as a from "valibot"
 import { stalwartClientConfigSchema } from "../client/stalwartClientConfigSchema.js"
 
-/**
- * `CalendarEvent/parse` arguments (`crates/jmap-proto/src/method/parse.rs:20-25`):
- * blob ids of uploaded `.ics` files.
- */
 export const calendarEventParseOptionsSchema = a.object({
   config: stalwartClientConfigSchema,
   accountId: a.optional(a.string()),

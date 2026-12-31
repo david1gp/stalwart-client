@@ -9,11 +9,6 @@ import {
   principalGetAvailabilityOptionsSchema,
 } from "./principalGetAvailabilityOptionsSchema.js"
 
-/**
- * `Principal/getAvailability` — busy periods for a principal in a time range.
- * `using` includes the `:availability` extension URN (derived by `jmapMethodCapabilities`);
- * Stalwart itself enforces only the object capability (`crates/jmap/src/api/request.rs:109-110`).
- */
 export async function principalGetAvailability(
   options: PrincipalGetAvailabilityOptions,
 ): PromiseResult<{ list: readonly BusyPeriod[] }> {

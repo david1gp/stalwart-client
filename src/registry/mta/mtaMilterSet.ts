@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaMilterSetOptions, mtaMilterSetOptionsSchema } from "./mtaMilterSetOptionsSchema.js"
 
-/**
- * `x:MtaMilter/set` — create, update and/or destroy Milter filter endpoint for message processing.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaMilterSet(options: MtaMilterSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "mtaMilterSet"
   const parsed = a.safeParse(mtaMilterSetOptionsSchema, options)

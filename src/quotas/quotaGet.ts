@@ -7,10 +7,6 @@ import type { Quota } from "./Quota.js"
 import { quotaAccountIdResolve } from "./quotaAccountIdResolve.js"
 import { type QuotaGetOptions, quotaGetOptionsSchema } from "./quotaGetOptionsSchema.js"
 
-/**
- * `Quota/get` — fetch quota objects (empty list when the account has no disk
- * quota; `crates/jmap/src/quota/get.rs`).
- */
 export async function quotaGet(options: QuotaGetOptions): PromiseResult<JmapGetResponse<Quota>> {
   const op = "quotaGet"
   const parsed = a.safeParse(quotaGetOptionsSchema, options)

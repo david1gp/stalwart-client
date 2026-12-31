@@ -7,10 +7,6 @@ import type { ContactCard } from "./ContactCard.js"
 import { contactCardAccountIdResolve } from "./contactCardAccountIdResolve.js"
 import { type ContactCardCopyOptions, contactCardCopyOptionsSchema } from "./contactCardCopyOptionsSchema.js"
 
-/**
- * `ContactCard/copy` — copy cards between accounts (`create` maps new ids to
- * the source card reference, e.g. `{"c1": {"id": "<sourceId>"}}`).
- */
 export async function contactCardCopy(options: ContactCardCopyOptions): PromiseResult<JmapCopyResponse<ContactCard>> {
   const op = "contactCardCopy"
   const parsed = a.safeParse(contactCardCopyOptionsSchema, options)

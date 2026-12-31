@@ -9,10 +9,6 @@ import {
   authenticationUpdateOptionsSchema,
 } from "./authenticationUpdateOptionsSchema.js"
 
-/**
- * `x:Authentication/set` — update the singleton Authentication object.
- * Singletons update id `"singleton"`; durations are millisecond numbers.
- */
 export async function authenticationUpdate(
   options: AuthenticationUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

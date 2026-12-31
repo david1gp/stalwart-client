@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type SysEmailSetOptions, sysEmailSetOptionsSchema } from "./sysEmailSetOptionsSchema.js"
 
-/**
- * `x:Email/set` — patch the email server settings singleton. Prefixed with
- * `sys` because `emailSet` is the standard JMAP `Email/set` op.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function sysEmailSet(options: SysEmailSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "sysEmailSet"
   const parsed = a.safeParse(sysEmailSetOptionsSchema, options)

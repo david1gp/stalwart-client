@@ -7,7 +7,6 @@ import type { JmapGetResponse } from "../jmap/jmapGetResponse.js"
 import type { Principal } from "./Principal.js"
 import { type PrincipalGetOptions, principalGetOptionsSchema } from "./principalGetOptionsSchema.js"
 
-/** `Principal/get` — fetch principals by id. */
 export async function principalGet(options: PrincipalGetOptions): PromiseResult<JmapGetResponse<Principal>> {
   const op = "principalGet"
   const parsed = a.safeParse(principalGetOptionsSchema, options)

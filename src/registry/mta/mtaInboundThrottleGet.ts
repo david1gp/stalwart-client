@@ -8,9 +8,6 @@ import {
   mtaInboundThrottleGetOptionsSchema,
 } from "./mtaInboundThrottleGetOptionsSchema.js"
 
-/**
- * `x:MtaInboundThrottle/get` — fetch inbound rate limit rule for SMTP connections by id (all of them when `ids` is omitted).
- */
 export async function mtaInboundThrottleGet(
   options: MtaInboundThrottleGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaInboundThrottle"]>> {

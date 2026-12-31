@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type EnterpriseSetOptions, enterpriseSetOptionsSchema } from "./enterpriseSetOptionsSchema.js"
 
-/**
- * `x:Enterprise/set` — patch the enterprise licensing and branding singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function enterpriseSet(options: EnterpriseSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "enterpriseSet"
   const parsed = a.safeParse(enterpriseSetOptionsSchema, options)

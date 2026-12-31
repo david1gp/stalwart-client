@@ -5,11 +5,6 @@ import type { RegistryAddressBook } from "../generated/RegistryAddressBook.js"
 import { registryGet } from "../registryGet.js"
 import { type SysAddressBookGetOptions, sysAddressBookGetOptionsSchema } from "./sysAddressBookGetOptionsSchema.js"
 
-/**
- * `x:AddressBook/get` — read the address book server settings singleton
- * (vCard limits, defaults). Prefixed with `sys` because `addressBookGet`
- * is the standard JMAP `AddressBook/get` op.
- */
 export async function sysAddressBookGet(
   options: SysAddressBookGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryAddressBook & { id: string }>> {

@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type MtaExtensionsGetOptions, mtaExtensionsGetOptionsSchema } from "./mtaExtensionsGetOptionsSchema.js"
 
-/**
- * `x:MtaExtensions/get` — fetch SMTP protocol extensions offered to clients by id (all of them when `ids` is omitted).
- */
 export async function mtaExtensionsGet(
   options: MtaExtensionsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaExtensions"]>> {

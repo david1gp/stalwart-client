@@ -4,11 +4,6 @@ import type { JmapQueryResponse } from "../../jmap/jmapQueryResponse.js"
 import { registryQuery } from "../registryQuery.js"
 import { type LogQueryOptions, logQueryOptionsSchema } from "./logQueryOptionsSchema.js"
 
-/**
- * `x:Log/query` — list recent server log entry ids (newest first).
- * Supports free text, level, event and timestamp filtering, sorting by
- * `id`, and anchor pagination (`position` must be 0).
- */
 export async function logQuery(options: LogQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "logQuery"
   const parsed = a.safeParse(logQueryOptionsSchema, options)

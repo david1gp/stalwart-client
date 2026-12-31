@@ -5,10 +5,6 @@ import type { RegistrySecurity } from "../generated/RegistrySecurity.js"
 import { registryGet } from "../registryGet.js"
 import { type SecurityGetOptions, securityGetOptionsSchema } from "./securityGetOptionsSchema.js"
 
-/**
- * `x:Security/get` — read the automatic IP banning rules singleton
- * (abuse, authentication failures, port scanning).
- */
 export async function securityGet(
   options: SecurityGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySecurity & { id: string }>> {

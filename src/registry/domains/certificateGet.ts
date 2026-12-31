@@ -5,9 +5,6 @@ import type { RegistryObjectMap } from "../generated/RegistryObjectMap.js"
 import { registryGet } from "../registryGet.js"
 import { type CertificateGetOptions, certificateGetOptionsSchema } from "./certificateGetOptionsSchema.js"
 
-/**
- * `x:Certificate/get` — fetch TLS certificate and its associated private key by id (all of them when `ids` is omitted).
- */
 export async function certificateGet(
   options: CertificateGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["Certificate"]>> {

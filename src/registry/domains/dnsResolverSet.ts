@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DnsResolverSetOptions, dnsResolverSetOptionsSchema } from "./dnsResolverSetOptionsSchema.js"
 
-/**
- * `x:DnsResolver/set` — create, update and/or destroy DNS resolver used for domain lookups.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function dnsResolverSet(options: DnsResolverSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "dnsResolverSet"
   const parsed = a.safeParse(dnsResolverSetOptionsSchema, options)

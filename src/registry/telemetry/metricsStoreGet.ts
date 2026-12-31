@@ -5,11 +5,6 @@ import type { RegistryMetricsStore } from "../generated/RegistryMetricsStore.js"
 import { registryGet } from "../registryGet.js"
 import { type MetricsStoreGetOptions, metricsStoreGetOptionsSchema } from "./metricsStoreGetOptionsSchema.js"
 
-/**
- * `x:MetricsStore/get` — fetch the metrics storage backend singleton
- * (`Disabled`, `Default`, `FoundationDb`, `PostgreSql` or `MySql`).
- * Read-only in practice: repointing the store breaks the server.
- */
 export async function metricsStoreGet(
   options: MetricsStoreGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryMetricsStore>> {

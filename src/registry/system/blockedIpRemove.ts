@@ -3,10 +3,6 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { registrySet } from "../registrySet.js"
 import { type BlockedIpRemoveOptions, blockedIpRemoveOptionsSchema } from "./blockedIpRemoveOptionsSchema.js"
 
-/**
- * Remove a blocked IP entry (`x:BlockedIp/set` destroy-only).
- * Tear down in reverse order anything `blockedIpAdd` created.
- */
 export async function blockedIpRemove(options: BlockedIpRemoveOptions): PromiseResult<boolean> {
   const op = "blockedIpRemove"
   const parsed = a.safeParse(blockedIpRemoveOptionsSchema, options)

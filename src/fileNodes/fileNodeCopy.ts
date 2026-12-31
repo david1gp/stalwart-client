@@ -7,10 +7,6 @@ import type { FileNode } from "./FileNode.js"
 import { fileNodeAccountIdResolve } from "./fileNodeAccountIdResolve.js"
 import { type FileNodeCopyOptions, fileNodeCopyOptionsSchema } from "./fileNodeCopyOptionsSchema.js"
 
-/**
- * `FileNode/copy` — copy file nodes between accounts (`create` maps new ids
- * to the source node reference, e.g. `{"f1": {"id": "<sourceId>"}}`).
- */
 export async function fileNodeCopy(options: FileNodeCopyOptions): PromiseResult<JmapCopyResponse<FileNode>> {
   const op = "fileNodeCopy"
   const parsed = a.safeParse(fileNodeCopyOptionsSchema, options)

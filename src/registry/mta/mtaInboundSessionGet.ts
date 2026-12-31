@@ -8,9 +8,6 @@ import {
   mtaInboundSessionGetOptionsSchema,
 } from "./mtaInboundSessionGetOptionsSchema.js"
 
-/**
- * `x:MtaInboundSession/get` — fetch inbound SMTP session timeouts and transfer limits by id (all of them when `ids` is omitted).
- */
 export async function mtaInboundSessionGet(
   options: MtaInboundSessionGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryObjectMap["MtaInboundSession"]>> {

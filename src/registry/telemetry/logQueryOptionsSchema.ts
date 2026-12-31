@@ -7,7 +7,6 @@ export const logQueryOptionsSchema = a.object({
     a.object({
       text: a.optional(a.pipe(a.string(), a.minLength(1))),
       level: a.optional(a.picklist(["trace", "debug", "info", "warn", "error"])),
-      /** Exact event id or event family (e.g. "smtp"). */
       event: a.optional(a.pipe(a.string(), a.minLength(1))),
       timestamp: a.optional(a.pipe(a.string(), a.isoTimestamp())),
       timestampIsGreaterThan: a.optional(a.pipe(a.string(), a.isoTimestamp())),

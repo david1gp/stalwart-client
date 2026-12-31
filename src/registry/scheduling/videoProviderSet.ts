@@ -5,12 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type VideoProviderSetOptions, videoProviderSetOptionsSchema } from "./videoProviderSetOptionsSchema.js"
 
-/**
- * `x:VideoProvider/set` — create, update and/or destroy objects. Requires
- * `sysVideoProviderCreate`, `sysVideoProviderUpdate` or `sysVideoProviderDestroy`.
- * Any non-empty `notCreated`/`notUpdated`/`notDestroyed` entry makes the whole call a ResultErr
- * carrying the full SetResponse in `errorData`.
- */
 export async function videoProviderSet(
   options: VideoProviderSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

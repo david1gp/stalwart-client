@@ -6,7 +6,6 @@ import { jmapCapabilities } from "../jmap/jmapCapabilities.js"
 import type { JmapChangesResponse } from "../jmap/jmapChangesResponse.js"
 import { type CalendarChangesOptions, calendarChangesOptionsSchema } from "./calendarChangesOptionsSchema.js"
 
-/** `Calendar/changes` — created/updated/destroyed calendar ids since a state. */
 export async function calendarChanges(options: CalendarChangesOptions): PromiseResult<JmapChangesResponse> {
   const op = "calendarChanges"
   const parsed = a.safeParse(calendarChangesOptionsSchema, options)

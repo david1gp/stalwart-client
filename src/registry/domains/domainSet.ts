@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type DomainSetOptions, domainSetOptionsSchema } from "./domainSetOptionsSchema.js"
 
-/**
- * `x:Domain/set` — create, update and/or destroy email domain and its DNS, DKIM, and TLS certificate settings.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function domainSet(options: DomainSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "domainSet"
   const parsed = a.safeParse(domainSetOptionsSchema, options)

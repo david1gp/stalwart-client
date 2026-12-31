@@ -5,11 +5,6 @@ import { visitorSchedulingRequest } from "../visitorSchedulingRequest.js"
 import type { VisitorPollVoteResponse } from "./VisitorPollResponses.js"
 import { type VisitorPollResendOptions, visitorPollResendOptionsSchema } from "./visitorPollResendOptionsSchema.js"
 
-/**
- * `POST /api/poll/resend` — send the verification code for a response still awaiting it
- * (`crates/scheduling/src/poll/vote.rs`). `pow` solves the `vote` challenge when issued. Rate-limited
- * (`rateLimited`, 429, with `retryAfter`). Replies with the same shape as `vote`.
- */
 export async function visitorPollResend(
   options: VisitorPollResendOptions,
 ): VisitorSchedulingPromiseResult<VisitorPollVoteResponse> {

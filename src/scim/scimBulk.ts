@@ -6,12 +6,6 @@ import { scimRequest } from "./scimRequest.js"
 
 const scimBulkRequestSchemaUrn = "urn:ietf:params:scim:api:messages:2.0:BulkRequest"
 
-/**
- * `POST /scim/v2/Bulk` — run a batch of SCIM operations (RFC 7644 §3.7;
- * `crates/scim/src/bulk.rs`, `crates/scim/src/request.rs:171`). Answers `200`
- * with one entry per operation; a failed entry carries its SCIM error in
- * `response` without failing the whole call.
- */
 export async function scimBulk(options: ScimBulkOptions): PromiseResult<ScimBulkResponse> {
   const op = "scimBulk"
   const parsed = a.safeParse(scimBulkOptionsSchema, options)

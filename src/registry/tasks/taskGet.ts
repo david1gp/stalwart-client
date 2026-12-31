@@ -5,9 +5,6 @@ import type { RegistryTask } from "../generated/RegistryTask.js"
 import { registryGet } from "../registryGet.js"
 import { type TaskGetOptions, taskGetOptionsSchema } from "./taskGetOptionsSchema.js"
 
-/**
- * `x:Task/get` — fetch background tasks scheduled for execution by id.
- */
 export async function taskGet(options: TaskGetOptions): PromiseResult<JmapGetResponse<RegistryTask & { id: string }>> {
   const op = "taskGet"
   const parsed = a.safeParse(taskGetOptionsSchema, options)

@@ -7,9 +7,6 @@ import {
   mtaDeliveryScheduleQueryOptionsSchema,
 } from "./mtaDeliveryScheduleQueryOptionsSchema.js"
 
-/**
- * `x:MtaDeliverySchedule/query` — list retry and notification intervals for message delivery ids with an optional filter/sort/page.
- */
 export async function mtaDeliveryScheduleQuery(
   options: MtaDeliveryScheduleQueryOptions,
 ): PromiseResult<JmapQueryResponse> {

@@ -4,10 +4,6 @@ import type { ScimUser } from "./ScimUser.js"
 import { scimRequest } from "./scimRequest.js"
 import { type ScimUserGetOptions, scimUserGetOptionsSchema } from "./scimUserGetOptionsSchema.js"
 
-/**
- * `GET /scim/v2/Users/{id}` — fetch one user (`crates/scim/src/users/get.rs`).
- * Unknown ids answer `404` SCIM JSON.
- */
 export async function scimUserGet(options: ScimUserGetOptions): PromiseResult<ScimUser> {
   const op = "scimUserGet"
   const parsed = a.safeParse(scimUserGetOptionsSchema, options)

@@ -5,9 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type OauthClientDestroyOptions, oauthClientDestroyOptionsSchema } from "./oauthClientDestroyOptionsSchema.js"
 
-/**
- * `x:OAuthClient/set` destroy — destroy one directory OAuthClient entry by id.
- */
 export async function oauthClientDestroy(
   options: OauthClientDestroyOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

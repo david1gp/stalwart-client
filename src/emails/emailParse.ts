@@ -8,7 +8,6 @@ import { type EmailParseOptions, emailParseOptionsSchema } from "./emailParseOpt
 
 const capability = "urn:ietf:params:jmap:mail"
 
-/** `Email/parse` — parse uploaded blobs into Email objects without importing them. */
 export async function emailParse(options: EmailParseOptions): PromiseResult<EmailParseResponse> {
   const op = "emailParse"
   const parsed = a.safeParse(emailParseOptionsSchema, options)

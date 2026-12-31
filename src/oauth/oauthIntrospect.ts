@@ -4,13 +4,6 @@ import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import type { OAuthIntrospection } from "./OAuthIntrospection.js"
 import { type OauthIntrospectOptions, oauthIntrospectOptionsSchema } from "./oauthIntrospectOptionsSchema.js"
 
-/**
- * Introspect an access token (`POST /auth/introspect`, authenticated).
- *
- * Posts the inspected `token` as a form field (`handle_token_introspect` in
- * `crates/http/src/auth/oauth/token.rs`); the call itself authenticates via
- * the configured admin/self credential.
- */
 export async function oauthIntrospect(options: OauthIntrospectOptions): PromiseResult<OAuthIntrospection> {
   const op = "oauthIntrospect"
   const parsed = a.safeParse(oauthIntrospectOptionsSchema, options)

@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type TaskManagerSetOptions, taskManagerSetOptionsSchema } from "./taskManagerSetOptionsSchema.js"
 
-/**
- * `x:TaskManager/set` — patch the task execution settings singleton.
- * Any `notUpdated` entry becomes a ResultErr via `jmapSetErrorCheck`.
- */
 export async function taskManagerSet(options: TaskManagerSetOptions): PromiseResult<JmapSetResponse<RegistryCreated>> {
   const op = "taskManagerSet"
   const parsed = a.safeParse(taskManagerSetOptionsSchema, options)

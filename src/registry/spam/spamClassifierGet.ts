@@ -5,9 +5,6 @@ import type { RegistrySpamClassifier } from "../generated/RegistrySpamClassifier
 import { registryGet } from "../registryGet.js"
 import { type SpamClassifierGetOptions, spamClassifierGetOptionsSchema } from "./spamClassifierGetOptionsSchema.js"
 
-/**
- * `x:SpamClassifier/get` — Configures the spam classifier model, training parameters, and auto-learning settings.
- */
 export async function spamClassifierGet(
   options: SpamClassifierGetOptions,
 ): PromiseResult<JmapGetResponse<RegistrySpamClassifier>> {

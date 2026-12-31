@@ -6,10 +6,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type OidcProviderUpdateOptions, oidcProviderUpdateOptionsSchema } from "./oidcProviderUpdateOptionsSchema.js"
 
-/**
- * `x:OidcProvider/set` — update the singleton OidcProvider object.
- * Singletons update id `"singleton"`; durations are millisecond numbers.
- */
 export async function oidcProviderUpdate(
   options: OidcProviderUpdateOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

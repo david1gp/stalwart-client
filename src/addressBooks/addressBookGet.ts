@@ -7,7 +7,6 @@ import type { AddressBook } from "./AddressBook.js"
 import { addressBookAccountIdResolve } from "./addressBookAccountIdResolve.js"
 import { type AddressBookGetOptions, addressBookGetOptionsSchema } from "./addressBookGetOptionsSchema.js"
 
-/** `AddressBook/get` — fetch address books by id. */
 export async function addressBookGet(options: AddressBookGetOptions): PromiseResult<JmapGetResponse<AddressBook>> {
   const op = "addressBookGet"
   const parsed = a.safeParse(addressBookGetOptionsSchema, options)

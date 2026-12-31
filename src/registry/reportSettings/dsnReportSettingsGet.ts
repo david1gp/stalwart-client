@@ -8,9 +8,6 @@ import {
   dsnReportSettingsGetOptionsSchema,
 } from "./dsnReportSettingsGetOptionsSchema.js"
 
-/**
- * `x:DsnReportSettings/get` — Configures Delivery Status Notification (DSN) report generation.
- */
 export async function dsnReportSettingsGet(
   options: DsnReportSettingsGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryDsnReportSettings>> {

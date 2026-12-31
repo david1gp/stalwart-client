@@ -5,9 +5,6 @@ import type { RegistryOidcProvider } from "../generated/RegistryOidcProvider.js"
 import { registryGet } from "../registryGet.js"
 import { type OidcProviderGetOptions, oidcProviderGetOptionsSchema } from "./oidcProviderGetOptionsSchema.js"
 
-/**
- * `x:OidcProvider/get` — fetch the singleton OidcProvider object.
- */
 export async function oidcProviderGet(
   options: OidcProviderGetOptions,
 ): PromiseResult<JmapGetResponse<RegistryOidcProvider & { id: string }>> {

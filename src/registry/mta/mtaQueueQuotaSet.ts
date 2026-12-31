@@ -5,10 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type MtaQueueQuotaSetOptions, mtaQueueQuotaSetOptionsSchema } from "./mtaQueueQuotaSetOptionsSchema.js"
 
-/**
- * `x:MtaQueueQuota/set` — create, update and/or destroy quota rule for message queues.
- * Any `notCreated`/`notUpdated`/`notDestroyed` entry becomes a ResultErr.
- */
 export async function mtaQueueQuotaSet(
   options: MtaQueueQuotaSetOptions,
 ): PromiseResult<JmapSetResponse<RegistryCreated>> {

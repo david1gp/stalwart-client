@@ -3,23 +3,10 @@ import { createResult, createResultError, type PromiseResult } from "#result"
 import { jmapHttpRequest } from "../jmap/jmapHttpRequest.js"
 import { type AutodiscoverJsonOptions, autodiscoverJsonOptionsSchema } from "./autodiscoverJsonOptionsSchema.js"
 
-/**
- * Autodiscover V2 result: either the redirect to the XML endpoint or the
- * server's `InvalidProtocol` error payload. The server answers HTTP 200 for the
- * former and HTTP 400 for the latter
- * (`crates/common/src/network/autoconfig/autodiscover_v2.rs:11`); both carry
- * the raw body.
- */
 export type AutodiscoverJson =
   | { outcome: "ok"; protocol: string; url: string; raw: string }
   | { outcome: "error"; errorCode: string; errorMessage: string; raw: string }
 
-/**
- * `GET /autodiscover/autodiscover.json` — Autodiscover V2
- * (`crates/http/src/request.rs:548`; `?Email=` query or path email, `?Protocol=`
- * must be `AutodiscoverV1`). Only `AutodiscoverV1` is supported; anything else
- * is a 400 `InvalidProtocol` ResultErr whose errorData carries the payload.
- */
 export async function autodiscoverJson(options: AutodiscoverJsonOptions): PromiseResult<AutodiscoverJson> {
   const op = "autodiscoverJson"
   const parsed = a.safeParse(autodiscoverJsonOptionsSchema, options)

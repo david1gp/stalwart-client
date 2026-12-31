@@ -15,10 +15,6 @@ const jmapUploadResponseSchema = a.object({
 
 export type JmapUploadResult = a.InferOutput<typeof jmapUploadResponseSchema>
 
-/**
- * Upload raw bytes via the session's `uploadUrl` template (`POST /jmap/upload/{accountId}/`).
- * Returns `{accountId, blobId, type, size}`.
- */
 export async function jmapUpload(options: {
   config: JmapClientConfig
   accountId: string

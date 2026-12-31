@@ -5,9 +5,6 @@ import type { RegistrySpamRule } from "../generated/RegistrySpamRule.js"
 import { registryGet } from "../registryGet.js"
 import { type SpamRuleGetOptions, spamRuleGetOptionsSchema } from "./spamRuleGetOptionsSchema.js"
 
-/**
- * `x:SpamRule/get` — Defines a spam filter rule for message classification.
- */
 export async function spamRuleGet(options: SpamRuleGetOptions): PromiseResult<JmapGetResponse<RegistrySpamRule>> {
   const op = "spamRuleGet"
   const parsed = a.safeParse(spamRuleGetOptionsSchema, options)

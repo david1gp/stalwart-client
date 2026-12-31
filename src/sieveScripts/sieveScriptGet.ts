@@ -7,10 +7,6 @@ import type { SieveScript } from "./SieveScript.js"
 import { sieveScriptAccountIdResolve } from "./sieveScriptAccountIdResolve.js"
 import { type SieveScriptGetOptions, sieveScriptGetOptionsSchema } from "./sieveScriptGetOptionsSchema.js"
 
-/**
- * `SieveScript/get` — fetch Sieve scripts by id (properties `id`, `name`,
- * `blobId`, `isActive`; `crates/jmap-proto/src/object/sieve.rs:14-27`).
- */
 export async function sieveScriptGet(options: SieveScriptGetOptions): PromiseResult<JmapGetResponse<SieveScript>> {
   const op = "sieveScriptGet"
   const parsed = a.safeParse(sieveScriptGetOptionsSchema, options)

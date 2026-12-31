@@ -5,11 +5,6 @@ import type { RegistryCreated } from "../RegistryCreated.js"
 import { registrySet } from "../registrySet.js"
 import { type OauthClientCreateOptions, oauthClientCreateOptionsSchema } from "./oauthClientCreateOptionsSchema.js"
 
-/**
- * `x:OAuthClient/set` create — create one directory OAuthClient entry.
- * The payload follows `RegistryOAuthClientCreate` (see the generated type); only the
- * creation id `c1` of this call is returned.
- */
 export async function oauthClientCreate(options: OauthClientCreateOptions): PromiseResult<RegistryCreated> {
   const op = "oauthClientCreate"
   const parsed = a.safeParse(oauthClientCreateOptionsSchema, options)

@@ -9,7 +9,6 @@ import {
   shareNotificationQueryOptionsSchema,
 } from "./shareNotificationQueryOptionsSchema.js"
 
-/** `ShareNotification/query` — list share notification ids. */
 export async function shareNotificationQuery(options: ShareNotificationQueryOptions): PromiseResult<JmapQueryResponse> {
   const op = "shareNotificationQuery"
   const parsed = a.safeParse(shareNotificationQueryOptionsSchema, options)
